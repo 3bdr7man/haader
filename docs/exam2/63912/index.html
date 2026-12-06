@@ -141,7 +141,7 @@ footer.small{color:var(--muted);font-size:.78rem;text-align:center;padding:18px}
       <li>لكل سؤال وقت محدد يظهر أعلى السؤال. عند انتهاء وقت السؤال تُحفظ إجابتك وتنتقل تلقائياً للسؤال التالي، ولا يمكن تعديله بعدها.</li>
       <li>يمكنك التنقل بين الأسئلة بزرّي «السابق» و«التالي» أو بأرقام الأسئلة، والوقت يُحتسب للسؤال المعروض أمامك فقط.</li>
       <li>تُحفظ كل إجابة فور اختيارها على الخادم. عند انقطاع الإنترنت تُحفظ في جهازك وتُرسل تلقائياً عند عودة الاتصال.</li>
-      <li>في السؤال العملي: حمّل ملف التمرين، ونفّذ المهام في Excel (على جهازك أو Excel Online)، ثم ارفع الملف بصيغة xlsx. الخروج إلى Excel أثناء السؤال العملي مسموح ويُسجَّل كخروج للمهمة العملية.</li>
+      <li>في السؤال العملي: حمّل «ملف الاختبار الثاني.xlsx»، ونفّذ المهام في Excel (على جهازك أو Excel Online)، ثم ارفع الملف بصيغة xlsx. الخروج إلى Excel أثناء السؤال العملي مسموح ويُسجَّل كخروج للمهمة العملية.</li>
       <li>لا يمكن التسليم النهائي قبل الإجابة عن جميع الأسئلة، إلا إذا انتهى وقتها أو انتهت مدة الاختبار؛ وعند انتهاء الثلاثين دقيقة يُسلَّم الاختبار تلقائياً.</li>
       <li>إذا انقطعت الصفحة أو أُغلقت بالخطأ، افتحها مرة أخرى من منصة تقني وأدخل رمز الدخول نفسه لتكمل من حيث توقفت؛ والوقت مستمر على الخادم.</li>
     </ol>
@@ -206,7 +206,7 @@ const CFG = {
   crn: '63912',
   sb: 'https://urtdulwbpabslicxtsoa.supabase.co',
   key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVydGR1bHdicGFic2xpY3h0c29hIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ2NDU1NTgsImV4cCI6MjExMDIyMTU1OH0.P9IoVQJBkyIN__Tm8vJkf_eEwPwS9KmweTWGz02q_VQ',
-  template: 'واجب_Excel_الشامل_الأسابيع_9-12.xlsx',
+  template: 'ملف الاختبار الثاني.xlsx',
   templateUrl: 'https://tvtclms.edu.sa/mod/resource/view.php?id=3097463'
 };
 const WARN_TEXT = 'تنبيه مهم: أنت داخل اختبار إلكتروني مراقب. مغادرة صفحة الاختبار أو الانتقال إلى تطبيق آخر قد يتم تسجيله ضمن سجل المخالفات. يرجى إكمال جميع الأسئلة قبل إنهاء الاختبار.';
@@ -388,7 +388,7 @@ function render() {
   let body = `<div class="qhead"><div><span class="chip brand">السؤال ${q.n} من ${S.qs.length}</span> <span class="chip">${typeName}</span> <span class="chip">الدرجة: ${Number(q.marks)}</span></div><span class="chip">الوقت المخصص: ${fmt(q.time)}</span></div>
     <div class="qtimer"><div class="lbl"><span>الوقت المستهلك من وقت السؤال</span><strong id="qT">${fmt(S.spent[q.n]||0)} / ${fmt(q.time)}</strong></div><div class="prog" id="qP"><i style="width:${Math.min(100,(S.spent[q.n]||0)/q.time*100)}%"></i></div></div>`;
   if (lock) body += `<div class="notice info">انتهى وقت هذا السؤال وحُفظت إجابتك. لا يمكن تعديله.</div>`;
-  body += `<div class="qtext">${esc(q.text).replace(/(واجب_Excel_الشامل_الأسابيع_9-12\.xlsx|Excel_اسمك_رقمك التدريبي\.xlsx)/g, "<bdi dir=\"ltr\">$1</bdi>")}</div>`;
+  body += `<div class="qtext">${esc(q.text).replace(/(ملف الاختبار الثاني\.xlsx)/g, "<bdi dir=\"ltr\">$1</bdi>")}</div>`;
   if (q.type === 'mcq') {
     body += `<div class="opts ${lock ? 'locked' : ''}">` + S.order[q.n].map((o, k) => `<label class="opt ${S.answers[q.n] === o.id ? 'sel' : ''}"><input type="radio" name="q" value="${o.id}" ${S.answers[q.n] === o.id ? 'checked' : ''} ${lock ? 'disabled' : ''}><span class="letter">${'أبجد'[k]}</span><span class="t">${esc(o.t)}</span></label>`).join('') + '</div>';
   } else if (q.type === 'tf') {
@@ -405,14 +405,14 @@ function render() {
 function practicalHTML(lock) {
   const files = S.files.length ? '<ul class="files">' + S.files.map(f => `<li>✅ ${esc(f.name)} (${Math.round((f.size||0)/1024)} ك.ب)</li>`).join('') + '</ul>' : '<p style="color:var(--muted);margin:4px 0">لم يُرفع أي ملف بعد.</p>';
   return `<div class="steps">
-    <div class="step"><h3>١) حمّل ملف التمرين</h3><a class="btn ghost small" id="dlT" href="${CFG.templateUrl}" target="_blank" rel="noopener">⬇️ تحميل ${esc(CFG.template)}</a><p style="margin:6px 0 0;font-size:.8rem;color:var(--muted)">يُفتح من منصة تقني (قسم التدرب عن بعد).</p></div>
+    <div class="step"><h3>١) حمّل ملف الاختبار الثاني</h3><a class="btn ghost small" id="dlT" href="${CFG.templateUrl}" target="_blank" rel="noopener">⬇️ تحميل ${esc(CFG.template)}</a><p style="margin:6px 0 0;font-size:.8rem;color:var(--muted)">يُفتح من منصة تقني (قسم التدرب عن بعد).</p></div>
     <div class="step"><h3>٢) نفّذ المهام في Excel</h3>
       <p style="margin:0 0 8px;font-size:.88rem">افتحه في Excel على جهازك، أو ارفعه إلى Excel Online وعدّل عليه، ثم نزّله بصيغة xlsx. الخروج للمهمة العملية مسموح ويُسجَّل.</p>
       <a class="btn ghost small" id="openX" href="https://excel.cloud.microsoft/" target="_blank" rel="noopener">فتح Excel Online</a>
       <a class="btn ghost small" id="openW" href="https://word.cloud.microsoft/" target="_blank" rel="noopener">فتح Word Online</a>
       <p style="margin:8px 0 0;font-size:.8rem;color:var(--muted)">يُطلب الدخول بحسابك التدريبي ‎@tvtc.edu.sa‎ في Microsoft 365. هذا الاختبار يقيس مهارات Excel فقط.</p></div>
     <div class="step"><h3>٣) ارفع الملف الناتج</h3>
-      <div class="drop">${lock ? '<p>انتهى وقت السؤال العملي.</p>' : `<input type="file" id="up" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"><p style="font-size:.8rem;color:var(--muted);margin:6px 0 0">ملف xlsx واحد، حتى 15 ميغابايت. احفظه باسم Excel_اسمك_رقمك التدريبي.xlsx</p>`}</div>
+      <div class="drop">${lock ? '<p>انتهى وقت السؤال العملي.</p>' : `<input type="file" id="up" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"><p style="font-size:.8rem;color:var(--muted);margin:6px 0 0">ملف xlsx واحد، حتى 15 ميغابايت. احفظه باسم «ملف الاختبار الثاني.xlsx»</p>`}</div>
       <div id="upMsg"></div>${files}</div>
   </div>`;
 }

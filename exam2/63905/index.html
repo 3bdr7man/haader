@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الاختبار الثاني – تطبيقات الحاسب المتقدمة – الشعبة 63905</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#0b6b5c; --brand2:#0f8a76; --brand-soft:#e6f4f1; --ink:#14212b; --muted:#5d6b76; --line:#dfe6ea;
+  --bg:#f4f7f8; --card:#fff; --warn:#b45309; --warn-soft:#fff4e5; --bad:#b42318; --bad-soft:#fdecea; --ok:#067647; --ok-soft:#e7f6ee;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:"Tajawal","Sakkal Majalla","Segoe UI",Tahoma,Arial,sans-serif;font-size:17px;line-height:1.7;-webkit-text-size-adjust:100%}
+button,input,select{font-family:inherit;font-size:inherit}
+.hidden{display:none!important}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+header.top{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff}
+header.top .wrap{display:flex;align-items:center;gap:14px;padding-top:12px;padding-bottom:12px}
+header.top img{height:46px;background:#fff;border-radius:10px;padding:4px 8px}
+header.top h1{font-size:1.05rem;margin:0;font-weight:800}
+header.top p{margin:0;font-size:.85rem;opacity:.9}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:14px 0;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.card h2{font-size:1.15rem;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.kv{background:var(--bg);border-radius:10px;padding:10px 12px}
+.kv b{display:block;font-size:.78rem;color:var(--muted);font-weight:500}
+.kv span{font-weight:700}
+.notice{border-radius:12px;padding:14px 16px;margin:12px 0;font-weight:500}
+.notice.warn{background:var(--warn-soft);border:1px solid #f5c27a;color:#7a3e05}
+.notice.bad{background:var(--bad-soft);border:1px solid #f4b5ad;color:var(--bad)}
+.notice.ok{background:var(--ok-soft);border:1px solid #a6dcbc;color:var(--ok)}
+.notice.info{background:var(--brand-soft);border:1px solid #b5ddd5;color:#08463c}
+ol.rules{margin:6px 0;padding-inline-start:22px}
+ol.rules li{margin:4px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px 20px;font-weight:700;cursor:pointer;min-height:48px;text-decoration:none}
+.btn.primary{background:var(--brand);color:#fff}
+.btn.primary:disabled{background:#9db8b2;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--brand);border:1.5px solid var(--brand)}
+.btn.warn{background:var(--warn);color:#fff}
+.btn.small{min-height:40px;padding:8px 14px;font-size:.92rem}
+.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}
+.field input{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-size:1.15rem;letter-spacing:.2em;text-align:center;max-width:240px}
+.field input:focus{outline:3px solid #b5ddd5;border-color:var(--brand)}
+/* exam bar */
+.bar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(16,24,40,.06)}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-top:8px;padding-bottom:8px}
+.who{flex:1 1 200px;font-size:.88rem;color:var(--muted)}
+.who b{color:var(--ink)}
+.timer{display:flex;flex-direction:column;align-items:center;background:var(--brand-soft);border-radius:12px;padding:4px 14px;min-width:120px}
+.timer small{font-size:.72rem;color:var(--muted)}
+.timer strong{font-size:1.35rem;font-variant-numeric:tabular-nums;direction:ltr}
+.timer.low{background:var(--bad-soft)} .timer.low strong{color:var(--bad)}
+.net{font-size:.78rem;padding:3px 10px;border-radius:999px;background:var(--ok-soft);color:var(--ok)}
+.net.off{background:var(--bad-soft);color:var(--bad)}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.nav button{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:700;cursor:pointer;position:relative}
+.nav button.ans{background:var(--brand-soft);border-color:var(--brand)}
+.nav button.cur{outline:3px solid var(--brand);outline-offset:1px}
+.nav button.lock{background:#eceff1;color:#90a0aa;border-style:dashed}
+.qhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.chip{display:inline-block;border-radius:999px;padding:2px 12px;font-size:.82rem;background:var(--bg);border:1px solid var(--line)}
+.chip.brand{background:var(--brand);color:#fff;border-color:var(--brand)}
+.qtimer{margin:10px 0}
+.qtimer .lbl{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted)}
+.qtimer .lbl strong{direction:ltr;font-variant-numeric:tabular-nums;color:var(--ink)}
+.prog{height:10px;background:var(--bg);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--brand2),var(--brand));width:0;transition:width .5s linear}
+.prog.low i{background:linear-gradient(90deg,#f59e0b,var(--bad))}
+.qtext{font-size:1.12rem;font-weight:600;white-space:pre-line;margin:12px 0;user-select:none;-webkit-user-select:none}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;background:#fff;min-height:52px;user-select:none;-webkit-user-select:none}
+.opt:hover{border-color:var(--brand2)}
+.opt.sel{border-color:var(--brand);background:var(--brand-soft)}
+.opt input{width:20px;height:20px;accent-color:var(--brand);flex:none}
+.opt .t{direction:ltr;unicode-bidi:plaintext;text-align:start;flex:1}
+.opt .letter{flex:none;width:28px;height:28px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem}
+.locked .opt{cursor:not-allowed;opacity:.7}
+.foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:16px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:10px 0}
+.step{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}
+.step h3{margin:0 0 6px;font-size:.98rem}
+.files li{margin:4px 0}
+.drop{border:2px dashed #9bc9bf;border-radius:12px;padding:16px;text-align:center;background:#fbfefd}
+table.res{width:100%;border-collapse:collapse;font-size:.92rem}
+table.res th,table.res td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:start}
+table.res th{background:var(--bg)}
+.st-correct{color:var(--ok);font-weight:700}.st-wrong{color:var(--bad);font-weight:700}.st-blank{color:var(--muted)}.st-pending{color:var(--warn);font-weight:700}
+.big{font-size:2rem;font-weight:800;color:var(--brand)}
+.overlay{position:fixed;inset:0;background:rgba(10,20,25,.65);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{background:#fff;border-radius:16px;max-width:560px;width:100%;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.modal h3{margin-top:0}
+.toast{position:fixed;bottom:16px;inset-inline:16px;margin:auto;max-width:520px;background:#14212b;color:#fff;border-radius:12px;padding:12px 16px;z-index:120;text-align:center;font-size:.92rem}
+footer.small{color:var(--muted);font-size:.78rem;text-align:center;padding:18px}
+@media (max-width:600px){
+  html,body{font-size:16px}
+  header.top img{height:38px}
+  .timer strong{font-size:1.15rem}
+  .timer{min-width:96px;padding:4px 10px}
+  .foot .btn{flex:1}
+  .nav button{width:36px;height:36px}
+}
+</style>
+</head>
+<body oncontextmenu="return false">
+<header class="top">
+  <div class="wrap">
+    <img src="https://tvtclms.edu.sa/pluginfile.php/1/theme_learn/logotransparent/0//logo_en.svg" alt="المؤسسة العامة للتدريب التقني والمهني" onerror="this.style.display='none'">
+    <div>
+      <h1>الاختبار الثاني – مقرر تطبيقات الحاسب المتقدمة</h1>
+      <p>الكلية التقنية ببيشة · قسم الحاسب وتقنية المعلومات · الشعبة 63905</p>
+    </div>
+  </div>
+</header>
+
+<!-- ============ WELCOME ============ -->
+<main id="vWelcome" class="wrap">
+  <div class="card">
+    <h2>بيانات الاختبار</h2>
+    <div class="grid">
+      <div class="kv"><b>المقرر</b><span>تطبيقات الحاسب المتقدمة</span></div>
+      <div class="kv"><b>الاختبار</b><span>الاختبار الثاني – Excel (الأسابيع 9–12)</span></div>
+      <div class="kv"><b>الشعبة</b><span>63905</span></div>
+      <div class="kv"><b>اسم المتدرب</b><span id="wName">جارٍ التحقق من منصة تقني…</span></div>
+      <div class="kv"><b>الرقم التدريبي</b><span id="wId">—</span></div>
+      <div class="kv"><b>تاريخ الاختبار</b><span id="wDate">—</span></div>
+      <div class="kv"><b>وقت بدء الاختبار</b><span id="wStart">يُسجَّل عند الضغط على «بدء الاختبار»</span></div>
+      <div class="kv"><b>إجمالي المدة</b><span>30 دقيقة</span></div>
+      <div class="kv"><b>عدد الأسئلة / الدرجة</b><span id="wCount">17 سؤالاً / 10 درجات</span></div>
+    </div>
+    <div id="idMsg"></div>
+  </div>
+
+  <div class="card">
+    <h2>تعليمات الاختبار</h2>
+    <ol class="rules">
+      <li>الاختبار من 17 سؤالاً: تطبيق عملي على Excel (3 درجات)، و8 أسئلة اختيار من متعدد، و8 أسئلة صح أو خطأ. المجموع 10 درجات.</li>
+      <li>لكل سؤال وقت محدد يظهر أعلى السؤال. عند انتهاء وقت السؤال تُحفظ إجابتك وتنتقل تلقائياً للسؤال التالي، ولا يمكن تعديله بعدها.</li>
+      <li>يمكنك التنقل بين الأسئلة بزرّي «السابق» و«التالي» أو بأرقام الأسئلة، والوقت يُحتسب للسؤال المعروض أمامك فقط.</li>
+      <li>تُحفظ كل إجابة فور اختيارها على الخادم. عند انقطاع الإنترنت تُحفظ في جهازك وتُرسل تلقائياً عند عودة الاتصال.</li>
+      <li>في السؤال العملي: حمّل ملف التمرين، ونفّذ المهام في Excel (على جهازك أو Excel Online)، ثم ارفع الملف بصيغة xlsx. الخروج إلى Excel أثناء السؤال العملي مسموح ويُسجَّل كخروج للمهمة العملية.</li>
+      <li>لا يمكن التسليم النهائي قبل الإجابة عن جميع الأسئلة، إلا إذا انتهى وقتها أو انتهت مدة الاختبار؛ وعند انتهاء الثلاثين دقيقة يُسلَّم الاختبار تلقائياً.</li>
+      <li>إذا انقطعت الصفحة أو أُغلقت بالخطأ، افتحها مرة أخرى من منصة تقني وأدخل رمز الدخول نفسه لتكمل من حيث توقفت؛ والوقت مستمر على الخادم.</li>
+    </ol>
+  </div>
+
+  <div class="notice warn" id="preWarn">
+    عزيزي المتدرب، يرجى التأكد من جاهزية جهازك وإغلاق التطبيقات الأخرى قبل بدء الاختبار. الاختبار محدد بمدة 30 دقيقة، ويجب الإجابة عن جميع الأسئلة قبل تسليمه. لا تغادر صفحة الاختبار أثناء التنفيذ، لأن مغادرة الصفحة أو إغلاقها قد يؤدي إلى تسجيل مخالفة في سجل الاختبار.
+  </div>
+
+  <div class="card" id="attCard">
+    <h2>إثبات الحضور</h2>
+    <p id="attMsg" style="margin:0">عند البدء يُسجَّل حضورك (الاسم، الرقم التدريبي، الشعبة، تاريخ الدخول، وقت البدء، ثم وقت التسليم) في سجل الاختبار المركزي الذي يعتمد عليه المدرب.</p>
+  </div>
+
+  <div class="card">
+    <h2>بدء الاختبار</h2>
+    <div class="field">
+      <label for="code">رمز الدخول للاختبار (يعلنه المدرب في اجتماع Teams)</label>
+      <input id="code" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="••••">
+    </div>
+    <label style="display:flex;gap:10px;align-items:flex-start;margin:10px 0">
+      <input type="checkbox" id="agree" style="width:20px;height:20px;margin-top:5px;accent-color:var(--brand)">
+      <span>قرأت التعليمات والتنبيه، وأتعهد بأداء الاختبار بنفسي دون مساعدة من أحد.</span>
+    </label>
+    <div id="startMsg"></div>
+    <button class="btn primary" id="btnStart" disabled>بدء الاختبار</button>
+  </div>
+</main>
+
+<!-- ============ EXAM ============ -->
+<div id="vExam" class="hidden">
+  <div class="bar">
+    <div class="wrap">
+      <div class="who"><b id="bName"></b><br><span id="bId"></span> · الشعبة 63905</div>
+      <span class="net" id="net">متصل · محفوظ</span>
+      <div class="timer" id="tMain"><small>الوقت المتبقي للاختبار</small><strong id="tMainV">30:00</strong></div>
+    </div>
+  </div>
+  <main class="wrap">
+    <div class="nav" id="nav"></div>
+    <div class="card" id="qCard"></div>
+    <div class="foot">
+      <button class="btn ghost" id="btnPrev">→ السابق</button>
+      <button class="btn warn" id="btnSubmit">تسليم الاختبار</button>
+      <button class="btn primary" id="btnNext">التالي ←</button>
+    </div>
+    <p class="notice info" style="font-size:.88rem">تُحفظ إجاباتك تلقائياً. <button class="btn small ghost" id="btnFs" style="margin-inline-start:8px">ملء الشاشة</button></p>
+  </main>
+</div>
+
+<!-- ============ RESULT ============ -->
+<main id="vResult" class="wrap hidden"></main>
+
+<div id="overlay" class="overlay hidden"><div class="modal" id="modal"></div></div>
+<div id="toast" class="toast hidden"></div>
+<footer class="small">م. عبدالرحمن حاضر الخثعمي · قسم الحاسب وتقنية المعلومات · الكلية التقنية ببيشة · الفصل التدريبي الأول 1448هـ</footer>
+
+<script>
+(()=>{
+'use strict';
+const CFG = {
+  crn: '63905',
+  sb: 'https://urtdulwbpabslicxtsoa.supabase.co',
+  key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVydGR1bHdicGFic2xpY3h0c29hIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ2NDU1NTgsImV4cCI6MjExMDIyMTU1OH0.P9IoVQJBkyIN__Tm8vJkf_eEwPwS9KmweTWGz02q_VQ',
+  template: 'واجب_Excel_الشامل_الأسابيع_9-12.xlsx',
+  templateUrl: 'https://tvtclms.edu.sa/mod/resource/view.php?id=3097464'
+};
+const WARN_TEXT = 'تنبيه مهم: أنت داخل اختبار إلكتروني مراقب. مغادرة صفحة الاختبار أو الانتقال إلى تطبيق آخر قد يتم تسجيله ضمن سجل المخالفات. يرجى إكمال جميع الأسئلة قبل إنهاء الاختبار.';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = s => { s = Math.max(0, Math.round(s)); const m = Math.floor(s/60), x = s%60; return String(m).padStart(2,'0')+':'+String(x).padStart(2,'0'); };
+const ERR = {
+  NOT_IN_ROSTER:'اسمك غير موجود في قائمة هذه الشعبة. تأكد أنك فتحت اختبار شعبتك، أو تواصل مع المدرب.',
+  IDENTITY_MISMATCH:'بيانات حسابك في منصة تقني لا تطابق سجل الشعبة. تواصل مع المدرب.',
+  CODE_INVALID:'رمز الدخول غير صحيح.',
+  NOT_OPEN_YET:'لم يحن موعد الاختبار بعد.',
+  CLOSED:'انتهى وقت إتاحة الاختبار لهذه الشعبة.',
+  SECTION_NOT_FOUND:'الشعبة غير معرّفة في نظام الاختبار.',
+  ALREADY_SUBMITTED:'تم تسليم الاختبار مسبقاً.',
+  TIME_OVER:'انتهى وقت الاختبار.',
+  ATTEMPT_INVALID:'انتهت صلاحية جلسة الاختبار. أعد فتح الصفحة.'
+};
+const errText = e => { const m = String(e && e.message || e); const k = Object.keys(ERR).find(k => m.includes(k)); if (k) return ERR[k]; if (m.includes('UNANSWERED')) return 'لم تُجب عن جميع الأسئلة بعد.'; if (/Failed to fetch|NetworkError|Load failed/i.test(m)) return 'تعذّر الاتصال بالخادم. تحقق من الإنترنت ثم حاول مجدداً.'; return 'حدث خطأ: ' + m.slice(0,140); };
+
+async function rpc(fn, args, opt = {}) {
+  const r = await fetch(`${CFG.sb}/rest/v1/rpc/${fn}`, { method:'POST', keepalive: !!opt.keepalive,
+    headers:{ apikey: CFG.key, Authorization:'Bearer '+CFG.key, 'Content-Type':'application/json' }, body: JSON.stringify(args) });
+  const t = await r.text(); let j; try { j = JSON.parse(t); } catch { j = t; }
+  if (!r.ok) throw new Error((j && (j.message || j.hint)) || t || ('HTTP '+r.status));
+  return j;
+}
+function toast(msg, ms = 3200) { const t = $('#toast'); t.textContent = msg; t.classList.remove('hidden'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.add('hidden'), ms); }
+function modal(html, buttons) {
+  $('#modal').innerHTML = html + '<div class="foot" id="mBtns"></div>';
+  const box = $('#mBtns');
+  (buttons || [{ label:'حسناً', cls:'primary' }]).forEach(b => { const el = document.createElement('button'); el.className = 'btn ' + (b.cls||'ghost'); el.textContent = b.label; el.onclick = () => { $('#overlay').classList.add('hidden'); b.on && b.on(); }; box.appendChild(el); });
+  $('#overlay').classList.remove('hidden');
+}
+
+/* ---------- identity from Taqni (same-origin session) ---------- */
+const ID = { ok:false, name:'', username:'', uid:null, sesskey:'', manual:false };
+/* Identity is passed by the Taqni «URL» activity (user id, username, full name of the logged-in trainee),
+   then verified on the server against the section roster exported from Taqni. */
+async function detectIdentity() {
+  try {
+    const p = new URLSearchParams(location.search);
+    let uid = p.get('uid'), u = p.get('u'), n = p.get('n');
+    const ss = JSON.parse(sessionStorage.getItem('exam2:id:' + CFG.crn) || 'null');
+    if ((!uid || !u) && ss) ({ uid, u, n } = ss);
+    if (uid && u) {
+      sessionStorage.setItem('exam2:id:' + CFG.crn, JSON.stringify({ uid, u, n }));
+      if (location.search) history.replaceState(null, '', location.pathname);
+      Object.assign(ID, { ok:true, name: (n || '').trim().replace(/\s+/g,' '), username: u.trim(), uid: parseInt(uid, 10) || null });
+    }
+  } catch (e) { ID.ok = false; }
+}
+
+/* ---------- local backup & offline queue ---------- */
+const LKEY = 'exam2:' + CFG.crn;
+const store = { get(){ try { return JSON.parse(localStorage.getItem(LKEY) || '{}'); } catch { return {}; } }, set(v){ try { localStorage.setItem(LKEY, JSON.stringify(v)); } catch {} } };
+let queue = [];
+function persist() { const s = store.get(); s.queue = queue; s.att = S.att ? { id:S.att.id, token:S.att.token, username:S.att.username } : s.att; s.code = S.code; s.answers = S.answers; s.spent = S.spent; store.set(s); }
+function setNet(ok, txt) { const n = $('#net'); n.classList.toggle('off', !ok); n.textContent = txt || (ok ? 'متصل · محفوظ' : 'غير متصل · محفوظ في جهازك'); }
+async function flush() {
+  if (!queue.length) return true;
+  const items = queue.slice();
+  for (const it of items) {
+    try { await rpc(it.fn, it.args); queue.shift(); persist(); }
+    catch (e) { const m = String(e.message||e); if (/ALREADY_SUBMITTED|TIME_OVER|ATTEMPT_INVALID|BAD_Q/.test(m)) { queue.shift(); persist(); continue; } setNet(false); return false; }
+  }
+  setNet(true); return true;
+}
+function enqueue(fn, args) { queue.push({ fn, args }); persist(); flush(); }
+
+/* ---------- state ---------- */
+const S = { att:null, code:'', qs:[], cur:0, answers:{}, spent:{}, locked:{}, files:[], offset:0, deadline:0, timer:null, lastTick:0, submitting:false, done:false, order:{}, practicalAway:false, awayAt:0, violations:0 };
+const now = () => Date.now() + S.offset;
+
+function ev(kind, qn, detail) { if (!S.att) return; enqueue('exam2_event', { p_id:S.att.id, p_token:S.att.token, p_kind:kind, p_qn: qn ?? null, p_detail: detail ?? null, p_client_at: new Date().toISOString() }); }
+
+/* ---------- welcome ---------- */
+async function initWelcome() {
+  const d = new Date();
+  $('#wDate').textContent = d.toLocaleDateString('ar-SA-u-ca-islamic-umalqura', { weekday:'long', day:'numeric', month:'long', year:'numeric' }) + ' — ' + d.toLocaleDateString('ar-SA-u-ca-gregory', { day:'numeric', month:'long', year:'numeric' });
+  let info = null;
+  try { info = await rpc('exam2_info', { p_crn: CFG.crn }); S.offset = new Date(info.server_now).getTime() - Date.now(); } catch (e) { $('#startMsg').innerHTML = `<div class="notice bad">${esc(errText(e))}</div>`; }
+  S.info = info;
+  await detectIdentity();
+  if (ID.ok) {
+    $('#wName').textContent = ID.name; $('#wId').textContent = ID.username;
+    $('#idMsg').innerHTML = '<div class="notice ok">وصلت بياناتك من حسابك في منصة تقني، وستُطابَق مع كشف الشعبة عند البدء.</div>';
+  } else {
+    $('#wName').textContent = 'لم تصل بياناتك من تقني';
+    $('#idMsg').innerHTML = `<div class="notice bad">افتح الاختبار من رابطه داخل منصة تقني (قسم التدرب عن بعد) وأنت مسجّل الدخول بحسابك. إن تعذّر ذلك أدخل رقمك التدريبي، وسيظهر للمدرب أن التحقق تم يدوياً.</div>
+      <div class="field"><label for="manId">الرقم التدريبي</label><input id="manId" inputmode="numeric" maxlength="12"></div>`;
+  }
+  if (info) {
+    const o = new Date(info.opens_at), c = new Date(info.closes_at);
+    const t = x => x.toLocaleTimeString('ar-SA', { hour:'numeric', minute:'2-digit', timeZone:'Asia/Riyadh' });
+    $('#wDate').textContent = info.day;
+    if (now() < o.getTime()) $('#startMsg').innerHTML = `<div class="notice info">يُتاح الاختبار من ${t(o)} حتى ${t(c)}.</div>`;
+    else if (now() > c.getTime()) $('#startMsg').innerHTML = `<div class="notice bad">انتهى وقت إتاحة الاختبار (${t(c)}).</div>`;
+  }
+  const saved = store.get();
+  if (saved.code) $('#code').value = saved.code;
+  const upd = () => { $('#btnStart').disabled = !($('#agree').checked && $('#code').value.trim().length >= 3); };
+  $('#agree').onchange = upd; $('#code').oninput = upd; upd();
+  $('#btnStart').onclick = start;
+  // auto-resume an attempt already in progress on this device
+  if (saved.att && saved.code && (ID.ok || saved.att.username)) { $('#agree').checked = true; upd(); start(true); }
+}
+
+async function start(isResume) {
+  const btn = $('#btnStart'); btn.disabled = true; btn.textContent = 'جارٍ التحقق…';
+  const code = $('#code').value.trim();
+  let username = ID.username, uid = ID.uid, name = ID.name;
+  if (!ID.ok) { const m = $('#manId'); username = (m && m.value.trim()) || (store.get().att || {}).username || ''; uid = null; if (!username) { $('#startMsg').innerHTML = '<div class="notice bad">أدخل رقمك التدريبي.</div>'; btn.disabled = false; btn.textContent = 'بدء الاختبار'; return; } }
+  let dev = localStorage.getItem('exam2:dev'); if (!dev) { dev = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2)); localStorage.setItem('exam2:dev', dev); }
+  if (isResume !== true) { try { await document.documentElement.requestFullscreen?.(); } catch {} }
+  try {
+    const r = await rpc('exam2_start', { p_crn: CFG.crn, p_username: username, p_uid: uid, p_fullname: name || null, p_code: code, p_device: dev, p_ua: navigator.userAgent });
+    S.code = code;
+    if (r.status === 'submitted') { store.set({ code }); showResult(r.result, r.full_name); return; }
+    S.att = r; S.offset = new Date(r.server_now).getTime() - Date.now(); S.deadline = new Date(r.deadline).getTime();
+    S.qs = r.questions;
+    const local = store.get();
+    (r.answers || []).forEach(a => { if (a.response != null) S.answers[a.n] = a.response; S.spent[a.n] = a.spent || 0; if (a.locked) S.locked[a.n] = true; });
+    if (local.att && local.att.id === r.id) {
+      Object.entries(local.answers || {}).forEach(([n, v]) => { if (!S.locked[n] && v != null) S.answers[n] = v; });
+      Object.entries(local.spent || {}).forEach(([n, v]) => { S.spent[n] = Math.max(S.spent[n] || 0, v || 0); });
+      queue = local.queue || [];
+    } else queue = [];
+    S.files = r.files || [];
+    persist();
+    if (!ID.ok) ev('identity_manual', null, username);
+    ev('client_info', null, `${screen.width}x${screen.height} ${navigator.language}`);
+    $('#wStart').textContent = new Date(r.started_at).toLocaleTimeString('ar-SA', { hour:'numeric', minute:'2-digit' });
+    markTaqniAttendance();
+    enterExam();
+  } catch (e) {
+    $('#startMsg').innerHTML = `<div class="notice bad">${esc(errText(e))}</div>`;
+    btn.disabled = false; btn.textContent = 'بدء الاختبار';
+    if (/ATTEMPT_INVALID/.test(String(e))) store.set({});
+  }
+}
+
+/* ---------- attendance: recorded in the central exam log (start/submit times) ---------- */
+function markTaqniAttendance() { ev('taqni_attendance', null, ID.ok ? 'central-log:taqni-link' : 'central-log:manual-id'); }
+
+/* ---------- exam ---------- */
+function enterExam() {
+  $('#vWelcome').classList.add('hidden'); $('#vExam').classList.remove('hidden');
+  $('#bName').textContent = S.att.full_name; $('#bId').textContent = 'الرقم التدريبي: ' + S.att.username;
+  S.qs.forEach(q => { if (q.options) { const o = q.options.slice(); let seed = [...(S.att.id + ':' + q.n)].reduce((a,c)=>(Math.imul(a,31) + c.charCodeAt(0)) >>> 0, 7); for (let i = o.length - 1; i > 0; i--) { seed = (Math.imul(seed, 1103515245) + 12345) >>> 0; const j = seed % (i + 1); [o[i], o[j]] = [o[j], o[i]]; } S.order[q.n] = o; } });
+  const first = S.qs.findIndex(q => !S.locked[q.n]); S.cur = first < 0 ? 0 : first;
+  render();
+  S.lastTick = Date.now();
+  S.timer = setInterval(tick, 500);
+  setInterval(() => { if (!S.done) { flush(); saveCurrent(false); rpc('exam2_event', { p_id:S.att.id, p_token:S.att.token, p_kind:'ping', p_qn:null, p_detail:null, p_client_at:null }).then(r => { if (r && r.server_now) S.offset = new Date(r.server_now).getTime() - Date.now(); if (r && r.deadline) S.deadline = new Date(r.deadline).getTime(); setNet(true); }).catch(() => setNet(false)); } }, 15000);
+  bindGuards();
+  $('#btnPrev').onclick = () => go(S.cur - 1, 'prev');
+  $('#btnNext').onclick = () => go(S.cur + 1, 'next');
+  $('#btnSubmit').onclick = askSubmit;
+  $('#btnFs').onclick = () => document.documentElement.requestFullscreen?.().catch(()=>toast('ملء الشاشة غير مدعوم في هذا المتصفح.'));
+}
+
+function qAllowed(i) { return i >= 0 && i < S.qs.length; }
+function go(i, how) {
+  if (!qAllowed(i)) return;
+  saveCurrent(false);
+  S.cur = i; render(); ev('nav', S.qs[i].n, how || 'jump');
+}
+function answered(q) { return q.type === 'practical' ? S.files.length > 0 : S.answers[q.n] != null; }
+
+function render() {
+  const nav = $('#nav'); nav.innerHTML = '';
+  S.qs.forEach((q, i) => { const b = document.createElement('button'); b.textContent = q.n; b.title = `السؤال ${q.n}`; if (answered(q)) b.classList.add('ans'); if (S.locked[q.n]) b.classList.add('lock'); if (i === S.cur) b.classList.add('cur'); b.onclick = () => go(i, 'jump'); nav.appendChild(b); });
+  const q = S.qs[S.cur]; const lock = !!S.locked[q.n];
+  const typeName = { practical:'تطبيق عملي – Excel', mcq:'اختيار من متعدد', tf:'صح أو خطأ' }[q.type];
+  let body = `<div class="qhead"><div><span class="chip brand">السؤال ${q.n} من ${S.qs.length}</span> <span class="chip">${typeName}</span> <span class="chip">الدرجة: ${Number(q.marks)}</span></div><span class="chip">الوقت المخصص: ${fmt(q.time)}</span></div>
+    <div class="qtimer"><div class="lbl"><span>الوقت المستهلك من وقت السؤال</span><strong id="qT">${fmt(S.spent[q.n]||0)} / ${fmt(q.time)}</strong></div><div class="prog" id="qP"><i style="width:${Math.min(100,(S.spent[q.n]||0)/q.time*100)}%"></i></div></div>`;
+  if (lock) body += `<div class="notice info">انتهى وقت هذا السؤال وحُفظت إجابتك. لا يمكن تعديله.</div>`;
+  body += `<div class="qtext">${esc(q.text)}</div>`;
+  if (q.type === 'mcq') {
+    body += `<div class="opts ${lock ? 'locked' : ''}">` + S.order[q.n].map((o, k) => `<label class="opt ${S.answers[q.n] === o.id ? 'sel' : ''}"><input type="radio" name="q" value="${o.id}" ${S.answers[q.n] === o.id ? 'checked' : ''} ${lock ? 'disabled' : ''}><span class="letter">${'أبجد'[k]}</span><span class="t">${esc(o.t)}</span></label>`).join('') + '</div>';
+  } else if (q.type === 'tf') {
+    body += `<div class="opts ${lock ? 'locked' : ''}">` + [['T','صح'],['F','خطأ']].map(([v, t]) => `<label class="opt ${S.answers[q.n] === v ? 'sel' : ''}"><input type="radio" name="q" value="${v}" ${S.answers[q.n] === v ? 'checked' : ''} ${lock ? 'disabled' : ''}><span class="t" style="direction:rtl">${t}</span></label>`).join('') + '</div>';
+  } else {
+    body += practicalHTML(lock);
+  }
+  $('#qCard').innerHTML = body;
+  $('#qCard').querySelectorAll('input[type=radio]').forEach(r => r.onchange = () => { S.answers[q.n] = r.value; persist(); saveCurrent(true); render(); });
+  if (q.type === 'practical') bindPractical(lock);
+  $('#btnPrev').disabled = S.cur === 0; $('#btnNext').disabled = S.cur === S.qs.length - 1;
+}
+
+function practicalHTML(lock) {
+  const files = S.files.length ? '<ul class="files">' + S.files.map(f => `<li>✅ ${esc(f.name)} (${Math.round((f.size||0)/1024)} ك.ب)</li>`).join('') + '</ul>' : '<p style="color:var(--muted);margin:4px 0">لم يُرفع أي ملف بعد.</p>';
+  return `<div class="steps">
+    <div class="step"><h3>١) حمّل ملف التمرين</h3><a class="btn ghost small" id="dlT" href="${CFG.templateUrl}" target="_blank" rel="noopener">⬇️ تحميل ${esc(CFG.template)}</a><p style="margin:6px 0 0;font-size:.8rem;color:var(--muted)">يُفتح من منصة تقني (قسم التدرب عن بعد).</p></div>
+    <div class="step"><h3>٢) نفّذ المهام في Excel</h3>
+      <p style="margin:0 0 8px;font-size:.88rem">افتحه في Excel على جهازك، أو ارفعه إلى Excel Online وعدّل عليه، ثم نزّله بصيغة xlsx. الخروج للمهمة العملية مسموح ويُسجَّل.</p>
+      <a class="btn ghost small" id="openX" href="https://excel.cloud.microsoft/" target="_blank" rel="noopener">فتح Excel Online</a>
+      <a class="btn ghost small" id="openW" href="https://word.cloud.microsoft/" target="_blank" rel="noopener">فتح Word Online</a>
+      <p style="margin:8px 0 0;font-size:.8rem;color:var(--muted)">يُطلب الدخول بحسابك التدريبي ‎@tvtc.edu.sa‎ في Microsoft 365. هذا الاختبار يقيس مهارات Excel فقط.</p></div>
+    <div class="step"><h3>٣) ارفع الملف الناتج</h3>
+      <div class="drop">${lock ? '<p>انتهى وقت السؤال العملي.</p>' : `<input type="file" id="up" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"><p style="font-size:.8rem;color:var(--muted);margin:6px 0 0">ملف xlsx واحد، حتى 15 ميغابايت. احفظه باسم Excel_اسمك_رقمك التدريبي.xlsx</p>`}</div>
+      <div id="upMsg"></div>${files}</div>
+  </div>`;
+}
+function bindPractical(lock) {
+  const away = why => { S.practicalAway = true; ev('practical_open', 1, why); };
+  $('#openX') && ($('#openX').onclick = () => away('excel_online'));
+  $('#openW') && ($('#openW').onclick = () => away('word_online'));
+  $('#dlT') && ($('#dlT').onclick = () => ev('template_download', 1, null));
+  const up = $('#up'); if (!up || lock) return;
+  up.onclick = () => { S.practicalAway = true; };
+  up.onchange = async () => {
+    const f = up.files[0]; if (!f) return;
+    if (!/\.xlsx$/i.test(f.name)) { $('#upMsg').innerHTML = '<div class="notice bad">يُقبل ملف بصيغة xlsx فقط.</div>'; return; }
+    if (f.size > 15 * 1024 * 1024) { $('#upMsg').innerHTML = '<div class="notice bad">حجم الملف أكبر من 15 ميغابايت.</div>'; return; }
+    $('#upMsg').innerHTML = '<div class="notice info">جارٍ رفع الملف…</div>';
+    const path = `${S.att.id}/${Date.now()}.xlsx`;
+    try {
+      const r = await fetch(`${CFG.sb}/storage/v1/object/exam2-submissions/${path}`, { method:'POST', headers:{ apikey:CFG.key, Authorization:'Bearer '+CFG.key, 'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'x-upsert':'false' }, body: f });
+      if (!r.ok) throw new Error((await r.text()).slice(0,160));
+      const reg = await rpc('exam2_file_register', { p_id:S.att.id, p_token:S.att.token, p_path:path, p_name:f.name, p_size:f.size });
+      S.files = reg.files || S.files; S.answers[1] = 'file'; persist();
+      toast('تم رفع الملف وإرفاقه بالاختبار ✅'); render();
+    } catch (e) { $('#upMsg').innerHTML = `<div class="notice bad">تعذّر رفع الملف: ${esc(errText(e))}</div>`; }
+  };
+}
+
+function saveCurrent(force) {
+  if (!S.att || S.done) return;
+  const q = S.qs[S.cur]; if (!q) return;
+  const key = q.n + ':' + (S.answers[q.n] ?? '') + ':' + Math.floor((S.spent[q.n]||0)/10) + ':' + !!S.locked[q.n];
+  if (!force && saveCurrent.last === key) return; saveCurrent.last = key;
+  enqueue('exam2_save', { p_id:S.att.id, p_token:S.att.token, p_n:q.n, p_response: q.type === 'practical' ? null : (S.answers[q.n] ?? null), p_spent: Math.floor(S.spent[q.n]||0), p_locked: !!S.locked[q.n] });
+}
+
+function tick() {
+  if (S.done) return;
+  const t = Date.now(); const dt = Math.min(5, (t - S.lastTick) / 1000); S.lastTick = t;
+  const left = (S.deadline - now()) / 1000;
+  $('#tMainV').textContent = fmt(left); $('#tMain').classList.toggle('low', left <= 300);
+  if (left <= 0) { autoSubmit('timeout'); return; }
+  const q = S.qs[S.cur];
+  if (!S.locked[q.n]) {
+    S.spent[q.n] = Math.min(q.time, (S.spent[q.n] || 0) + dt);
+    const sp = S.spent[q.n]; const qt = $('#qT'), qp = $('#qP');
+    if (qt) qt.textContent = `${fmt(sp)} / ${fmt(q.time)}`;
+    if (qp) { qp.firstElementChild.style.width = Math.min(100, sp / q.time * 100) + '%'; qp.classList.toggle('low', q.time - sp <= 10); }
+    if (sp >= q.time) {
+      S.locked[q.n] = true; persist(); saveCurrent(true); ev('question_timeout', q.n, null);
+      const nxt = S.qs.findIndex((x, i) => i > S.cur && !S.locked[x.n]);
+      const any = nxt >= 0 ? nxt : S.qs.findIndex(x => !S.locked[x.n]);
+      if (any >= 0) { toast(`انتهى وقت السؤال ${q.n}، وانتقلت إلى السؤال ${S.qs[any].n}.`); S.cur = any; render(); }
+      else { render(); autoSubmit('all_questions_time'); }
+    }
+  }
+  if (Math.floor(t / 1000) % 10 === 0) persist();
+}
+
+function missing() { return S.qs.filter(q => !S.locked[q.n] && !answered(q)); }
+function askSubmit() {
+  const m = missing();
+  if (m.length) { modal(`<h3>لا يمكن التسليم الآن</h3><p>يجب الإجابة عن جميع الأسئلة قبل التسليم. الأسئلة غير المجاب عنها: <b>${m.map(q => q.n).join('، ')}</b>.</p>`, [{ label:'الذهاب لأول سؤال', cls:'primary', on: () => go(S.qs.indexOf(m[0]), 'jump') }]); return; }
+  modal('<h3>تأكيد التسليم النهائي</h3><p>بعد التسليم لا يمكن تعديل الإجابات. هل تريد تسليم الاختبار الآن؟</p>', [{ label:'نعم، سلّم الاختبار', cls:'warn', on: () => doSubmit('manual') }, { label:'رجوع', cls:'ghost' }]);
+}
+function autoSubmit(reason) { if (S.submitting || S.done) return; toast('انتهت مدة الاختبار، جارٍ التسليم التلقائي…', 5000); doSubmit(reason); }
+async function doSubmit(reason) {
+  if (S.submitting) return; S.submitting = true;
+  saveCurrent(true);
+  for (let i = 0; i < 6; i++) { if (await flush()) break; await new Promise(r => setTimeout(r, 2000)); }
+  try {
+    const r = await rpc('exam2_submit', { p_id:S.att.id, p_token:S.att.token, p_reason: reason });
+    S.done = true; clearInterval(S.timer); store.set({ code:S.code });
+    try { document.fullscreenElement && document.exitFullscreen(); } catch {}
+    showResult(r.result, S.att.full_name);
+  } catch (e) {
+    S.submitting = false;
+    const msg = errText(e);
+    if (/UNANSWERED/.test(String(e))) { askSubmit(); return; }
+    modal(`<h3>لم يكتمل التسليم</h3><p>${esc(msg)}</p><p>إجاباتك محفوظة. سيُعاد المحاولة تلقائياً.</p>`);
+    setTimeout(() => doSubmit(reason), 5000);
+  }
+}
+
+/* ---------- monitoring ---------- */
+function bindGuards() {
+  const violation = (kind) => {
+    if (S.done) return;
+    const q = S.qs[S.cur];
+    if (q.type === 'practical' || S.practicalAway) { ev('practical_away', q.n, kind); return; }
+    S.violations++; S.awayAt = Date.now(); ev('violation_' + kind, q.n, null);
+  };
+  const back = (kind) => {
+    if (S.done) return;
+    const q = S.qs[S.cur];
+    const secs = S.awayAt ? Math.round((Date.now() - S.awayAt) / 1000) : 0;
+    if (q.type === 'practical' || S.practicalAway) { ev('practical_back', q.n, null); S.practicalAway = false; return; }
+    if (S.awayAt) { ev('return', q.n, `${kind}:${secs}s`); S.awayAt = 0; modal(`<h3>⚠️ تنبيه</h3><p>${esc(WARN_TEXT)}</p><p style="color:var(--muted);font-size:.9rem">سُجّلت مغادرة الصفحة (${secs} ثانية) · عدد المغادرات: ${S.violations}</p>`); }
+  };
+  document.addEventListener('visibilitychange', () => document.hidden ? violation('hidden') : back('visible'));
+  window.addEventListener('blur', () => { if (!document.hidden) violation('blur'); });
+  window.addEventListener('focus', () => back('focus'));
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && !S.done) { ev('fullscreen_exit', S.qs[S.cur].n, null); toast('خرجت من وضع ملء الشاشة — اضغط «ملء الشاشة» للعودة.'); } });
+  window.addEventListener('beforeunload', e => { if (S.done) return; persist(); try { rpc('exam2_event', { p_id:S.att.id, p_token:S.att.token, p_kind:'unload_attempt', p_qn:S.qs[S.cur].n, p_detail:null, p_client_at:new Date().toISOString() }, { keepalive:true }); } catch {} e.preventDefault(); e.returnValue = WARN_TEXT; return WARN_TEXT; });
+  window.addEventListener('pagehide', () => { if (!S.done) { persist(); } });
+  window.addEventListener('online', () => { setNet(true, 'عاد الاتصال · جارٍ المزامنة'); flush(); });
+  window.addEventListener('offline', () => { setNet(false); ev('offline', S.qs[S.cur].n, null); });
+  document.addEventListener('copy', e => { e.preventDefault(); ev('copy_attempt', S.qs[S.cur].n, null); });
+  document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && /^[pcsu]$/i.test(e.key)) { e.preventDefault(); ev('shortcut_blocked', S.qs[S.cur].n, e.key); } });
+}
+
+/* ---------- result ---------- */
+function showResult(res, name) {
+  $('#vWelcome').classList.add('hidden'); $('#vExam').classList.add('hidden');
+  const v = $('#vResult'); v.classList.remove('hidden');
+  const items = res.items || [];
+  const stTxt = { correct:'صحيحة', wrong:'خاطئة', blank:'لم تُجب', pending:'قيد التصحيح من المدرب', nofile:'لم يُرفع ملف' };
+  const skills = {}; items.filter(i => i.type !== 'practical').forEach(i => { const k = i.skill.split('—')[0].trim(); skills[k] = skills[k] || { ok:0, n:0 }; skills[k].n++; if (i.status === 'correct') skills[k].ok++; });
+  const mastered = Object.entries(skills).filter(([, s]) => s.ok === s.n).map(([k]) => k);
+  const weak = Object.entries(skills).filter(([, s]) => s.ok < s.n).map(([k, s]) => `${k} (${s.ok}/${s.n})`);
+  const prac = res.practical_score != null ? `${Number(res.practical_score)} / ${Number(res.practical_max)}` : `قيد التصحيح / ${Number(res.practical_max)}`;
+  v.innerHTML = `<div class="card"><h2>تم تسليم الاختبار ✅</h2>
+    <div class="grid">
+      <div class="kv"><b>المتدرب</b><span>${esc(name || '')}</span></div>
+      <div class="kv"><b>وقت التسليم</b><span>${res.submitted_at ? new Date(res.submitted_at).toLocaleString('ar-SA', { dateStyle:'medium', timeStyle:'short' }) : '—'}</span></div>
+      <div class="kv"><b>درجة الأسئلة الموضوعية</b><span class="big">${Number(res.auto_score||0)} / ${Number(res.auto_max)}</span></div>
+      <div class="kv"><b>درجة التطبيق العملي</b><span>${prac}</span></div>
+    </div>
+    <p class="notice info">الدرجة النهائية من ${Number(res.total_max)} تُعتمد بعد تصحيح المدرب للتطبيق العملي.</p></div>
+    <div class="card"><h2>تقرير الأداء التفصيلي</h2>
+      ${mastered.length ? `<p><b>مهارات أتقنتها:</b> ${esc(mastered.join('، '))}</p>` : ''}
+      ${weak.length ? `<p><b>مهارات تحتاج مراجعة:</b> ${esc(weak.join('، '))}</p>` : ''}
+      <div style="overflow-x:auto"><table class="res"><thead><tr><th>السؤال</th><th>المهارة</th><th>الدرجة</th><th>الحالة</th></tr></thead><tbody>
+      ${items.map(i => `<tr><td>${i.n}</td><td>${esc(i.skill)}</td><td>${i.type === 'practical' ? '—' : Number(i.earned)} / ${Number(i.marks)}</td><td class="st-${i.status === 'nofile' ? 'blank' : i.status}">${stTxt[i.status] || i.status}</td></tr>`).join('')}
+      </tbody></table></div>
+      <p style="font-size:.85rem;color:var(--muted)">لا تُعرض الإجابات النموذجية حفاظاً على سرية الاختبار لبقية الشعب.</p></div>`;
+}
+
+initWelcome();
+})();
+</script>
+</body>
+</html>

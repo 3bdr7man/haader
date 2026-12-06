@@ -265,14 +265,18 @@ const store = { get(){ try { return JSON.parse(localStorage.getItem(LKEY) || '{}
 let queue = [];
 function persist() { const s = store.get(); s.queue = queue; s.att = S.att ? { id:S.att.id, token:S.att.token, username:S.att.username } : s.att; s.code = S.code; s.answers = S.answers; s.spent = S.spent; store.set(s); }
 function setNet(ok, txt) { const n = $('#net'); n.classList.toggle('off', !ok); n.textContent = txt || (ok ? 'متصل · محفوظ' : 'غير متصل · محفوظ في جهازك'); }
-async function flush() {
-  if (!queue.length) return true;
-  const items = queue.slice();
-  for (const it of items) {
-    try { await rpc(it.fn, it.args); queue.shift(); persist(); }
-    catch (e) { const m = String(e.message||e); if (/ALREADY_SUBMITTED|TIME_OVER|ATTEMPT_INVALID|BAD_Q/.test(m)) { queue.shift(); persist(); continue; } setNet(false); return false; }
-  }
-  setNet(true); return true;
+let flushing = null;
+function flush() {
+  if (flushing) return flushing.then(() => queue.length ? flush() : true);
+  flushing = (async () => {
+    while (queue.length) {
+      const it = queue[0];
+      try { await rpc(it.fn, it.args); queue.shift(); persist(); }
+      catch (e) { const m = String(e.message||e); if (/ALREADY_SUBMITTED|TIME_OVER|ATTEMPT_INVALID|BAD_Q/.test(m)) { queue.shift(); persist(); continue; } setNet(false); return false; }
+    }
+    setNet(true); return true;
+  })();
+  return flushing.finally(() => { flushing = null; });
 }
 function enqueue(fn, args) { queue.push({ fn, args }); persist(); flush(); }
 
@@ -338,7 +342,7 @@ async function start(isResume) {
     persist();
     if (!ID.ok) ev('identity_manual', null, username);
     ev('client_info', null, `${screen.width}x${screen.height} ${navigator.language}`);
-    $('#wStart').textContent = new Date(r.started_at).toLocaleTimeString('ar-SA', { hour:'numeric', minute:'2-digit' });
+    $('#wStart').textContent = new Date(r.started_at).toLocaleTimeString('ar-SA', { hour:'numeric', minute:'2-digit', timeZone:'Asia/Riyadh' });
     markTaqniAttendance();
     enterExam();
   } catch (e) {
@@ -384,7 +388,7 @@ function render() {
   let body = `<div class="qhead"><div><span class="chip brand">السؤال ${q.n} من ${S.qs.length}</span> <span class="chip">${typeName}</span> <span class="chip">الدرجة: ${Number(q.marks)}</span></div><span class="chip">الوقت المخصص: ${fmt(q.time)}</span></div>
     <div class="qtimer"><div class="lbl"><span>الوقت المستهلك من وقت السؤال</span><strong id="qT">${fmt(S.spent[q.n]||0)} / ${fmt(q.time)}</strong></div><div class="prog" id="qP"><i style="width:${Math.min(100,(S.spent[q.n]||0)/q.time*100)}%"></i></div></div>`;
   if (lock) body += `<div class="notice info">انتهى وقت هذا السؤال وحُفظت إجابتك. لا يمكن تعديله.</div>`;
-  body += `<div class="qtext">${esc(q.text)}</div>`;
+  body += `<div class="qtext">${esc(q.text).replace(/(واجب_Excel_الشامل_الأسابيع_9-12\.xlsx|Excel_اسمك_رقمك التدريبي\.xlsx)/g, "<bdi dir=\"ltr\">$1</bdi>")}</div>`;
   if (q.type === 'mcq') {
     body += `<div class="opts ${lock ? 'locked' : ''}">` + S.order[q.n].map((o, k) => `<label class="opt ${S.answers[q.n] === o.id ? 'sel' : ''}"><input type="radio" name="q" value="${o.id}" ${S.answers[q.n] === o.id ? 'checked' : ''} ${lock ? 'disabled' : ''}><span class="letter">${'أبجد'[k]}</span><span class="t">${esc(o.t)}</span></label>`).join('') + '</div>';
   } else if (q.type === 'tf') {
@@ -494,7 +498,7 @@ async function doSubmit(reason) {
 /* ---------- monitoring ---------- */
 function bindGuards() {
   const violation = (kind) => {
-    if (S.done) return;
+    if (S.done || S.unloading) return;
     const q = S.qs[S.cur];
     if (q.type === 'practical' || S.practicalAway) { ev('practical_away', q.n, kind); return; }
     S.violations++; S.awayAt = Date.now(); ev('violation_' + kind, q.n, null);
@@ -510,7 +514,7 @@ function bindGuards() {
   window.addEventListener('blur', () => { if (!document.hidden) violation('blur'); });
   window.addEventListener('focus', () => back('focus'));
   document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && !S.done) { ev('fullscreen_exit', S.qs[S.cur].n, null); toast('خرجت من وضع ملء الشاشة — اضغط «ملء الشاشة» للعودة.'); } });
-  window.addEventListener('beforeunload', e => { if (S.done) return; persist(); try { rpc('exam2_event', { p_id:S.att.id, p_token:S.att.token, p_kind:'unload_attempt', p_qn:S.qs[S.cur].n, p_detail:null, p_client_at:new Date().toISOString() }, { keepalive:true }); } catch {} e.preventDefault(); e.returnValue = WARN_TEXT; return WARN_TEXT; });
+  window.addEventListener('beforeunload', e => { if (S.done) return; S.unloading = true; setTimeout(() => { S.unloading = false; }, 1500); persist(); try { rpc('exam2_event', { p_id:S.att.id, p_token:S.att.token, p_kind:'unload_attempt', p_qn:S.qs[S.cur].n, p_detail:null, p_client_at:new Date().toISOString() }, { keepalive:true }); } catch {} e.preventDefault(); e.returnValue = WARN_TEXT; return WARN_TEXT; });
   window.addEventListener('pagehide', () => { if (!S.done) { persist(); } });
   window.addEventListener('online', () => { setNet(true, 'عاد الاتصال · جارٍ المزامنة'); flush(); });
   window.addEventListener('offline', () => { setNet(false); ev('offline', S.qs[S.cur].n, null); });
@@ -531,7 +535,7 @@ function showResult(res, name) {
   v.innerHTML = `<div class="card"><h2>تم تسليم الاختبار ✅</h2>
     <div class="grid">
       <div class="kv"><b>المتدرب</b><span>${esc(name || '')}</span></div>
-      <div class="kv"><b>وقت التسليم</b><span>${res.submitted_at ? new Date(res.submitted_at).toLocaleString('ar-SA', { dateStyle:'medium', timeStyle:'short' }) : '—'}</span></div>
+      <div class="kv"><b>وقت التسليم</b><span>${res.submitted_at ? new Date(res.submitted_at).toLocaleString('ar-SA', { dateStyle:'medium', timeStyle:'short', timeZone:'Asia/Riyadh' }) : '—'}</span></div>
       <div class="kv"><b>درجة الأسئلة الموضوعية</b><span class="big">${Number(res.auto_score||0)} / ${Number(res.auto_max)}</span></div>
       <div class="kv"><b>درجة التطبيق العملي</b><span>${prac}</span></div>
     </div>

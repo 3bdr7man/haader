@@ -81,9 +81,12 @@ ol.rules li{margin:4px 0}
 .locked .opt{cursor:not-allowed;opacity:.7}
 .foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:16px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:10px 0}
-.step{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}
+.step{min-width:0;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}
 .step h3{margin:0 0 6px;font-size:.98rem}
 .files li{margin:4px 0}
+.drop input[type=file]{max-width:100%}
+.btn{white-space:normal;max-width:100%;text-align:center}
+html,body{overflow-x:hidden}
 .drop{border:2px dashed #9bc9bf;border-radius:12px;padding:16px;text-align:center;background:#fbfefd}
 table.res{width:100%;border-collapse:collapse;font-size:.92rem}
 table.res th,table.res td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:start}
@@ -96,6 +99,8 @@ table.res th{background:var(--bg)}
 .toast{position:fixed;bottom:16px;inset-inline:16px;margin:auto;max-width:520px;background:#14212b;color:#fff;border-radius:12px;padding:12px 16px;z-index:120;text-align:center;font-size:.92rem}
 footer.small{color:var(--muted);font-size:.78rem;text-align:center;padding:18px}
 @media (max-width:600px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .bar .wrap{gap:6px}
   html,body{font-size:16px}
   header.top img{height:38px}
   .timer strong{font-size:1.15rem}

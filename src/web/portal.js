@@ -163,6 +163,7 @@ if (document.getElementById('shell')) (() => {
       ${P.err ? `<section class="tp-card bad"><h2>تعذر تحميل بياناتك</h2><p>${esc(P.err)}</p><button class="btn p" data-tp="reload">إعادة المحاولة</button></section>` : ''}
       ${!P.busy && P.data ? `
       <section class="tp-card"><h2>التنبيهات</h2>${alerts.length ? `<ul class="tp-alerts">${alerts.map((a) => `<li class="${a[0]}">${esc(a[1])}</li>`).join('')}</ul>` : '<p class="sub">لا تنبيهات. استمر على انتظامك.</p>'}</section>
+      ${window.HAADER_DREQ ? window.HAADER_DREQ.portalCard() : ''}
       ${window.HAADER_TL ? window.HAADER_TL.bar((P.data.meta || {}).timeline, 'tp') : ''}
       ${gradesCards()}
       ${window.HAADER_ADV ? window.HAADER_ADV.portalCard(P.data.id) : ''}
@@ -257,5 +258,5 @@ if (document.getElementById('shell')) (() => {
     const b = document.createElement('button'); b.className = 'wbtn swtr tpv'; b.dataset.act = 'tp-preview'; b.textContent = 'معاينة بوابة المتدرب';
     const row = c.querySelector('.row'); (row || c).insertAdjacentElement(row ? 'beforebegin' : 'beforeend', b);
   };
-  window.HAADER_PORTAL = { start, load, P, preview, endPreview, localData };
+  window.HAADER_PORTAL = { start, load, P, preview, endPreview, localData, paint };
 })();

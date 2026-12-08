@@ -30,7 +30,7 @@ if (window.HAADER_WEB) (() => {
       <label>كلمة المرور<input type="password" id="liP" required dir="ltr" autocomplete="current-password"></label>
       <div id="liE" class="err" role="alert" ${flash ? '' : 'hidden'}>${esc(flash)}</div>
       <button class="btn p" id="liB" type="submit">دخول</button></form>
-      <p class="sub gatehelp"><button type="button" class="linkbtn" data-act="pw-forgot">نسيت كلمة المرور؟</button></p>`;
+      <p class="sub gatehelp"><button type="button" class="linkbtn" data-act="pw-forgot">نسيت كلمة المرور؟</button></p>${window.HAADER_DREQ_GATE ? window.HAADER_DREQ_GATE() : ''}`;
       /* «نسيت كلمة المرور؟» ورابط إعادة التعيين (src/web/pwreset.js) */
       const pw = window.HAADER_PW && window.HAADER_PW.gate ? window.HAADER_PW.gate() : null;
       if (pw) { key = pw.key; inner = pw.inner; }

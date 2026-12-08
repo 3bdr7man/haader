@@ -1,0 +1,485 @@
+/* ====================================================================
+   طلبات رفع الحرمان (المرحلة الأولى)
+   - المتدرب (بوابة المتدرب): يقدّم الطلب لشعبة له فيها غياب مسجل، ويحدد تواريخ اللقاءات من غياباته
+     المسجلة فعلاً، ويرفق الشواهد، ويتابع حالته وإشعاراته، ويستكمل المستندات عند طلبها.
+   - مدرب المقرر: يرى طلبات شعبه، مع مقارنة جاهزة بين ما أدخله المتدرب وما في الكشف، وعدّاد مهلة الأيام
+     السبعة؛ فيقبل العذر أو يرفضه بسبب أو يطلب استكمالاً، ثم يصدر قرار الإعادة من الحرمان بمرجع نظامي.
+   - رئيس القسم والمسؤول والاطلاع: الاطلاع والمتابعة وقائمة المحرومين دون معالجة، دون قرار.
+   - كل التحقق والصلاحيات على الخادم (supabase/18_dreq.sql)؛ الواجهة تعرض وتستدعي الدوال فقط.
+   - نسخة Claude للاطلاع: تعرض الطلبات وقائمة المحرومين كما في الرابط، والإجراءات من الرابط الرسمي.
+   ==================================================================== */
+if (document.getElementById('shell')) (() => {
+  const W = window.HAADER_WEB || null;
+  const SRV = (fn, a) => (W ? W.rpc(fn, a || {}) : Promise.reject(new Error('الإجراءات من الرابط الرسمي للمنصة.')));
+  const TG = 'https://t.me/gbgab';
+  const DEF = { deadline: 7, unresolvedDays: 14, maxFiles: 5, maxMB: 5, maxCount: 7, other: 'أسباب أخرى',
+    reasons: ['مراجعة المستشفى أو المركز الصحي', 'التنويم في المستشفى', 'موعد طبي أو مراجعة صحية', 'ظرف صحي طارئ', 'وفاة أحد الأقارب', 'مرافقة مريض من أفراد الأسرة', 'حادث مروري', 'مراجعة جهة حكومية رسمية', 'ظروف قهرية أو طارئة', 'أسباب أخرى'] };
+  const cfg = () => Object.assign({}, DEF, ((A.raw.meta || {}).dreqcfg) || {});
+  const ST = { new: ['جديد', 'info'], review: ['قيد المراجعة', 'warn'], docs: ['بانتظار استكمال المستندات', 'warn'], accepted: ['عذر مقبول — ينتظر قرار الإعادة', 'ok'], rejected: ['مرفوض', 'bad'], reinstated: ['أُعيد من الحرمان', 'ok'] };
+  const PENDING = ['new', 'review', 'docs'];
+  const NOTICE = 'يرجى إرفاق الشواهد والمستندات الرسمية التي تثبت سبب الغياب، حيث سيخضع الطلب للمراجعة من قبل مدرب المقرر، ولن يتم رفع الحرمان تلقائياً بمجرد تقديم الطلب.';
+  const errMsg = (e, d) => (e && e.message && /[؀-ۿ]/.test(e.message) ? e.message : d);
+  const fmtAt = (iso) => { if (!iso) return '—'; try { return new Date(iso).toLocaleString('ar-SA-u-nu-latn', { timeZone: 'Asia/Riyadh', dateStyle: 'medium', timeStyle: 'short' }); } catch (e) { return iso; } };
+  const fmtD = (iso) => { if (!iso) return '—'; try { return new Date(iso).toLocaleDateString('ar-SA-u-nu-latn', { timeZone: 'Asia/Riyadh', dateStyle: 'medium' }); } catch (e) { return iso; } };
+  const chip = (s) => { const x = ST[s] || [s, '']; return `<span class="chip ${x[1]}">${esc(x[0])}</span>`; };
+  const kb = (n) => (n < 1024 ? `${n} بايت` : n < 1048576 ? `${Math.round(n / 1024)} ك.ب` : `${(n / 1048576).toFixed(1)} م.ب`);
+  const ld = (d) => `<span dir="ltr" class="n">${esc(d)}</span>`;
+  const dk = (d) => 'd' + String(d).slice(6) + String(d).slice(3, 5) + String(d).slice(0, 2);
+  const days = (iso) => Math.max(0, Math.floor((Date.now() - Date.parse(iso)) / 864e5));
+  /* المهلة: 7 أيام من الإرسال، لا تتوقف أثناء انتظار المستندات */
+  function clock(r) {
+    if (!PENDING.includes(r.status)) return { open: false, txt: '—', tone: '', rank: 9 };
+    const n = cfg().deadline, e = days(r.at), left = n - e;
+    if (left <= 0) return { open: true, over: true, e, left, txt: `متأخر ${-left ? -left + ' يوم' : ''}`.trim(), tone: 'bad', rank: 0, note: 'تجاوز مهلة الرد — صُعِّد لرئيس القسم' };
+    if (e >= 6) return { open: true, e, left, txt: `يبقى ${left} يوم`, tone: 'bad', rank: 1, note: 'تنبيه عاجل' };
+    if (e >= 5) return { open: true, e, left, txt: `يبقى ${left} يوم`, tone: 'warn', rank: 2, note: 'يجب اتخاذ القرار' };
+    if (e >= 3) return { open: true, e, left, txt: `يبقى ${left} أيام`, tone: 'warn', rank: 3, note: 'تذكير' };
+    return { open: true, e, left, txt: `يبقى ${left} أيام`, tone: 'info', rank: 4 };
+  }
+
+  /* ---------- البيانات (المجموعات تُحمَّل كغيرها؛ القراءة محكومة بصلاحيات الخادم) ---------- */
+  A.raw.dreq = A.raw.dreq || {}; A.raw.dlist = A.raw.dlist || {};
+  try { ['dreq', 'dlist'].forEach((c) => { if (Array.isArray(HCOLS) && !HCOLS.includes(c)) HCOLS.push(c); }); } catch (e) { /* */ }
+  { const o = boot; boot = async function () { await o(); if (typeof db !== 'undefined' && db) { try { gWatch('dreq'); gWatch('dlist'); } catch (e) { /* */ } } }; }
+  const own = (r) => !!(A.me && !isViewer() && secOwner(r.crn) === A.me.id && (!A.readOnly || W));
+  const isHead = () => !!(A.me && A.me.role === 'head');
+  const seeAll = () => !!(A.me && (isAdmin() || isHead() || isViewer()));
+  function list() {
+    const all = Object.values(A.raw.dreq || {}).filter((r) => r && r.id);
+    return seeAll() ? all : all.filter((r) => secOwner(r.crn) === (A.me && A.me.id));
+  }
+  const D = { tab: 'req', f: { crn: '', st: '', rsn: '', q: '' }, sort: 'pri', U: null, uAt: 0, uBusy: false, uErr: '', cnt: {} };
+
+  /* ---------- القائمة والشارة ---------- */
+  NAV.forEach(([g, items]) => { if (g === '' && !items.some((x) => x[0] === 'dreq')) { const i = items.findIndex((x) => x[0] === 'alerts'); items.splice(i >= 0 ? i + 1 : items.length, 0, ['dreq', 'طلبات رفع الحرمان']); } });
+  NAV_BADGE.dreq = () => {
+    const L = list();
+    if (isHead() || (isAdmin() && !A.asTrainer)) return L.filter((r) => clock(r).over).length;
+    return L.filter((r) => own(r) && (r.status === 'new' || (clock(r).open && clock(r).e >= 3))).length;
+  };
+
+  /* ---------- الصفحة ---------- */
+  const tile = (v, l, s, k) => `<div class="tile ${k || ''}"><b>${v}</b><span>${l}</span>${s ? `<small>${s}</small>` : ''}</div>`;
+  function stats(L) {
+    const c = (f) => L.filter(f).length;
+    return { all: L.length, nw: c((r) => r.status === 'new'), rv: c((r) => r.status === 'review'), dc: c((r) => r.status === 'docs'), ac: c((r) => r.status === 'accepted'),
+      ri: c((r) => r.status === 'reinstated'), rj: c((r) => r.status === 'rejected'), ov: c((r) => clock(r).over), near: c((r) => { const k = clock(r); return k.open && !k.over && k.e >= 5; }) };
+  }
+  function unresolvedRows() {
+    if (W && D.U) return D.U.list || [];
+    /* نسخة Claude: آخر حالة سجّلها الرابط في dlist */
+    const out = [];
+    Object.values(A.raw.dlist || {}).forEach((d) => Object.entries((d && d.e) || {}).forEach(([tid, e]) => {
+      if (e && !e.out && (seeAll() || secOwner(d.crn) === (A.me && A.me.id))) { const s = A.raw.sections[d.crn] || {}; out.push({ crn: d.crn, tid, name: e.name, course: s.course || '', depDate: e.depDate, days: null, trainerName: ((A.raw.accounts || {})[s.trainer] || {}).name || '', req: (latest(d.crn, tid) || {}).status || 'none', since: e.in }); }
+    }));
+    return out;
+  }
+  function loadU(force) {
+    if (!W || D.uBusy || (!force && D.U && Date.now() - D.uAt < 120000)) return;
+    D.uBusy = true; D.uErr = '';
+    SRV('dreq_unresolved').then((x) => { D.U = x; D.uAt = Date.now(); }).catch((e) => { D.uErr = errMsg(e, 'تعذر تحميل القائمة.'); }).finally(() => { D.uBusy = false; if (A.view === 'dreq') render(); });
+  }
+  const latest = (crn, tid) => list().filter((r) => r.crn === crn && r.tid === tid).sort((a, b) => String(b.at).localeCompare(String(a.at)))[0];
+  const WHERE = { none: ['لم يقدّم طلباً', 'المتدرب'], rejected: ['طلبه مرفوض', 'المتدرب'], docs: ['بانتظار مستنداته', 'المتدرب'], new: ['طلب جديد', 'المدرب'], review: ['قيد المراجعة', 'المدرب'], accepted: ['عذر مقبول ينتظر قرار الإعادة', 'المدرب'], reinstated: ['أُعيد', '—'] };
+
+  VIEWS.dreq = () => {
+    const L = list(), s = stats(L), C = cfg(), U = unresolvedRows();
+    if (W) loadU(false);
+    const head = gHead('طلبات رفع الحرمان', isHead() ? 'متابعة طلبات الأقسام وقرارات المدربين، والتصعيد عند تجاوز المهلة.' : seeAll() ? 'كل طلبات رفع الحرمان وقراراتها.' : 'طلبات متدربي شعبك: قبول العذر أو رفضه أو طلب استكماله، ثم قرار الإعادة من الحرمان.', `${W ? '<button class="btn s" data-act="dq-refresh">تحديث</button>' : ''}`);
+    const ro = !W ? '<div class="gnote info">نسخة للاطلاع: الطلبات والقرارات كما في الرابط الرسمي للمنصة، والإجراءات تُتخذ منه.</div>' : '';
+    const esc8 = s.ov && (isHead() || seeAll()) ? `<div class="gnote bad"><b>تصعيد:</b> ${s.ov} ${s.ov === 1 ? 'طلب تجاوز' : 'طلبات تجاوزت'} مهلة الأيام ${C.deadline} دون قرار. التأخر لا يعني القبول؛ الطلب يبقى معلقاً حتى يقرر مدرب المقرر.<ul>${L.filter((r) => clock(r).over).map((r) => `<li>${esc(r.id)} — ${esc(r.name)} — ${esc(r.course)} (${esc(r.crn)}) — المدرب: ${esc(r.trainerName || '')} — مضى ${clock(r).e} يوم</li>`).join('')}</ul></div>` : '';
+    const tabs = `<div class="tabs dq-tabs">${[['req', `الطلبات (${s.all})`], ['unres', `المحرومون دون معالجة (${U.length})`], ['reinst', 'سجل الإعادة من الحرمان']].map(([k, t]) => `<button class="tab${D.tab === k ? ' on' : ''}" data-act="dq-tab" data-k="${k}">${t}</button>`).join('')}</div>`;
+    const tiles = `<div class="tiles">${tile(s.all, 'إجمالي الطلبات')}${tile(s.nw, 'الجديدة', '', s.nw ? 'info' : '')}${tile(s.rv, 'قيد المراجعة')}${tile(s.dc, 'بانتظار المستندات', '', s.dc ? 'warn' : '')}${tile(s.near, 'تقترب من المهلة', 'اليوم 5 و6', s.near ? 'warn' : '')}${tile(s.ov, 'المتأخرة', `تجاوزت ${C.deadline} أيام`, s.ov ? 'bad' : '')}${tile(s.ac, 'عذر مقبول', 'ينتظر قرار الإعادة', s.ac ? 'ok' : '')}${tile(s.ri, 'أُعيد من الحرمان', '', 'ok')}${tile(s.rj, 'المرفوضة', '', s.rj ? 'bad' : '')}${tile(U.length, 'محرومون دون معالجة', `${C.unresolvedDays} يوم تدريب فأكثر`, U.length ? 'bad' : '')}</div>`;
+    return `${head}${ro}${esc8}${tiles}${tabs}${D.tab === 'unres' ? unresHtml(U) : D.tab === 'reinst' ? reinstHtml(L) : reqHtml(L)}`;
+  };
+  ['dq-tab', 'dq-open', 'dq-file', 'dq-refresh', 'dq-clear', 'dq-cnt', 'modal-close'].forEach((a) => VIEW_ACTS.add(a));
+  VIEW_CHG.add('dq-f');
+  ACT['dq-tab'] = (e) => { D.tab = e.dataset.k; render(true); };
+  ACT['dq-refresh'] = () => { D.U = null; loadU(true); render(true); };
+  ACT['dq-clear'] = () => { D.f = { crn: '', st: '', rsn: '', q: '' }; render(true); };
+  CHG['dq-f'] = (e) => { const k = e.dataset.k; if (k === 'sort') D.sort = e.value; else D.f[k] = e.value; render(true); };
+  document.addEventListener('input', (ev) => { if (ev.target && ev.target.id === 'dqQ') { D.f.q = ev.target.value; clearTimeout(D.qt); D.qt = setTimeout(() => { render(true); const i = $('#dqQ'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 300); } });
+
+  function reqHtml(L) {
+    const C = cfg(), F = D.f, q = F.q.trim();
+    let R = L.filter((r) => (!F.crn || r.crn === F.crn) && (!F.rsn || r.reason === F.rsn) && (!q || String(r.name).includes(q) || String(r.tid).includes(q) || String(r.id).includes(q))
+      && (!F.st || (F.st === 'over' ? clock(r).over : r.status === F.st)));
+    const by = { pri: (a, b) => clock(a).rank - clock(b).rank || String(a.at).localeCompare(String(b.at)), at: (a, b) => String(b.at).localeCompare(String(a.at)), crs: (a, b) => String(a.course).localeCompare(String(b.course), 'ar') || String(a.crn).localeCompare(String(b.crn)), rsn: (a, b) => String(a.reason).localeCompare(String(b.reason), 'ar') };
+    R = R.sort(by[D.sort] || by.pri);
+    const crns = [...new Set(L.map((r) => r.crn))].sort();
+    const sel = (k, opts, v) => `<select data-change="dq-f" data-k="${k}">${opts.map(([x, t]) => `<option value="${esc(x)}"${x === v ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select>`;
+    const bar = `<div class="row dq-bar">${sel('crn', [['', 'كل الشعب']].concat(crns.map((c) => [c, `${c} — ${(A.raw.sections[c] || {}).course || (L.find((r) => r.crn === c) || {}).course || ''}`])), F.crn)}
+      ${sel('st', [['', 'كل الحالات']].concat(Object.entries(ST).map(([k, v]) => [k, v[0]])).concat([['over', 'المتأخرة']]), F.st)}
+      ${sel('rsn', [['', 'كل الأسباب']].concat(C.reasons.map((x) => [x, x])), F.rsn)}
+      ${sel('sort', [['pri', 'الترتيب: الأولوية الزمنية'], ['at', 'الترتيب: تاريخ التقديم'], ['crs', 'الترتيب: المقرر والشعبة'], ['rsn', 'الترتيب: سبب الغياب']], D.sort)}
+      <input type="search" id="dqQ" placeholder="بحث بالاسم أو الرقم التدريبي أو رقم الطلب" value="${esc(F.q)}">${F.crn || F.st || F.rsn || q ? '<button class="btn s" data-act="dq-clear">مسح التصفية</button>' : ''}</div>`;
+    if (!L.length) return `${bar}<div class="panel empty"><h2>لا طلبات بعد</h2><div class="sub">${seeAll() ? 'لم يقدّم أي متدرب طلب رفع حرمان.' : 'لم يقدّم متدربو شعبك طلبات رفع حرمان.'}</div></div>`;
+    return `${bar}<div class="sub">كل طلب يُفتح ويُقرَّر وحده؛ لا اعتماد جماعي. المهلة ${C.deadline} أيام من تاريخ التقديم، ولا تتوقف أثناء انتظار المستندات.</div>
+    <div class="tw"><table class="dq-t"><thead><tr><th>رقم الطلب</th><th>المتدرب</th><th>المقرر والشعبة</th><th>سبب الغياب</th><th class="n">اللقاءات</th><th>التقديم</th><th>المهلة</th><th>الحالة</th><th></th></tr></thead><tbody>${R.map((r) => { const k = clock(r); return `<tr class="${k.over ? 'dq-over' : ''}">
+      <td class="n" dir="ltr">${esc(r.id)}</td><td><b>${esc(r.name)}</b><br><small class="n">${esc(r.tid)}</small></td><td>${esc(r.course)}<br><small class="n">${esc(r.crn)}</small></td><td>${esc(r.reason)}</td>
+      <td class="n">${r.count} من ${(r.snap || {}).absent ?? '—'} <span class="chip ${r.match === 'ok' ? 'ok' : 'info'}">${r.match === 'ok' ? 'مطابق' : 'جزئي'}</span></td>
+      <td>${fmtD(r.at)}</td><td>${k.open ? `<span class="chip ${k.tone}" title="${esc(k.note || '')}">${esc(k.txt)}</span>` : '—'}</td><td>${chip(r.status)}</td>
+      <td><button class="btn s${own(r) && PENDING.includes(r.status) ? ' p' : ''}" data-act="dq-open" data-id="${esc(r.id)}">${own(r) && (PENDING.includes(r.status) || r.status === 'accepted') ? 'مراجعة' : 'عرض'}</button></td></tr>`; }).join('') || '<tr><td colspan="9" class="sub">لا نتائج لهذه التصفية.</td></tr>'}</tbody></table></div>`;
+  }
+
+  function unresHtml(U) {
+    const C = cfg();
+    const top = `<div class="sub">كل متدرب بلغ الحرمان في مقرر ومضى ${C.unresolvedDays} يوم تدريب دون أن يُعاد منه. لا تُحسب الإجازات والأيام غير التدريبية في التقويم، ويخرج من القائمة تلقائياً عند صدور قرار إعادته أو انسحابه من الشعبة.${D.U && D.U.at ? ` آخر تحديث: ${fmtAt(D.U.at)}.` : ''}</div>`;
+    if (W && D.uBusy && !D.U) return top + '<div class="panel"><div class="gspin"></div></div>';
+    if (D.uErr) return top + `<div class="gnote bad">${esc(D.uErr)}</div>`;
+    if (!U.length) return top + '<div class="panel empty"><h2>لا أحد في القائمة</h2><div class="sub">لا يوجد متدرب محروم مضت عليه المدة دون معالجة.</div></div>';
+    const R = U.slice().sort((a, b) => (b.days || 0) - (a.days || 0) || String(a.name).localeCompare(String(b.name), 'ar'));
+    return `${top}<div class="tw"><table class="dq-t"><thead><tr><th>المتدرب</th><th>المقرر والشعبة</th><th>المدرب</th><th>تاريخ بلوغ الحرمان</th><th class="n">أيام التدريب المنقضية</th><th>حالة المعالجة</th><th>تتوقف عند</th><th></th></tr></thead><tbody>${R.map((x) => { const w = WHERE[x.req] || [x.req, '']; const r = latest(x.crn, x.tid); return `<tr>
+      <td><b>${esc(x.name)}</b><br><small class="n">${esc(x.tid)}</small></td><td>${esc(x.course)}<br><small class="n">${esc(x.crn)}</small></td><td>${esc(x.trainerName || '')}</td><td class="n">${esc(x.depDate || '')}</td>
+      <td class="n">${x.days === null || x.days === undefined ? '—' : x.days}</td><td>${esc(w[0])}</td><td><span class="chip ${w[1] === 'المدرب' ? 'warn' : 'bad'}">${esc(w[1])}</span></td>
+      <td>${r ? `<button class="btn s" data-act="dq-open" data-id="${esc(r.id)}">الطلب</button>` : ''}</td></tr>`; }).join('')}</tbody></table></div>`;
+  }
+
+  function reinstHtml(L) {
+    const ev = [];
+    L.forEach((r) => {
+      if (r.reinst) ev.push({ r, x: r.reinst, on: true });
+      (r.reinstHist || []).forEach((x) => ev.push({ r, x, on: false }));
+    });
+    ev.sort((a, b) => String(b.x.at).localeCompare(String(a.x.at)));
+    const per = {}; ev.filter((e) => e.on).forEach((e) => { const p = per[e.r.tid] || (per[e.r.tid] = { name: e.r.name, n: 0, c: new Set() }); p.n++; p.c.add(e.r.course); });
+    const top = Object.entries(per).sort((a, b) => b[1].n - a[1].n);
+    return `<div class="sub">كل قرار إعادة سجلٌ مستقل لا يُحذف. القرار الملغى يبقى ظاهراً ولا يُحتسب في العداد. العدد الإجمالي لمتدرب في كل المقررات يظهر عند فتح طلبه وفي ملفه الشامل.</div>
+    ${top.length ? `<h3>المعادون من الحرمان${seeAll() ? '' : ' في شعبك'}</h3><div class="tw"><table class="dq-t"><thead><tr><th>المتدرب</th><th class="n">مرات الإعادة</th><th class="n">المقررات</th><th></th></tr></thead><tbody>${top.map(([tid, p]) => `<tr><td><b>${esc(p.name)}</b><br><small class="n">${esc(tid)}</small></td><td class="n">${p.n}</td><td class="n">${p.c.size}</td><td><button class="btn s" data-act="dq-cnt" data-id="${esc(tid)}">في كل المقررات</button></td></tr>`).join('')}</tbody></table></div>` : ''}
+    <h3>القرارات</h3>${ev.length ? `<div class="tw"><table class="dq-t"><thead><tr><th>التاريخ</th><th>المتدرب</th><th>المقرر والشعبة</th><th>المرجع النظامي</th><th>المدرب</th><th>الحالة</th><th></th></tr></thead><tbody>${ev.map(({ r, x, on }) => `<tr><td>${fmtD(x.at)}${x.hijri ? `<br><small class="n">${esc(x.hijri)}هـ</small>` : ''}</td><td><b>${esc(r.name)}</b><br><small class="n">${esc(r.tid)}</small></td><td>${esc(r.course)}<br><small class="n">${esc(r.crn)}</small></td><td>${esc(x.ref || '')}</td><td>${esc(x.byName || '')}</td><td>${on ? '<span class="chip ok">قائم</span>' : `<span class="chip" title="${esc((x.cancelled || {}).why || '')}">ملغى</span>`}</td><td><button class="btn s" data-act="dq-open" data-id="${esc(r.id)}">الطلب</button></td></tr>`).join('')}</tbody></table></div>` : '<div class="panel empty"><div class="sub">لم يصدر قرار إعادة بعد.</div></div>'}`;
+  }
+  ACT['dq-cnt'] = (e) => { const tid = e.dataset.id; modal(`<h2>مرات الإعادة من الحرمان</h2><div id="dqCnt">${countsHtml(tid)}</div><div class="row"><button class="btn" data-act="modal-close">إغلاق</button></div>`); fetchCounts(tid); };
+
+  /* ---------- مرات الإعادة لمتدرب (من الخادم: كل المقررات) ---------- */
+  function localCounts(tid) {
+    const lst = Object.values(A.raw.dreq || {}).filter((r) => r && r.tid === tid && r.status === 'reinstated').map((r) => ({ id: r.id, crn: r.crn, course: r.course, at: r.reinst.at, hijri: r.reinst.hijri, byName: r.reinst.byName, ref: r.reinst.ref }));
+    const byCourse = {}; lst.forEach((x) => { byCourse[x.course] = (byCourse[x.course] || 0) + 1; });
+    return { tid, list: lst, total: lst.length, courses: Object.keys(byCourse).length, byCourse, local: true };
+  }
+  function countsHtml(tid, crs) {
+    const c = D.cnt[tid];
+    if (!c) return '<div class="sub">جارٍ التحميل…</div>';
+    if (c.err) return `<div class="gnote warn">${esc(c.err)}</div>`;
+    const here = crs ? (c.byCourse[crs] || 0) : null;
+    return `<div class="tiles">${crs ? tile(here, 'في هذا المقرر') : ''}${tile(c.total, 'في كل المقررات')}${tile(c.courses, 'عدد المقررات')}</div>
+      ${c.list.length ? `<div class="tw"><table><thead><tr><th>المقرر والشعبة</th><th>التاريخ</th><th>المرجع</th><th>المدرب</th></tr></thead><tbody>${c.list.map((x) => `<tr><td>${esc(x.course)} <small class="n">${esc(x.crn)}</small></td><td>${fmtD(x.at)}${x.hijri ? ` <small class="n">${esc(x.hijri)}هـ</small>` : ''}</td><td>${esc(x.ref || '')}</td><td>${esc(x.byName || '')}</td></tr>`).join('')}</tbody></table></div>` : '<div class="sub">لم يُعَد من الحرمان من قبل.</div>'}
+      ${c.local ? '<div class="sub">محسوب من الطلبات الظاهرة لك في هذه النسخة.</div>' : ''}`;
+  }
+  function fetchCounts(tid, crs, target) {
+    const paint = () => { const el = document.getElementById(target || 'dqCnt'); if (el) el.innerHTML = countsHtml(tid, crs); };
+    if (!W) { D.cnt[tid] = localCounts(tid); paint(); return; }
+    SRV('dreq_counts', { p_tid: tid }).then((c) => { D.cnt[tid] = c; }).catch((e) => { D.cnt[tid] = { err: errMsg(e, 'تعذر تحميل مرات الإعادة.') }; }).finally(paint);
+  }
+
+  /* ---------- نافذة الطلب ---------- */
+  ACT['dq-open'] = (e) => openReq(e.dataset.id);
+  function openReq(id, keepTab) {
+    const r = (A.raw.dreq || {})[id]; if (!r) { toast('الطلب غير متاح.'); return; }
+    D.cur = id; if (!keepTab) D.sub = null;
+    if (W && !keepTab) SRV('dreq_open', { p_id: id }).then((d) => { if (d && d.id && D.cur === d.id && !D.sub) { A.raw.dreq[d.id] = d; if ($('#modal .dq-m')) openReq(d.id, true); } }).catch(() => {});
+    modal(reqModal(r)); const b = $('#modal .box'); if (b) b.classList.add('wide');
+    fetchCounts(r.tid, r.course, 'dqCntR');
+  }
+  function current(r) {
+    try {
+      const sec = A.m && A.m.secBy && A.m.secBy[r.crn]; if (!sec) return null;
+      const row = sec.rows.find((x) => x.id === r.tid); if (!row) return null;
+      const st = H.stat(A.m, sec, row), [, dep] = H.limits(A.m, sec);
+      const abs = sec.dates.filter((d, i) => { const c = st.codes[i]; return c === 'غ' || (H.isLate(c) && H.lateMin(c) > A.m.s.lateLimit); });
+      return { absent: st.absent, abs, dep, deprived: !st.withdrawn ? st.cat === 2 : sec.dates.some((d, i) => st.codes[i] === 'سحب'), reinst: st.reinst };
+    } catch (e) { return null; }
+  }
+  function reqModal(r) {
+    const k = clock(r), now = current(r), sn = r.snap || {}, C = cfg();
+    const changed = now && (now.absent !== sn.absent || (r.dates || []).some((d) => !now.abs.includes(d)));
+    const prev = list().filter((x) => x.tid === r.tid && x.course === r.course && x.id !== r.id);
+    const kv = (a, b) => `<tr><th>${a}</th><td>${b}</td></tr>`;
+    const log = (r.log || []).slice().reverse();
+    const files = Object.values(r.files || {}).length ? r.files : null;
+    const acts = own(r) ? (PENDING.includes(r.status) ? `<button class="btn p" data-act="dq-dec" data-d="accept">قبول العذر</button><button class="btn" data-act="dq-dec" data-d="docs">طلب استكمال مستندات</button><button class="btn bad" data-act="dq-dec" data-d="reject">رفض الطلب</button>`
+      : r.status === 'accepted' ? `<button class="btn p" data-act="dq-rein">قرار الإعادة من الحرمان</button>` : r.status === 'reinstated' ? '<button class="btn" data-act="dq-rein-x">إلغاء قرار الإعادة</button>' : '') + `<button class="btn" data-act="dq-mail">إشعار المتدرب بالبريد</button>` : '';
+    return `<div class="dq-m"><div class="row between"><div><h2 style="border:0;padding:0;margin:0">طلب رفع حرمان <span dir="ltr" class="n">${esc(r.id)}</span></h2><div class="sub">${esc(r.name)} • ${esc(r.tid)} • ${esc(r.course)} — الشعبة ${esc(r.crn)}</div></div><div class="row">${chip(r.status)}${k.open ? `<span class="chip ${k.tone}">${esc(k.txt)}${k.note ? ' — ' + esc(k.note) : ''}</span>` : ''}</div></div>
+    ${!W ? '<div class="gnote info">نسخة للاطلاع: القرارات وفتح المرفقات من الرابط الرسمي للمنصة.</div>' : !own(r) && PENDING.concat(['accepted']).includes(r.status) ? '<div class="gnote info">القرار في هذا الطلب لمدرب المقرر وحده.</div>' : ''}
+    <div class="dq-grid"><section><h3>بيانات الطلب</h3><table class="kv"><tbody>
+      ${kv('سبب الغياب', esc(r.reason) + (r.other ? `<br><small>${esc(r.other)}</small>` : ''))}
+      ${kv('عدد اللقاءات', `${r.count} <span class="chip ${r.match === 'ok' ? 'ok' : 'info'}">${r.match === 'ok' ? 'مطابق للسجل' : `جزئي: يغطي ${r.count} من ${sn.absent}`}</span>`)}
+      ${kv('التواريخ', (r.dates || []).map((d) => `<span class="chip n">${esc(d)}</span>`).join(' '))}
+      ${kv('تاريخ التقديم', fmtAt(r.at))}
+      ${kv('مهلة الرد', k.open ? `${C.deadline} أيام — مضى ${k.e} يوم، ${k.left > 0 ? `يبقى ${k.left}` : 'انتهت المهلة'}` : '—')}
+      ${r.seenAt ? kv('اطلاع المدرب', fmtAt(r.seenAt)) : ''}
+    </tbody></table></section>
+    <section><h3>التقييم المبدئي</h3><table class="kv"><tbody>
+      ${kv('الغياب وقت التقديم', `${sn.absent ?? '—'} من حد الحرمان ${sn.dep ?? '—'}${sn.deprived ? ' — <b>محروم</b>' : ''}${sn.depDate ? ` (منذ ${esc(sn.depDate)})` : ''}`)}
+      ${kv('الغياب الآن في الكشف', now ? `${now.absent}${now.deprived ? ' — محروم' : ''}${now.reinst ? ' — في قائمة المعادين' : ''}` : '<span class="sub">غير متاح في عرضك</span>')}
+      ${changed ? kv('تنبيه', '<span class="chip warn">تغيّر السجل بعد التقديم</span>' + ((r.dates || []).filter((d) => !now.abs.includes(d)).length ? `<br><small>لم تعد غياباً: ${(r.dates || []).filter((d) => !now.abs.includes(d)).map(ld).join('، ')}</small>` : '')) : ''}
+      ${kv('طلبات سابقة في المقرر', prev.length ? prev.map((x) => `${esc(x.id)} ${chip(x.status)}`).join('<br>') : 'لا يوجد')}
+    </tbody></table><div id="dqCntR" class="dq-cnt"></div><div class="sub">العرض لمساعدة المدرب ولا يوصي بقرار؛ القرار لمدرب المقرر وفق اللوائح.</div></section></div>
+    ${r.docsReq ? `<div class="gnote ${r.status === 'docs' ? 'warn' : 'info'}"><b>طلب استكمال المستندات</b> (${fmtAt(r.docsReq.at)}): ${esc(r.docsReq.text || '')}${r.docsReq.doneAt ? `<br>استكمل المتدرب في ${fmtAt(r.docsReq.doneAt)}${r.docsReq.note ? ': ' + esc(r.docsReq.note) : ''}` : ''}</div>` : ''}
+    ${r.decision ? `<div class="gnote ${r.decision.dec === 'reject' ? 'bad' : 'ok'}"><b>${r.decision.dec === 'reject' ? 'رُفض الطلب' : 'قُبل العذر'}</b> — ${esc(r.decision.byName)} — ${fmtAt(r.decision.at)}${r.decision.text ? `<br>${esc(r.decision.text)}` : ''}${r.decision.dec === 'accept' && r.status === 'accepted' ? '<br><small>قبول العذر لا يغيّر الكشف ولا حالة الحرمان حتى يصدر قرار الإعادة.</small>' : ''}</div>` : ''}
+    ${r.reinst ? `<div class="gnote ok"><b>قرار الإعادة من الحرمان</b> — ${esc(r.reinst.byName)} — ${fmtAt(r.reinst.at)}<br>المرجع: ${esc(r.reinst.ref)}${r.reinst.refDate ? ` بتاريخ ${esc(r.reinst.refDate)}` : ''}${r.reinst.rayat ? ` • رايات: ${esc(r.reinst.rayat)}` : ''}<br><small>عُدّلت ${(r.reinst.changes || []).length} خانة في الكشف.</small></div>` : ''}
+    ${(r.reinstHist || []).map((x) => `<div class="gnote"><b>قرار إعادة ملغى</b> (${fmtAt(x.at)}، المرجع ${esc(x.ref)}) — أُلغي في ${fmtAt((x.cancelled || {}).at)} بواسطة ${esc((x.cancelled || {}).byName || '')}: ${esc((x.cancelled || {}).why || '')}</div>`).join('')}
+    <h3>الشواهد والمرفقات</h3><div id="dqFiles">${W ? filesHtml(r) : '<div class="sub">تُفتح المرفقات من الرابط الرسمي.</div>'}</div>
+    <div id="dqSub">${D.sub ? subForm(r) : ''}</div>
+    <details><summary>سجل الإجراءات (${log.length})</summary><div class="tw"><table><thead><tr><th>الوقت</th><th>الإجراء</th><th>بواسطة</th><th>التفاصيل</th></tr></thead><tbody>${log.map((x) => `<tr><td>${fmtAt(x[0])}</td><td>${esc(x[1])}</td><td>${esc(x[2])}</td><td>${esc(x[3])}</td></tr>`).join('')}</tbody></table></div></details>
+    <div class="row">${D.sub ? '' : acts}<button class="btn" data-act="modal-close">إغلاق</button></div></div>`;
+  }
+  /* المرفقات: أسماؤها من قائمة الطلب في الخادم (لا تُخزَّن في الوثيقة) */
+  const FILES = {};
+  function filesHtml(r) {
+    const f = FILES[r.id];
+    if (!f) { loadFiles(r); return '<div class="sub">جارٍ التحميل…</div>'; }
+    if (f.err) return `<div class="gnote warn">${esc(f.err)}</div>`;
+    if (!f.list.length) return '<div class="sub">لا مرفقات.</div>';
+    return `<ul class="dq-files">${f.list.map((x) => `<li><span>${/pdf/.test(x.type) ? 'PDF' : 'صورة'}</span><b>${esc(x.name)}</b><small>${kb(x.size)}</small><button class="btn s" data-act="dq-file" data-id="${esc(x.id)}" data-n="${esc(x.name)}">فتح</button></li>`).join('')}</ul><div class="sub">كل فتح لمرفق يُسجَّل في سجل الطلب باسم من فتحه.</div>`;
+  }
+  function loadFiles(r) {
+    if (FILES[r.id] && !FILES[r.id].err) return;
+    FILES[r.id] = null;
+    SRV('dreq_files', { p_id: r.id }).then((x) => { FILES[r.id] = { list: x || [] }; }).catch((e) => { FILES[r.id] = { err: errMsg(e, 'تعذر تحميل قائمة المرفقات.'), list: [] }; })
+      .finally(() => { const el = $('#dqFiles'); if (el && D.cur === r.id) el.innerHTML = filesHtml(r); });
+  }
+  ACT['dq-file'] = async (e) => {
+    const w = window.open('', '_blank');
+    try {
+      const f = await SRV('dreq_file_get', { p_id: e.dataset.id });
+      const bin = atob(f.b64), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+      const url = URL.createObjectURL(new Blob([u8], { type: f.type }));
+      if (w) w.location.href = url; else { const a = document.createElement('a'); a.href = url; a.download = f.name; a.click(); }
+      setTimeout(() => URL.revokeObjectURL(url), 120000);
+    } catch (x) { if (w) w.close(); toast(errMsg(x, 'تعذر فتح المرفق.')); }
+  };
+
+  /* ---------- القرارات ---------- */
+  function subForm(r) {
+    const s = D.sub;
+    if (s === 'accept') return `<div class="gnote ok stack"><b>قبول العذر</b><div class="sub">القبول يعتمد العذر فقط، ولا يغيّر الكشف ولا حالة الحرمان. الإعادة من الحرمان قرار مستقل بعده.</div><label>ملاحظات (اختيارية)<textarea id="dqT" rows="2"></textarea></label><div class="row"><button class="btn p" data-act="dq-dec-ok" data-d="accept">تأكيد القبول</button><button class="btn" data-act="dq-sub-x">رجوع</button></div></div>`;
+    if (s === 'reject') return `<div class="gnote bad stack"><b>رفض الطلب</b><label>سبب الرفض (إلزامي)<textarea id="dqT" rows="3" required></textarea></label><div class="row"><button class="btn bad" data-act="dq-dec-ok" data-d="reject">تأكيد الرفض</button><button class="btn" data-act="dq-sub-x">رجوع</button></div></div>`;
+    if (s === 'docs') return `<div class="gnote warn stack"><b>طلب استكمال المستندات</b><div class="sub">يعود الطلب للمتدرب ليستكمل دون رفضه. المهلة لا تتوقف.</div><label>المستندات المطلوبة (إلزامي)<textarea id="dqT" rows="3" required></textarea></label><div class="row"><button class="btn p" data-act="dq-dec-ok" data-d="docs">إرسال الطلب للمتدرب</button><button class="btn" data-act="dq-sub-x">رجوع</button></div></div>`;
+    if (s === 'rein') {
+      const sec = A.m && A.m.secBy && A.m.secBy[r.crn], now = current(r);
+      const absD = now ? now.abs : (r.dates || []);
+      const opts = [...new Set(absD.concat(r.dates || []))].sort((a, b) => dk(a).localeCompare(dk(b)));
+      const sCount = sec ? sec.dates.filter((d) => H.code(A.m, r.crn, r.tid, d) === 'سحب').length : 0;
+      return `<div class="gnote ok stack"><b>قرار الإعادة من الحرمان</b><div class="sub">يصدره مدرب المقرر بعد اعتماد الإجراء النظامي. التواريخ المختارة تصبح «ح» مع ملاحظة تذكر الطلب، وباقي خانات «سحب» تصبح «أعيد من الحرمان»، ويُضاف المتدرب إلى قائمة المعادين ويُحتسب في سجل مرات الإعادة.</div>
+        <label>مرجع الإجراء النظامي (إلزامي)<input type="text" id="dqRef" placeholder="رقم القرار أو الإجراء المعتمد"></label>
+        <div class="row"><label>تاريخ المرجع<input type="text" id="dqRefD" placeholder="مثل 20/06/1448"></label><label>مرجع التنفيذ في رايات (إن وُجد)<input type="text" id="dqRay"></label></div>
+        <fieldset class="dq-dates"><legend>التواريخ التي تصبح «ح»</legend>${opts.map((d) => `<label class="ck"><input type="checkbox" name="dqD" value="${esc(d)}"${(r.dates || []).includes(d) ? ' checked' : ''}> <span class="n">${esc(d)}</span></label>`).join('') || '<span class="sub">لا غياب مسجل حالياً.</span>'}</fieldset>
+        ${sCount ? `<div class="sub">${sCount} خانة «سحب» ستصبح «أعيد من الحرمان».</div>` : ''}
+        <label>الملاحظة على الخانات<input type="text" id="dqNt" value="المتدرب كان محروماً وأُعيد من الحرمان"></label>
+        <div class="row"><button class="btn p" data-act="dq-rein-ok">إصدار قرار الإعادة</button><button class="btn" data-act="dq-sub-x">رجوع</button></div></div>`;
+    }
+    if (s === 'reinx') return `<div class="gnote warn stack"><b>إلغاء قرار الإعادة</b><div class="sub">يُعاد ما غيّره القرار في الكشف (ما لم يُعدَّل بعده)، ويخرج المتدرب من قائمة المعادين، ويبقى القرار في السجل «ملغى» ولا يُحتسب.</div><label>سبب الإلغاء (إلزامي)<textarea id="dqT" rows="2"></textarea></label><div class="row"><button class="btn bad" data-act="dq-rein-x-ok">تأكيد الإلغاء</button><button class="btn" data-act="dq-sub-x">رجوع</button></div></div>`;
+    return '';
+  }
+  const reopen = () => { if (D.cur) openReq(D.cur, true); };
+  ACT['dq-dec'] = (e) => { D.sub = e.dataset.d; reopen(); };
+  ACT['dq-rein'] = () => { D.sub = 'rein'; reopen(); };
+  ACT['dq-rein-x'] = () => { D.sub = 'reinx'; reopen(); };
+  ACT['dq-sub-x'] = () => { D.sub = null; reopen(); };
+  async function run(btn, fn, args, ok) {
+    if (btn) btn.disabled = true;
+    try {
+      const d = await SRV(fn, args);
+      if (d && d.id) { A.raw.dreq[d.id] = d; }
+      D.sub = null; toast(ok); D.U = null;
+      try { rebuild(); } catch (e) { /* */ }
+      render(true); reopen();
+    } catch (x) { toast(errMsg(x, 'تعذر تنفيذ الإجراء.')); if (btn) btn.disabled = false; }
+  }
+  ACT['dq-dec-ok'] = (e) => { const d = e.dataset.d, t = ($('#dqT') || {}).value || ''; if (d !== 'accept' && t.trim().length < 3) { toast(d === 'reject' ? 'سبب الرفض إلزامي.' : 'حدد المستندات المطلوبة.'); return; }
+    run(e, 'dreq_decide', { p_id: D.cur, p_dec: d, p_text: t }, d === 'accept' ? 'قُبل العذر. قرار الإعادة من الحرمان خطوة مستقلة.' : d === 'reject' ? 'رُفض الطلب.' : 'أُرسل طلب الاستكمال للمتدرب.'); };
+  ACT['dq-rein-ok'] = (e) => { const ref = $('#dqRef').value.trim(); if (ref.length < 2) { toast('مرجع الإجراء النظامي إلزامي.'); return; }
+    const dates = [...document.querySelectorAll('input[name="dqD"]:checked')].map((x) => x.value);
+    run(e, 'dreq_reinstate', { p_id: D.cur, p_ref: ref, p_ref_date: $('#dqRefD').value.trim(), p_rayat: $('#dqRay').value.trim(), p_dates: dates, p_note: $('#dqNt').value.trim() }, 'صدر قرار الإعادة من الحرمان وحُدّث الكشف.'); };
+  ACT['dq-rein-x-ok'] = (e) => { const t = $('#dqT').value.trim(); if (t.length < 3) { toast('سبب الإلغاء إلزامي.'); return; } run(e, 'dreq_reinst_cancel', { p_id: D.cur, p_why: t }, 'أُلغي قرار الإعادة.'); };
+  ACT['dq-mail'] = () => {
+    const r = (A.raw.dreq || {})[D.cur]; if (!r) return;
+    const t = { new: 'استُلم طلبك وسيراجعه مدرب المقرر.', review: 'طلبك قيد المراجعة لدى مدرب المقرر.', docs: `يحتاج طلبك إلى استكمال مستندات: ${(r.docsReq || {}).text || ''}`, accepted: 'قُبل عذرك، ولم يُرفع الحرمان بعد. ستُشعَر عند صدور قرار الإعادة.', rejected: `رُفض طلبك. السبب: ${(r.decision || {}).text || ''}`, reinstated: 'صدر قرار إعادتك من الحرمان في هذا المقرر.' }[r.status] || '';
+    const body = `المتدرب ${r.name}،\n\nبخصوص طلب رفع الحرمان رقم ${r.id} في مقرر «${r.course}» (الشعبة ${r.crn}):\n${t}\n\nيمكنك متابعة الطلب من منصة حاضر: طلبات رفع الحرمان.\n\n${A.me ? A.me.name : ''}\n${COLLEGE}`;
+    window.open(`mailto:${encodeURIComponent(r.tid + '@tvtc.edu.sa')}?subject=${encodeURIComponent('طلب رفع الحرمان ' + r.id)}&body=${encodeURIComponent(body)}`, '_blank');
+  };
+
+  /* ---------- الملف الشامل للمتدرب: مرات الإعادة ---------- */
+  try {
+    if (typeof t360 === 'function') {
+      const o360 = t360;
+      t360 = function (id) {
+        const r = o360.apply(this, arguments);
+        const box = $('#modal .t360');
+        if (box && !$('#dq360')) { const s = document.createElement('section'); s.innerHTML = `<h3>الإعادة من الحرمان</h3><div id="dq360"><div class="sub">جارٍ التحميل…</div></div>`; box.appendChild(s); fetchCounts(id, null, 'dq360'); }
+        return r;
+      };
+    }
+  } catch (e) { /* الملف يعمل دونها */ }
+
+  /* ====================================================================
+     بوابة المتدرب
+     ==================================================================== */
+  const Q = { data: null, busy: false, err: '', loaded: false, form: null, up: false, done: '' };
+  const tidOf = () => (window.HAADER_PORTAL && window.HAADER_PORTAL.P && window.HAADER_PORTAL.P.data && window.HAADER_PORTAL.P.data.id) || '';
+  const repaint = () => { try { window.HAADER_PORTAL.paint(); } catch (e) { /* */ } };
+  const qcfg = () => Object.assign({}, DEF, (Q.data && Q.data.cfg) || {});
+  function qload() {
+    if (!W || Q.busy) return;
+    Q.busy = true; Q.err = '';
+    W.rpc('dreq_mine', {}).then((x) => { Q.data = x; Q.loaded = true; }).catch((e) => { Q.err = errMsg(e, 'تعذر تحميل طلباتك.'); }).finally(() => { Q.busy = false; repaint(); });
+  }
+  const seenKey = () => 'haader.dqSeen.' + tidOf();
+  const getSeen = () => { try { return localStorage.getItem(seenKey()) || ''; } catch (e) { return ''; } };
+  function portalCard() {
+    const P = window.HAADER_PORTAL && window.HAADER_PORTAL.P;
+    if (P && P.pv) return '<section class="tp-card"><h2>طلبات رفع الحرمان</h2><p class="sub">تظهر للمتدرب بحسابه: تقديم الطلب ومتابعته.</p></section>';
+    if (!W) return '';
+    if (!Q.loaded && !Q.busy && !Q.err) setTimeout(qload, 0);
+    const d = Q.data, C = qcfg();
+    if (!d) return `<section class="tp-card"><h2>طلبات رفع الحرمان</h2>${Q.err ? `<p class="sub">${esc(Q.err)}</p><button class="btn" data-tq="reload">إعادة المحاولة</button>` : '<div class="gspin"></div>'}</section>`;
+    const seen = getSeen(), notes = [];
+    d.requests.forEach((r) => (r.log || []).forEach((x) => { if (x[0] > seen && x[1] !== 'تقديم الطلب') notes.push([x[0], `${r.course} — ${x[1]}${x[3] ? ': ' + x[3] : ''}`]); }));
+    notes.sort((a, b) => String(b[0]).localeCompare(String(a[0])));
+    const un = d.sections.filter((s) => s.unresolved);
+    const canNew = d.sections.some((s) => s.absent > 0);
+    if (notes.length) setTimeout(() => { try { localStorage.setItem(seenKey(), notes[0][0]); } catch (e) { /* */ } }, 4000);
+    return `<section class="tp-card dq-p"><div class="tp-ch"><div><h2>طلبات رفع الحرمان</h2><p class="sub">قدّم طلباً لرفع الحرمان بسبب الغياب، وأرفق الشواهد. الطلب يراجعه مدرب المقرر خلال ${C.deadline} أيام.</p></div>${canNew ? '<button class="btn p" data-tq="new">تقديم طلب جديد</button>' : ''}</div>
+      ${Q.done ? `<div class="tp-gnote ok" role="status">${esc(Q.done)}</div>` : ''}
+      ${un.map((s) => `<div class="tp-gnote bad">مضى ${s.days} يوم تدريب على حرمانك في «${esc(s.course)}» دون معالجة. قدّم طلبك أو تابع طلبك القائم.</div>`).join('')}
+      ${notes.length ? `<h3>الإشعارات</h3><ul class="tp-alerts">${notes.slice(0, 8).map((n) => `<li class="info">${esc(n[1])} <small>${fmtAt(n[0])}</small></li>`).join('')}</ul>` : ''}
+      <h3>طلباتي</h3>${d.requests.length ? d.requests.map((r) => `<div class="dq-pr"><div class="row between"><b>${esc(r.course)} <small class="n">${esc(r.crn)}</small></b>${chip(r.status)}</div>
+        <div class="sub"><span dir="ltr" class="n">${esc(r.id)}</span> • ${esc(r.reason)} • ${r.count} لقاء • ${fmtAt(r.at)}</div>
+        ${r.status === 'docs' && r.docsReq ? `<div class="tp-gnote warn">طلب المدرب استكمال المستندات: ${esc(r.docsReq.text || '')}<br><button class="btn p s" data-tq="docs" data-id="${esc(r.id)}">استكمال المستندات</button></div>` : ''}
+        ${r.decision && r.decision.dec === 'reject' ? `<div class="tp-gnote bad">سبب الرفض: ${esc(r.decision.text || '')}</div>` : ''}
+        ${r.status === 'accepted' ? '<div class="tp-gnote ok">قُبل عذرك، ولم يُرفع الحرمان بعد. ستُشعَر عند صدور قرار الإعادة من مدرب المقرر.</div>' : ''}
+        ${r.status === 'reinstated' ? `<div class="tp-gnote ok">صدر قرار إعادتك من الحرمان في ${fmtD(r.reinst && r.reinst.at)}.</div>` : ''}
+        <details><summary>التفاصيل والردود</summary><p class="sub">التواريخ: ${(r.dates || []).map(ld).join('، ')}</p><p class="sub">المرفقات: ${(r.files || []).map((f) => `<button class="linkbtn" data-tq="file" data-id="${esc(f.id)}">${esc(f.name)}</button>`).join('، ') || '—'}</p>
+        <ul class="tp-alerts">${(r.log || []).slice().reverse().map((x) => `<li>${esc(x[1])}${x[3] ? ': ' + esc(x[3]) : ''} <small>${fmtAt(x[0])}</small></li>`).join('')}</ul></details></div>`).join('') : '<p class="sub">لا طلبات سابقة.</p>'}
+      <p class="sub">${esc(NOTICE)}</p></section>`;
+  }
+
+  /* ---------- نموذج التقديم ---------- */
+  const dkey = () => 'haader.dqDraft.' + tidOf();
+  const draftGet = () => { try { return JSON.parse(localStorage.getItem(dkey()) || 'null'); } catch (e) { return null; } };
+  const draftSet = (v) => { try { if (v) localStorage.setItem(dkey(), JSON.stringify(v)); else localStorage.removeItem(dkey()); } catch (e) { /* */ } };
+  function newForm() {
+    const d = Q.data, dr = draftGet() || {};
+    const files = (d.drafts || []).filter((f) => !dr.files || dr.files.includes(f.id) || true);
+    Q.form = { crn: dr.crn || '', reason: dr.reason || '', other: dr.other || '', count: dr.count || 0, dates: dr.dates || [], files, err: '' };
+    paintForm();
+  }
+  function fsave() { const f = Q.form; if (f) draftSet({ crn: f.crn, reason: f.reason, other: f.other, count: f.count, dates: f.dates, files: f.files.map((x) => x.id) }); }
+  function paintForm() {
+    let w = document.getElementById('dqForm');
+    if (!w) { w = document.createElement('div'); w.className = 'tp-modal dq-fm'; w.id = 'dqForm'; w.dir = 'rtl'; document.body.appendChild(w); }
+    const d = Q.data, f = Q.form, C = qcfg(), s = d.sections.find((x) => x.crn === f.crn);
+    const maxN = s ? Math.min(C.maxCount, s.absent) : 0;
+    const okDates = s && f.count && f.dates.length === +f.count;
+    const sum = s && f.reason && okDates && f.files.length && (f.reason !== C.other || f.other.trim().length >= 5);
+    w.innerHTML = `<form class="tp-card stack" data-tqf="new" novalidate><h2>طلب رفع حرمان جديد</h2>
+      <label>المقرر التدريبي والشعبة<select id="dqC"><option value="">اختر</option>${d.sections.map((x) => `<option value="${esc(x.crn)}"${x.crn === f.crn ? ' selected' : ''}${x.absent ? '' : ' disabled'}>${esc(x.course)} — الشعبة ${esc(x.crn)}${x.absent ? '' : ' (لا غياب مسجل)'}</option>`).join('')}</select></label>
+      ${s ? `<div class="tp-gnote ${s.deprived ? 'bad' : 'info'}">سجل الحضور: ${s.absent} ${s.absent === 1 ? 'غياب' : 'غيابات'} محتسبة من حد الحرمان ${s.dep}${s.deprived ? ' — محروم' : ''}. التأخير بأكثر من ${s.lateLimit} دقيقة يُحتسب غياباً.</div>
+        <label>عدد المحاضرات (اللقاءات) التي تم الغياب عنها<select id="dqN"><option value="">اختر</option>${Array.from({ length: maxN }, (_, i) => i + 1).map((n) => `<option${+f.count === n ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
+        ${f.count ? `<fieldset class="dq-dates"><legend>حدد ${f.count} من تواريخ غيابك المسجلة</legend>${s.abs.map((x) => `<label class="ck"><input type="checkbox" name="dqPD" value="${esc(x)}"${f.dates.includes(x) ? ' checked' : ''}> <span class="n">${esc(x)}</span></label>`).join('')}</fieldset>
+          <div class="sub">${f.dates.length} من ${f.count} محددة.</div>` : ''}` : ''}
+      <label>سبب الغياب<select id="dqR"><option value="">اختر</option>${C.reasons.map((x) => `<option${x === f.reason ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select></label>
+      ${f.reason === C.other ? `<label>وضّح السبب (إلزامي)<textarea id="dqO" rows="2">${esc(f.other)}</textarea></label>` : ''}
+      <div class="stack"><b>الشواهد والمستندات</b><div class="sub">PDF أو صورة، حتى ${C.maxMB} ميجابايت للملف، و${C.maxFiles} ملفات للطلب.</div>
+        <ul class="dq-files">${f.files.map((x) => `<li><span>${/pdf/.test(x.type) ? 'PDF' : 'صورة'}</span><b>${esc(x.name)}</b><small>${kb(x.size)}</small><button type="button" class="btn s" data-tq="file" data-id="${esc(x.id)}">معاينة</button><button type="button" class="btn s" data-tq="rm" data-id="${esc(x.id)}">حذف</button><button type="button" class="btn s" data-tq="rep" data-id="${esc(x.id)}">استبدال</button></li>`).join('')}</ul>
+        ${f.files.length < C.maxFiles ? `<label class="btn">${Q.up ? 'جارٍ الرفع…' : 'إرفاق ملف'}<input type="file" id="dqF" accept="application/pdf,image/jpeg,image/png,image/webp" multiple hidden></label>` : ''}</div>
+      <div class="tp-gnote warn">${esc(NOTICE)}</div>
+      ${sum ? `<div class="tp-gnote info"><b>ملخص الطلب</b><br>${esc(s.course)} — الشعبة ${esc(s.crn)}<br>${f.count} من ${s.absent} لقاءات مسجلة (${+f.count === s.absent ? 'مطابق للسجل' : 'جزئي'}): ${f.dates.map(ld).join('، ')}<br>السبب: ${esc(f.reason)}${f.reason === C.other ? ' — ' + esc(f.other) : ''}<br>المرفقات: ${f.files.length}</div>` : ''}
+      <div class="err" id="dqE"${f.err ? '' : ' hidden'}>${esc(f.err)}</div>
+      <div class="row"><button class="btn p" type="submit"${sum && !Q.up ? '' : ' disabled'}>إرسال طلب رفع الحرمان</button><button type="button" class="btn" data-tq="close">حفظ كمسودة وإغلاق</button><button type="button" class="btn" data-tq="discard">تجاهل المسودة</button></div></form>`;
+  }
+  /* الصور الكبيرة تُصغَّر في المتصفح قبل الرفع (أقصى بُعد 2000 بكسل) */
+  async function shrink(file, maxB) {
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type) || file.size <= maxB) return file;
+    const img = await createImageBitmap(file), k = Math.min(1, 2000 / Math.max(img.width, img.height));
+    const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    const b = await new Promise((res) => c.toBlob(res, 'image/jpeg', 0.85));
+    return new File([b], file.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' });
+  }
+  const b64 = (buf) => { let s = ''; const u = new Uint8Array(buf); for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode.apply(null, u.subarray(i, i + 32768)); return btoa(s); };
+  async function upload(list, replace) {
+    const f = Q.form, C = qcfg(), maxB = C.maxMB * 1048576;
+    Q.up = true; f.err = ''; paintForm();
+    try {
+      if (replace) { await W.rpc('dreq_file_del', { p_id: replace }); f.files = f.files.filter((x) => x.id !== replace); }
+      for (const raw of list) {
+        if (f.files.length >= C.maxFiles) { f.err = `الحد الأعلى ${C.maxFiles} ملفات.`; break; }
+        if (!/^(application\/pdf|image\/(jpeg|png|webp))$/.test(raw.type)) { f.err = `«${raw.name}»: الصيغ المقبولة PDF أو صورة.`; continue; }
+        const file = await shrink(raw, maxB);
+        if (file.size > maxB) { f.err = `«${raw.name}» أكبر من ${C.maxMB} ميجابايت.`; continue; }
+        const r = await W.rpc('dreq_file_put', { p_name: file.name, p_type: file.type, p_b64: b64(await file.arrayBuffer()) });
+        f.files.push(r);
+      }
+    } catch (e) { f.err = errMsg(e, 'تعذر رفع الملف.'); }
+    Q.up = false; fsave(); paintForm();
+  }
+  function docsForm(id) {
+    const r = Q.data.requests.find((x) => x.id === id); if (!r) return;
+    Q.form = { docs: id, files: [], err: '', note: '' };
+    let w = document.getElementById('dqForm');
+    if (!w) { w = document.createElement('div'); w.className = 'tp-modal dq-fm'; w.id = 'dqForm'; w.dir = 'rtl'; document.body.appendChild(w); }
+    const paint = () => { const f = Q.form, C = qcfg(); w.innerHTML = `<form class="tp-card stack" data-tqf="docs" novalidate><h2>استكمال المستندات</h2><div class="tp-gnote warn">${esc((r.docsReq || {}).text || '')}</div>
+      <ul class="dq-files">${f.files.map((x) => `<li><b>${esc(x.name)}</b><button type="button" class="btn s" data-tq="rm" data-id="${esc(x.id)}">حذف</button></li>`).join('')}</ul>
+      <label class="btn">${Q.up ? 'جارٍ الرفع…' : 'إرفاق ملف'}<input type="file" id="dqF" accept="application/pdf,image/jpeg,image/png,image/webp" multiple hidden></label>
+      <label>ملاحظة (اختيارية)<textarea id="dqNote" rows="2">${esc(f.note)}</textarea></label><div class="err"${f.err ? '' : ' hidden'}>${esc(f.err)}</div>
+      <div class="row"><button class="btn p" type="submit"${f.files.length && !Q.up ? '' : ' disabled'}>إرسال المستندات</button><button type="button" class="btn" data-tq="close">إغلاق</button></div></form>`; };
+    Q.paintDocs = paint; paint();
+  }
+  const fpaint = () => { if (Q.form && Q.form.docs) Q.paintDocs(); else paintForm(); };
+  document.addEventListener('change', async (ev) => {
+    const t = ev.target; if (!t || !t.closest || !t.closest('#dqForm')) return;
+    const f = Q.form; if (!f) return;
+    if (t.id === 'dqC') { f.crn = t.value; f.count = 0; f.dates = []; }
+    else if (t.id === 'dqN') { f.count = +t.value || 0; f.dates = f.dates.slice(0, f.count); }
+    else if (t.name === 'dqPD') { const v = t.value; if (t.checked) { if (f.dates.length >= f.count) { t.checked = false; toast(`حدد ${f.count} تواريخ فقط.`); return; } f.dates.push(v); } else f.dates = f.dates.filter((x) => x !== v); }
+    else if (t.id === 'dqR') f.reason = t.value;
+    else if (t.id === 'dqF') { const L = [...t.files]; const rep = Q.rep; Q.rep = null; if (f.docs) { await uploadDocs(L); return; } await upload(L, rep); return; }
+    else return;
+    fsave(); fpaint();
+  });
+  document.addEventListener('input', (ev) => { const t = ev.target; if (!t || !Q.form) return; if (t.id === 'dqO') { Q.form.other = t.value; fsave(); } if (t.id === 'dqNote') Q.form.note = t.value; });
+  async function uploadDocs(L) {
+    const f = Q.form, maxB = qcfg().maxMB * 1048576; Q.up = true; f.err = ''; Q.paintDocs();
+    try { for (const raw of L) { const file = await shrink(raw, maxB); if (file.size > maxB) { f.err = `«${raw.name}» أكبر من الحد.`; continue; } f.files.push(await W.rpc('dreq_file_put', { p_name: file.name, p_type: file.type, p_b64: b64(await file.arrayBuffer()) })); } }
+    catch (e) { f.err = errMsg(e, 'تعذر رفع الملف.'); }
+    Q.up = false; Q.paintDocs();
+  }
+  const closeForm = () => { const w = document.getElementById('dqForm'); if (w) w.remove(); Q.form = null; };
+  document.addEventListener('click', async (ev) => {
+    const b = ev.target.closest && ev.target.closest('[data-tq]'); if (!b) return;
+    const k = b.dataset.tq;
+    if (k === 'reload') { Q.err = ''; Q.loaded = false; qload(); repaint(); }
+    else if (k === 'new') { Q.done = ''; newForm(); }
+    else if (k === 'docs') { docsForm(b.dataset.id); }
+    else if (k === 'close') closeForm();
+    else if (k === 'discard') { const f = Q.form; for (const x of (f && f.files) || []) { try { await W.rpc('dreq_file_del', { p_id: x.id }); } catch (e) { /* */ } } draftSet(null); closeForm(); qload(); }
+    else if (k === 'rm') { try { await W.rpc('dreq_file_del', { p_id: b.dataset.id }); Q.form.files = Q.form.files.filter((x) => x.id !== b.dataset.id); fsave(); fpaint(); } catch (e) { toast(errMsg(e, 'تعذر الحذف.')); } }
+    else if (k === 'rep') { Q.rep = b.dataset.id; const i = document.getElementById('dqF'); if (i) i.click(); }
+    else if (k === 'file') { const w = window.open('', '_blank'); try { const f = await W.rpc('dreq_file_get', { p_id: b.dataset.id }); const bin = atob(f.b64), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); const url = URL.createObjectURL(new Blob([u8], { type: f.type })); if (w) w.location.href = url; setTimeout(() => URL.revokeObjectURL(url), 120000); } catch (e) { if (w) w.close(); toast(errMsg(e, 'تعذر فتح الملف.')); } }
+  });
+  document.addEventListener('submit', async (ev) => {
+    const fm = ev.target.closest && ev.target.closest('[data-tqf]'); if (!fm) return;
+    ev.preventDefault(); ev.stopPropagation();
+    const f = Q.form; if (!f) return;
+    const btn = fm.querySelector('button[type=submit]'); if (btn) btn.disabled = true;
+    try {
+      if (fm.dataset.tqf === 'docs') {
+        await W.rpc('dreq_complete', { p_id: f.docs, p_files: f.files.map((x) => x.id), p_note: f.note || '' });
+        Q.done = 'أُرسلت المستندات، وعاد طلبك للمراجعة.';
+      } else {
+        const r = await W.rpc('dreq_submit', { p: { crn: f.crn, reason: f.reason, other: f.other, count: +f.count, dates: f.dates, files: f.files.map((x) => x.id) } });
+        draftSet(null);
+        Q.done = `تم استلام طلبك بنجاح (رقم الطلب ${r.id})، وسيتم إشعار مدرب المقرر لمراجعته. يمكنك متابعة حالة الطلب من خلال قسم طلباتي السابقة.`;
+      }
+      closeForm(); qload();
+    } catch (e) { f.err = errMsg(e, 'تعذر الإرسال.'); if (btn) btn.disabled = false; fpaint(); }
+  }, true);
+
+  /* ---------- شاشة الدخول: من لا يملك حساب دخول ---------- */
+  const TPL = 'السلام عليكم ورحمة الله،\nأنا المتدرب: \nالرقم التدريبي: \nالمقرر: \nالشعبة: \nليس لدي حساب دخول في منصة حاضر، وأرغب في تقديم طلب رفع حرمان.';
+  window.HAADER_DREQ_GATE = () => `<div class="dq-tg"><p>ليس لديك حساب دخول؟ تواصل مع مسؤول المنصة عبر تليجرام</p><div class="row"><a class="btn" href="${TG}" target="_blank" rel="noopener">t.me/gbgab</a><button type="button" class="btn s" data-act="dq-tg-copy">نسخ قالب الرسالة</button></div><small>أرسل اسمك ورقمك التدريبي والمقرر والشعبة.</small></div>`;
+  ACT['dq-tg-copy'] = async () => { try { await navigator.clipboard.writeText(TPL); toast('نُسخ قالب الرسالة. الصقه في تليجرام وأكمل بياناتك.'); } catch (e) { toast('انسخ الرسالة يدوياً: الاسم والرقم التدريبي والمقرر والشعبة.'); } };
+
+  window.HAADER_DREQ = { portalCard, D, Q, clock, list, openReq };
+})();

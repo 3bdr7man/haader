@@ -9,7 +9,7 @@
    ==================================================================== */
 if (document.getElementById('shell') && !window.HAADER_WEB) (() => {
   const SRV = 'Supabase', PROJECT = 'urtdulwbpabslicxtsoa', EVERY = 10000;
-  const COLS = ['sections', 'marks', 'notes', 'meta', 'qrs', 'warnlog', 'bosla', 'bviol', 'bcase', 'bforms', 'gsec', 'gmarks', 'gcfg', 'gsnap', 'gops', 'gvis', 'accounts', 'tacc', 'dreq', 'dlist'];
+  const COLS = ['sections', 'marks', 'notes', 'meta', 'qrs', 'warnlog', 'bosla', 'bviol', 'bcase', 'bforms', 'gsec', 'gmarks', 'gcfg', 'gsnap', 'gops', 'gvis', 'accounts', 'tacc', 'dreq', 'dlist', 'exc'];
   /* الحسابات: تُنقل بياناتها (الاسم والدور والصلاحيات والحالة وآخر دخول) دون بصمات كلمات المرور،
      ولا يُحذف منها شيء هنا. دخول نسخة Claude لصاحب المنصة بحسابه في Claude، فلا يتأثر بتغيير كلمة المرور */
   const CRED = ['salt', 'iter', 'hash', 'mustChange'];

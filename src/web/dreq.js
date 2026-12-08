@@ -282,6 +282,7 @@ if (document.getElementById('shell')) (() => {
       const d = await SRV(fn, args);
       if (d && d.id) { A.raw.dreq[d.id] = d; }
       D.sub = null; toast(ok); D.U = null;
+      if (W && W.bump && /reinst/.test(fn)) ['marks', 'notes', 'meta', 'dlist'].forEach((c) => W.bump(c));
       try { rebuild(); } catch (e) { /* */ }
       render(true); reopen();
     } catch (x) { toast(errMsg(x, 'تعذر تنفيذ الإجراء.')); if (btn) btn.disabled = false; }

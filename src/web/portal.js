@@ -10,9 +10,9 @@
 if (document.getElementById('shell')) (() => {
   const W = window.HAADER_WEB || null;
   const P = { me: null, data: null, m: null, qr: null, busy: false, err: '', pv: null };
-  const DAYS_AR = { 'ح': 'حاضر', 'غ': 'غائب', 'س': 'مستأذن', 'ملغ': 'محاضرة ملغاة', 'سحب': 'منسحب' };
+  const DAYS_AR = { 'ح': 'حاضر', 'غ': 'غائب', 'س': 'مستأذن', 'ملغ': 'محاضرة ملغاة', 'سحب': 'منسحب', 'ث': 'استثناء قبل الاختبار النهائي', 'أعيد من الحرمان': 'أعيد من الحرمان' };
   const codeText = (c) => (!c ? '—' : H.isLate(c) ? `متأخر ${H.lateMin(c)} د` : DAYS_AR[c] || c);
-  const codeTone = (c) => (!c ? '' : c === 'ح' ? 'ok' : c === 'غ' ? 'bad' : H.isLate(c) ? 'warn' : c === 'س' ? 'info' : '');
+  const codeTone = (c) => (!c ? '' : c === 'ح' || c === 'ث' ? 'ok' : c === 'غ' ? 'bad' : H.isLate(c) ? 'warn' : c === 'س' ? 'info' : '');
   const WHY = {
     format: 'هذا ليس رمز تحضير من منصة حاضر.', unknown: 'الرمز لا يخص أي جلسة تحضير.', forged: 'الرمز غير صحيح.',
     revoked: 'ألغى المدرب هذا الرمز وأصدر رمزاً جديداً. امسح الرمز المعروض الآن.', early: 'لم يبدأ التحضير بعد.',

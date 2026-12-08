@@ -32,3 +32,6 @@
 .tp-gnote.bad{border-inline-start-color:var(--bad,#B3261E);background:color-mix(in srgb,var(--bad,#B3261E) 8%,transparent)}
 .tp-gnote.info{border-inline-start-color:var(--info,#0066CC);background:color-mix(in srgb,var(--info,#0066CC) 8%,transparent)}
 @media (max-width:600px){.dq-bar input{min-width:0;width:100%}.dq-grid{grid-template-columns:1fr}}
+.exc-t .exc-det>td{background:var(--surface2,#F5F8FB);padding:6px 10px}
+.exc-t .exc-det table{width:100%;font-size:13px}
+.chip.exc{background:#14532D;color:#fff;border-color:#14532D}

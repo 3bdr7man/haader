@@ -62,7 +62,7 @@ const ok = (c, m) => { if (c) { pass++; console.log('  ✓ ' + m); } else { fail
   console.log('\n— القائمة —');
   const nav = await p.evaluate(() => NAV.map(([g, i]) => [g || '', i.map((x) => x[0])]));
   ok(nav[0][1].join(',') === 'home,inbox,find', 'أعلى القائمة: الرئيسية ثم الإشعارات ثم البحث');
-  ok(nav.find((g) => g[0] === 'التقارير')[1][0] === 'rephub', 'مركز التقارير أول مجموعة التقارير');
+  ok(nav.find((g) => g[0] === 'التقارير والإحصائيات')[1][0] === 'rephub', 'مركز التقارير أول مجموعة التقارير');
   const allKeys = await p.evaluate(() => NAV.flatMap(([, i]) => i.map((x) => x[0])));
   const missing = await p.evaluate((ks) => ks.filter((k) => !VIEWS[k]), allKeys);
   ok(!missing.length, 'كل عنصر قائمة له واجهة فعلية' + (missing.length ? ': ' + missing.join(',') : ''));

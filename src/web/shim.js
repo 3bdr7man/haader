@@ -87,8 +87,26 @@
     location.reload();
   }
 
+  /* ---------- استعراض فصل تدريبي سابق للقراءة فقط ----------
+     يُختار من صفحة الأعوام والفصول ويبقى في هذا التبويب وحده. تُقرأ بيانات الفصل
+     من doc_term، وتبقى البيانات العامة (الحسابات والإعدادات) من doc، وتُمنع أي كتابة
+     إلا سجل الدخول، فلا يُعدَّل فصل سابق ولا تختلط بياناته بالفصل الحالي. */
+  const TV = (() => { const v = sstore.get('haader.termview'); return v && /^\d{4}-[123]$/.test(v) ? v : null; })();
+  const TMETA = new Set(['calendar', 'excuses', 'reinstated', 'lectures', 'timeline', 'audit', 'rayat']);
+  const TCOLS = new Set(['sections', 'marks', 'notes', 'qrs', 'gsec', 'gmarks', 'gsnap', 'gops', 'gvis', 'dlist', 'dreq', 'exc', 'warnlog', 'glog', 'glogs']);
+  const termCol = (col, id) => (col === 'meta' ? TMETA.has(id) : TCOLS.has(col) || /^glogs?\//.test(col));
+  const RO_RPC = new Set(['login_salt', 'whoami', 'term_state', 'term_compare', 'term_log_list', 'email_check', 'advisor_lookup', 'pw_change_log']);
+  const roErr = () => new HErr('أنت تستعرض فصلاً تدريبياً سابقاً للقراءة فقط. ارجع إلى الفصل الحالي لأي تعديل.', 403, 'read_only');
+  function roBlocked(path, o) {
+    if (!TV) return false;
+    if (path.startsWith('rpc/')) return !RO_RPC.has(path.slice(4).split('?')[0]);
+    if (!/^doc(\?|$)/.test(path) || !o.method || o.method === 'GET') return false;
+    try { const b = JSON.parse(o.body || 'null'); const l = Array.isArray(b) ? b : [b]; return !(o.method === 'POST' && l.length && l.every((x) => x && x.col === 'logins')); } catch (e) { return true; }
+  }
+
   /* ---------- طبقة الوصول إلى القاعدة ---------- */
   async function api(path, opts = {}, retried) {
+    if (roBlocked(path, opts)) throw roErr();
     if (S.token && S.exp - Date.now() < 60000) await refresh();
     const o = Object.assign({}, opts);
     o.headers = Object.assign({ apikey: CFG.key, 'Content-Type': 'application/json' }, S.token ? { Authorization: 'Bearer ' + S.token } : {}, opts.headers || {});
@@ -114,7 +132,13 @@
   };
   const SUBS = {};
   let RT = null, poll = null;
-  const fetchCol = (col) => api('doc?col=eq.' + esc(col) + '&select=id,data');
+  const fetchCol = (col) => {
+    if (!TV) return api('doc?col=eq.' + esc(col) + '&select=id,data');
+    const past = 'doc_term?term=eq.' + esc(TV) + '&col=eq.' + esc(col) + '&select=id,data';
+    if (col === 'meta') return Promise.all([api('doc?col=eq.meta&select=id,data'), api(past)]).then(([a, b]) => a.filter((r) => !TMETA.has(r.id)).concat(b));
+    return api(termCol(col) ? past : 'doc?col=eq.' + esc(col) + '&select=id,data');
+  };
+  const tableOf = (col, id) => (TV && termCol(col, id) ? 'doc_term?term=eq.' + esc(TV) + '&' : 'doc?');
   function bump(col) {
     const L = SUBS[col]; if (!L || !L.length) return;
     clearTimeout(L.t);
@@ -124,7 +148,7 @@
     }, 120);
   }
   async function startRealtime() {
-    if (RT || !window.supabase || !S.token) return;
+    if (RT || TV || !window.supabase || !S.token) return;
     try {
       RT = window.supabase.createClient(CFG.url, CFG.key, { auth: { persistSession: false, autoRefreshToken: false } });
       RT.realtime.setAuth(S.token);
@@ -137,7 +161,7 @@
     return {
       id, path: col + '/' + id,
       async get() {
-        const rows = await api('doc?col=eq.' + esc(col) + '&id=eq.' + esc(id) + '&select=id,data');
+        const rows = await api(tableOf(col, id) + 'col=eq.' + esc(col) + '&id=eq.' + esc(id) + '&select=id,data');
         const r = rows && rows[0];
         return { id, exists: !!r, data: () => (r ? JSON.parse(JSON.stringify(r.data || {})) : undefined), metadata: { fromCache: false } };
       },
@@ -162,7 +186,7 @@
       limit(n) { return query(col, Object.assign({}, q, { limit: n })); },
       where(f, op, v) { if (op !== '==') throw new HErr('عملية استعلام غير مدعومة', 400); return query(col, Object.assign({}, q, { where: (q.where || []).concat([`data->>${f}=eq.${esc(v)}`]) })); },
       async get() {
-        let u = 'doc?col=eq.' + esc(col) + '&select=id,data';
+        let u = tableOf(col) + 'col=eq.' + esc(col) + '&select=id,data';
         (q.where || []).forEach((w) => { u += '&' + w; });
         if ((q.order || []).length) u += '&order=' + q.order.join(',');
         if (q.limit) u += '&limit=' + q.limit;
@@ -285,7 +309,7 @@
   if (qrIn) { sstore.set('haader.qr', decodeURIComponent(qrIn[1])); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* */ } }
 
   window.HAADER_WEB = {
-    S, CFG, api, rpc, login, sb: { u: CFG.url, k: CFG.key }, signOut, verifyPassword, pbkdf2, bump, store, sstore, HErr,
+    S, CFG, api, rpc, login, termView: TV, setTermView(v) { sstore.set('haader.termview', v && /^\d{4}-[123]$/.test(v) ? v : null); location.reload(); }, sb: { u: CFG.url, k: CFG.key }, signOut, verifyPassword, pbkdf2, bump, store, sstore, HErr,
     get phase() { return S.phase; },
     get me() { return S.me; },
     takeFlash() { const f = sstore.get('haader.flash'); sstore.set('haader.flash', null); return f || ''; },

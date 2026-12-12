@@ -1160,6 +1160,10 @@ tr.dim td{opacity:.55}
 .dq-steps li.skip{opacity:.45}
 .dq-feed summary{cursor:pointer;display:flex;gap:8px;align-items:center}.dq-flist{margin:10px 0}.dq-flist li{padding:6px 8px;border-radius:8px}.dq-flist li.new{background:var(--infobg)}
 @media (max-width:600px){.dq-steps li{font-size:11px}}
+/* لوحة المتابعة والتقارير */
+.dq-dbar{align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+.dq-dbar label{display:flex;align-items:center;gap:6px;font-weight:700}
+.dq-t td.n.warn{color:var(--warn);font-weight:700}.dq-t td.n.bad{color:var(--bad);font-weight:700}
 </style>
 <div id="gate" dir="rtl" lang="ar"></div>
 <div id="shell" dir="rtl" lang="ar" hidden>
@@ -1168,7 +1172,7 @@ tr.dim td{opacity:.55}
 </div>
 <div id="toast" role="status" dir="rtl" hidden></div>
 <div id="tip" dir="rtl" hidden></div>
-<script>window.HAADER_CFG={"url": "https://urtdulwbpabslicxtsoa.supabase.co", "key": "sb_publishable_6VS8qehDCUIjjOOgB6hchg_w9J-4ubi"};window.HAADER_BUILD="bc9d3c5485a6";</script>
+<script>window.HAADER_CFG={"url": "https://urtdulwbpabslicxtsoa.supabase.co", "key": "sb_publishable_6VS8qehDCUIjjOOgB6hchg_w9J-4ubi"};window.HAADER_BUILD="04c146193ba2";</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" crossorigin="anonymous"></script>
 <script>
 /* ====================================================================
@@ -9707,15 +9711,89 @@ if (document.getElementById('shell')) (() => {
   const latest = (crn, tid) => list().filter((r) => r.crn === crn && r.tid === tid).sort((a, b) => String(b.at).localeCompare(String(a.at)))[0];
   const WHERE = { none: ['لم يقدّم طلباً', 'المتدرب'], rejected: ['طلبه مرفوض', 'المتدرب'], docs: ['بانتظار مستنداته', 'المتدرب'], new: ['طلب جديد', 'المدرب'], review: ['قيد المراجعة', 'المدرب'], accepted: ['عذر مقبول ينتظر قرار الإعادة', 'المدرب'], reinstated: ['أُعيد', '—'] };
 
+  /* ---------- لوحة رئيس القسم والتقارير الشهرية (للاطلاع: لا تغيّر أي طلب) ----------
+     تُحسب من الطلبات التي يتيحها الخادم لرئيس القسم والمسؤول والاطلاع، وتُصدَّر Excel أو PDF.
+     الشهر هجري (أم القرى) حسب تاريخ تقديم الطلب. */
+  const HM = (iso) => { try { const p = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', { timeZone: 'Asia/Riyadh', year: 'numeric', month: 'numeric' }).formatToParts(new Date(iso)); const g = (t) => +(p.find((x) => x.type === t) || {}).value; return `${g('year')}-${String(g('month')).padStart(2, '0')}`; } catch (e) { return ''; } };
+  const HMN = ['محرم', 'صفر', 'ربيع الأول', 'ربيع الآخر', 'جمادى الأولى', 'جمادى الآخرة', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة'];
+  const hmLabel = (k) => { if (!k || k === 'all') return 'كل الفترة'; const [y, m] = k.split('-'); return `${HMN[+m - 1] || m} ${y}هـ`; };
+  const FIRST_ACT = ['قبول العذر', 'رفض الطلب', 'طلب استكمال مستندات'];
+  /* أيام أول رد من مدرب المقرر: من التقديم إلى أول قبول أو رفض أو طلب استكمال */
+  function firstReply(r) { const l = (r.log || []).find((x) => Array.isArray(x) && FIRST_ACT.includes(x[1])); return l ? Math.max(0, (Date.parse(l[0]) - Date.parse(r.at)) / 864e5) : null; }
+  const avg = (a) => (a.length ? a.reduce((s, x) => s + x, 0) / a.length : null);
+  const d1 = (x) => (x === null || x === undefined ? '—' : x.toFixed(1));
+  const rate = (a, b) => (b ? a / b : null);
+  function dashData(month) {
+    const ALL = list(), L = ALL.filter((r) => month === 'all' || HM(r.at) === month);
+    const grp = (key) => { const o = {}; L.forEach((r) => { const k = key(r); (o[k] = o[k] || []).push(r); }); return o; };
+    const sum = (R) => { const c = (f) => R.filter(f).length, dec = c((r) => ['accepted', 'reinstated', 'rejected'].includes(r.status)), ok = c((r) => ['accepted', 'reinstated'].includes(r.status)), fr = R.map(firstReply).filter((x) => x !== null);
+      return { n: R.length, pend: c((r) => PENDING.includes(r.status)), docs: c((r) => r.status === 'docs'), ok, rj: c((r) => r.status === 'rejected'), ri: c((r) => r.status === 'reinstated'), wait: c((r) => r.status === 'accepted'), over: c((r) => clock(r).over), dec, okRate: rate(ok, dec), avgReply: avg(fr), late: fr.filter((x) => x > cfg().deadline).length }; };
+    const T = sum(L);
+    const bySec = Object.entries(grp((r) => r.crn)).map(([crn, R]) => Object.assign({ crn, course: R[0].course || '', trainer: R[0].trainerName || '' }, sum(R))).sort((a, b) => b.n - a.n);
+    const byRsn = Object.entries(grp((r) => r.reason || '—')).map(([rsn, R]) => Object.assign({ rsn }, sum(R))).sort((a, b) => b.n - a.n);
+    const byTr = Object.entries(grp((r) => r.trainerName || '—')).map(([tr, R]) => Object.assign({ tr }, sum(R))).sort((a, b) => b.n - a.n);
+    /* المتكررون: مرات الإعادة القائمة في كل المقررات (الملغى لا يُحتسب)، وعدد طلباتهم */
+    const per = {}; ALL.forEach((r) => { const p = per[r.tid] || (per[r.tid] = { tid: r.tid, name: r.name, reqs: 0, ri: 0, rj: 0, c: new Set() }); p.reqs++; if (r.status === 'reinstated') { p.ri++; p.c.add(r.course); } if (r.status === 'rejected') p.rj++; });
+    const rep = Object.values(per).filter((p) => p.ri >= 1 || p.reqs >= 2).sort((a, b) => b.ri - a.ri || b.reqs - a.reqs);
+    const months = [...new Set(ALL.map((r) => HM(r.at)).filter(Boolean))].sort().reverse();
+    return { L, T, bySec, byRsn, byTr, rep, months, U: unresolvedRows() };
+  }
+  if (!D.month) D.month = HM(new Date().toISOString()) || 'all';
+  function dashHtml() {
+    const X = dashData(D.month), T = X.T, C = cfg();
+    const opts = [...new Set([D.month, HM(new Date().toISOString()), ...X.months])].filter((k) => k && k !== 'all');
+    const pick = `<select data-change="dq-month" aria-label="الشهر">${opts.map((k) => `<option value="${esc(k)}"${k === D.month ? ' selected' : ''}>${esc(hmLabel(k))}</option>`).join('')}<option value="all"${D.month === 'all' ? ' selected' : ''}>كل الفترة</option></select>`;
+    const bar = `<div class="row dq-dbar"><label>الشهر ${pick}</label><button class="btn s" data-act="dq-xl">تصدير Excel</button><button class="btn s" data-act="dq-pdf">تقرير PDF</button><span class="sub">الشهر حسب تاريخ تقديم الطلب. اللوحة للمتابعة فقط، والقرار لمدرب المقرر.</span></div>`;
+    const tiles = `<div class="tiles">${tile(T.n, 'طلبات الشهر')}${tile(T.pend, 'معلقة دون قرار', T.docs ? `منها ${T.docs} بانتظار مستندات` : '', T.pend ? 'warn' : '')}${tile(T.over, 'تجاوزت المهلة', `${C.deadline} أيام`, T.over ? 'bad' : '')}${tile(pc(T.okRate), 'نسبة قبول العذر', `${T.ok} من ${T.dec} قرار`)}${tile(T.rj, 'مرفوضة')}${tile(T.ri, 'أُعيدوا من الحرمان', T.wait ? `${T.wait} ينتظرون قرار الإعادة` : '', T.wait ? 'warn' : '')}${tile(d1(T.avgReply), 'متوسط أيام أول رد', T.late ? `${T.late} تجاوزت المهلة` : '', T.late ? 'warn' : '')}${tile(X.U.length, 'محرومون دون معالجة', 'الآن', X.U.length ? 'warn' : '')}</div>`;
+    const tb = (head, rows) => (rows.length ? `<div class="tw"><table class="dq-t"><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>` : '<div class="sub">لا طلبات في هذا الشهر.</div>');
+    const n = (v, k) => `<td class="n${k ? ' ' + k : ''}">${v}</td>`;
+    const sec = tb(['الشعبة والمقرر', 'المدرب', 'الطلبات', 'معلقة', 'متأخرة', 'مقبولة', 'مرفوضة', 'أُعيدوا', 'متوسط أول رد'], X.bySec.map((s) => `<tr><td>${esc(s.course)} <small class="n">${esc(s.crn)}</small></td><td>${esc(s.trainer)}</td>${n(s.n)}${n(s.pend, s.pend ? 'warn' : '')}${n(s.over, s.over ? 'bad' : '')}${n(s.ok)}${n(s.rj)}${n(s.ri)}${n(d1(s.avgReply))}</tr>`));
+    const tr = tb(['المدرب', 'الطلبات', 'قرارات', 'معلقة', 'متأخرة', 'متوسط أول رد (يوم)', 'ردود بعد المهلة'], X.byTr.map((s) => `<tr><td>${esc(s.tr)}</td>${n(s.n)}${n(s.dec)}${n(s.pend)}${n(s.over, s.over ? 'bad' : '')}${n(d1(s.avgReply))}${n(s.late, s.late ? 'warn' : '')}</tr>`));
+    const rs = tb(['السبب', 'الطلبات', 'مقبولة', 'مرفوضة', 'نسبة القبول'], X.byRsn.map((s) => `<tr><td>${esc(s.rsn)}</td>${n(s.n)}${n(s.ok)}${n(s.rj)}${n(pc(s.okRate))}</tr>`));
+    const rp = X.rep.length ? `<div class="tw"><table class="dq-t"><thead><tr><th>المتدرب</th><th>مرات الإعادة</th><th>الطلبات</th><th>المرفوضة</th><th>المقررات</th><th></th></tr></thead><tbody>${X.rep.slice(0, 50).map((p) => `<tr><td><b>${esc(p.name)}</b> ${lvChip(p.ri)}<br><small class="n">${esc(p.tid)}</small></td>${n(p.ri)}${n(p.reqs)}${n(p.rj)}${n(p.c.size)}<td><button class="btn s" data-act="dq-cnt" data-id="${esc(p.tid)}">التفاصيل</button></td></tr>`).join('')}</tbody></table></div>` : '<div class="sub">لا متكررين: لم يُعَد أي متدرب، ولم يقدّم أحد أكثر من طلب.</div>';
+    return `${bar}${tiles}<h3>حسب الشعبة</h3>${sec}<h3>حسب المدرب</h3>${tr}<h3>حسب سبب الغياب</h3>${rs}<h3>المتكررون <small class="sub">كل الفترة، في كل المقررات</small></h3>${rp}`;
+  }
+  CHG['dq-month'] = (e) => { D.month = e.value; render(true); };
+  VIEW_CHG.add('dq-month');
+  ['dq-xl', 'dq-pdf'].forEach((a) => VIEW_ACTS.add(a));
+  const repName = () => `تقرير طلبات رفع الحرمان - ${hmLabel(D.month)}`;
+  ACT['dq-xl'] = async () => {
+    toast('جارٍ تجهيز الملف…');
+    let XL; try { XL = await loadXLSX(); } catch (e) { toast('تعذر تحميل مكتبة Excel.'); return; }
+    const X = dashData(D.month), T = X.T, wb = XL.utils.book_new(); wb.Workbook = { Views: [{ RTL: true }] };
+    const add = (rows, name) => { const ws = XL.utils.aoa_to_sheet(rows); ws['!views'] = [{ RTL: true }]; XL.utils.book_append_sheet(wb, ws, name.slice(0, 31)); };
+    const num = (x) => (x === null || x === undefined ? '' : +x.toFixed(4));
+    add([[`${COLLEGE} — ${repName()}`], [`أُعدّ في ${fmtAt(new Date().toISOString())}`], [], ['البند', 'القيمة'], ['طلبات الشهر', T.n], ['معلقة دون قرار', T.pend], ['منها بانتظار مستندات', T.docs], ['تجاوزت المهلة', T.over], ['قرارات العذر', T.dec], ['مقبولة', T.ok], ['مرفوضة', T.rj], ['نسبة قبول العذر', num(T.okRate)], ['أُعيدوا من الحرمان', T.ri], ['ينتظرون قرار الإعادة', T.wait], ['متوسط أيام أول رد', num(T.avgReply)], ['ردود بعد المهلة', T.late], ['محرومون دون معالجة (الآن)', X.U.length], [], ['اللوحة للمتابعة فقط، والقرار لمدرب المقرر وفق الصلاحيات واللوائح.']], 'الملخص');
+    add([['رقم الشعبة', 'المقرر', 'المدرب', 'الطلبات', 'معلقة', 'متأخرة', 'مقبولة', 'مرفوضة', 'أُعيدوا', 'متوسط أول رد (يوم)'], ...X.bySec.map((s) => [s.crn, s.course, s.trainer, s.n, s.pend, s.over, s.ok, s.rj, s.ri, num(s.avgReply)])], 'حسب الشعبة');
+    add([['المدرب', 'الطلبات', 'قرارات', 'معلقة', 'متأخرة', 'متوسط أول رد (يوم)', 'ردود بعد المهلة'], ...X.byTr.map((s) => [s.tr, s.n, s.dec, s.pend, s.over, num(s.avgReply), s.late])], 'حسب المدرب');
+    add([['السبب', 'الطلبات', 'مقبولة', 'مرفوضة', 'نسبة القبول'], ...X.byRsn.map((s) => [s.rsn, s.n, s.ok, s.rj, num(s.okRate)])], 'حسب السبب');
+    add([['الرقم التدريبي', 'الاسم', 'مرات الإعادة', 'المستوى', 'الطلبات', 'المرفوضة', 'المقررات'], ...X.rep.map((p) => [p.tid, p.name, p.ri, LVT[lvOf(p.ri)] || '', p.reqs, p.rj, p.c.size])], 'المتكررون');
+    add([['رقم الطلب', 'تاريخ التقديم', 'الرقم التدريبي', 'الاسم', 'الشعبة', 'المقرر', 'المدرب', 'السبب', 'عدد اللقاءات', 'الحالة', 'أيام أول رد', 'مرجع الإعادة'], ...X.L.map((r) => [r.id, fmtAt(r.at), r.tid, r.name, r.crn, r.course, r.trainerName || '', r.reason || '', (r.dates || []).length || r.count || '', (ST[r.status] || [r.status])[0], num(firstReply(r)), (r.reinst && r.reinst.ref) || ''])], 'الطلبات');
+    await save(`${repName()}.xlsx`, new Blob([XL.write(wb, { type: 'array', bookType: 'xlsx' })]));
+  };
+  ACT['dq-pdf'] = () => {
+    const X = dashData(D.month), T = X.T;
+    const t = (head, rows) => (rows.length ? `<table><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>` : '<p>لا طلبات في هذه الفترة.</p>');
+    const body = `${docHead(`${esc(repName())}<br>${ORG} – ${COLLEGE}`)}
+      <h3>الملخص</h3>${t(['طلبات الشهر', 'معلقة', 'تجاوزت المهلة', 'مقبولة', 'مرفوضة', 'نسبة القبول', 'أُعيدوا', 'متوسط أول رد (يوم)', 'محرومون دون معالجة'], [[T.n, T.pend, T.over, T.ok, T.rj, pc(T.okRate), T.ri, d1(T.avgReply), X.U.length]])}
+      <h3>حسب الشعبة</h3>${t(['الشعبة', 'المقرر', 'المدرب', 'الطلبات', 'معلقة', 'متأخرة', 'مقبولة', 'مرفوضة', 'أُعيدوا', 'متوسط أول رد'], X.bySec.map((s) => [s.crn, s.course, s.trainer, s.n, s.pend, s.over, s.ok, s.rj, s.ri, d1(s.avgReply)]))}
+      <h3>حسب المدرب</h3>${t(['المدرب', 'الطلبات', 'قرارات', 'معلقة', 'متأخرة', 'متوسط أول رد', 'ردود بعد المهلة'], X.byTr.map((s) => [s.tr, s.n, s.dec, s.pend, s.over, d1(s.avgReply), s.late]))}
+      <h3>حسب سبب الغياب</h3>${t(['السبب', 'الطلبات', 'مقبولة', 'مرفوضة', 'نسبة القبول'], X.byRsn.map((s) => [s.rsn, s.n, s.ok, s.rj, pc(s.okRate)]))}
+      <h3>المتكررون (كل الفترة)</h3>${t(['الرقم التدريبي', 'الاسم', 'مرات الإعادة', 'المستوى', 'الطلبات', 'المرفوضة'], X.rep.slice(0, 40).map((p) => [p.tid, p.name, p.ri, LVT[lvOf(p.ri)] || '—', p.reqs, p.rj]))}
+      <p style="font-size:12px;color:#555">أُعدّ في ${esc(fmtAt(new Date().toISOString()))}. التقرير للمتابعة فقط، والقرار لمدرب المقرر وفق الصلاحيات واللوائح.</p>
+      <div class="sign"><div>رئيس القسم: ....................</div><div>التوقيع: ....................</div></div>${PRINT_JS}`;
+    save(`${repName()}.html`, printDoc(repName(), body));
+  };
+
   VIEWS.dreq = () => {
     const L = list(), s = stats(L), C = cfg(), U = unresolvedRows();
     if (W) loadU(false);
     const head = gHead('طلبات رفع الحرمان', isHead() ? 'متابعة طلبات الأقسام وقرارات المدربين، والتصعيد عند تجاوز المهلة.' : seeAll() ? 'كل طلبات رفع الحرمان وقراراتها.' : 'طلبات متدربي شعبك: قبول العذر أو رفضه أو طلب استكماله، ثم قرار الإعادة من الحرمان.', `${W ? '<button class="btn s" data-act="dq-refresh">تحديث</button>' : ''}`);
     const ro = !W ? '<div class="gnote info">نسخة للاطلاع: الطلبات والقرارات كما في الرابط الرسمي للمنصة، والإجراءات تُتخذ منه.</div>' : '';
     const esc8 = s.ov && (isHead() || seeAll()) ? `<div class="gnote bad"><b>تصعيد:</b> ${s.ov} ${s.ov === 1 ? 'طلب تجاوز' : 'طلبات تجاوزت'} مهلة الأيام ${C.deadline} دون قرار. التأخر لا يعني القبول؛ الطلب يبقى معلقاً حتى يقرر مدرب المقرر.<ul>${L.filter((r) => clock(r).over).map((r) => `<li>${esc(r.id)} — ${esc(r.name)} — ${esc(r.course)} (${esc(r.crn)}) — المدرب: ${esc(r.trainerName || '')} — مضى ${clock(r).e} يوم</li>`).join('')}</ul></div>` : '';
-    const tabs = `<div class="tabs dq-tabs">${[['req', `الطلبات (${s.all})`], ['unres', `المحرومون دون معالجة (${U.length})`], ['reinst', 'سجل الإعادة من الحرمان']].map(([k, t]) => `<button class="tab${D.tab === k ? ' on' : ''}" data-act="dq-tab" data-k="${k}">${t}</button>`).join('')}</div>`;
+    const tabs = `<div class="tabs dq-tabs">${[...(seeAll() ? [['dash', 'لوحة المتابعة والتقارير']] : []), ['req', `الطلبات (${s.all})`], ['unres', `المحرومون دون معالجة (${U.length})`], ['reinst', 'سجل الإعادة من الحرمان']].map(([k, t]) => `<button class="tab${D.tab === k ? ' on' : ''}" data-act="dq-tab" data-k="${k}">${t}</button>`).join('')}</div>`;
     const tiles = `<div class="tiles">${tile(s.all, 'إجمالي الطلبات')}${tile(s.nw, 'الجديدة', '', s.nw ? 'info' : '')}${tile(s.rv, 'قيد المراجعة')}${tile(s.dc, 'بانتظار المستندات', '', s.dc ? 'warn' : '')}${tile(s.near, 'تقترب من المهلة', 'اليوم 5 و6', s.near ? 'warn' : '')}${tile(s.ov, 'المتأخرة', `تجاوزت ${C.deadline} أيام`, s.ov ? 'bad' : '')}${tile(s.ac, 'عذر مقبول', 'ينتظر قرار الإعادة', s.ac ? 'ok' : '')}${tile(s.ri, 'أُعيد من الحرمان', '', 'ok')}${tile(s.rj, 'المرفوضة', '', s.rj ? 'bad' : '')}${tile(U.length, 'محرومون دون معالجة', `${C.unresolvedDays} يوم تدريب فأكثر`, U.length ? 'bad' : '')}</div>`;
-    return `${head}${ro}${esc8}${feedHtml()}${tiles}${tabs}${D.tab === 'unres' ? unresHtml(U) : D.tab === 'reinst' ? reinstHtml(L) : reqHtml(L)}`;
+    return `${head}${ro}${esc8}${feedHtml()}${tiles}${tabs}${D.tab === 'dash' && seeAll() ? dashHtml() : D.tab === 'unres' ? unresHtml(U) : D.tab === 'reinst' ? reinstHtml(L) : reqHtml(L)}`;
   };
   ['dq-tab', 'dq-open', 'dq-file', 'dq-refresh', 'dq-clear', 'dq-cnt', 'dq-feed-seen', 'modal-close'].forEach((a) => VIEW_ACTS.add(a));
   VIEW_CHG.add('dq-f');

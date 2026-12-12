@@ -54,3 +54,7 @@
 .dq-steps li.skip{opacity:.45}
 .dq-feed summary{cursor:pointer;display:flex;gap:8px;align-items:center}.dq-flist{margin:10px 0}.dq-flist li{padding:6px 8px;border-radius:8px}.dq-flist li.new{background:var(--infobg)}
 @media (max-width:600px){.dq-steps li{font-size:11px}}
+/* لوحة المتابعة والتقارير */
+.dq-dbar{align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+.dq-dbar label{display:flex;align-items:center;gap:6px;font-weight:700}
+.dq-t td.n.warn{color:var(--warn);font-weight:700}.dq-t td.n.bad{color:var(--bad);font-weight:700}

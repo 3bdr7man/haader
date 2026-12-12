@@ -35,3 +35,22 @@
 .exc-t .exc-det>td{background:var(--surface2,#F5F8FB);padding:6px 10px}
 .exc-t .exc-det table{width:100%;font-size:13px}
 .chip.exc{background:#14532D;color:#fff;border-color:#14532D}
+/* المرحلة الثانية: لون مرات الإعادة، وبطاقة التقييم، ومراحل الطلب، وإشعارات رئيس القسم */
+.chip.dq-lv::before{content:"";inline-size:8px;block-size:8px;border-radius:50%;background:currentColor;display:inline-block}
+.chip.dq-lv.green{background:#e3f5e8;color:#1b7a3a}.chip.dq-lv.yellow{background:#fff4cc;color:#8a6200}.chip.dq-lv.red{background:#fde3e3;color:#b42318}
+.dq-prof{border:1px solid var(--line,#e3e7ee);border-radius:10px;padding:10px 12px;margin:12px 0}
+.dq-prof h4{margin:6px 0;font-size:14px}.dq-prof h4 small{font-weight:400;color:var(--mute)}
+.dq-checks,.dq-plist,.dq-flist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.dq-checks li{display:flex;align-items:center;gap:8px}.dq-checks li i{font-style:normal;inline-size:20px;block-size:20px;border-radius:50%;display:grid;place-items:center;background:var(--mutebg);color:var(--mute);font-weight:700;flex:none}
+.dq-checks li.ok i{background:var(--okbg);color:var(--ok)}.dq-checks li.bad i{background:var(--warnbg);color:var(--warn)}.dq-checks li span{flex:1}
+.dq-steps{list-style:none;display:flex;gap:4px;margin:8px 0;padding:0;counter-reset:s}
+.dq-steps li{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:12px;color:var(--mute);position:relative}
+.dq-steps li b{inline-size:26px;block-size:26px;border-radius:50%;display:grid;place-items:center;background:var(--mutebg);font-size:13px}
+.dq-steps li+li::before{content:"";position:absolute;inset-block-start:13px;inset-inline-end:calc(50% + 15px);inline-size:calc(100% - 30px);block-size:2px;background:var(--line,#e3e7ee)}
+.dq-steps li.done{color:var(--ok)}.dq-steps li.done b{background:var(--okbg);color:var(--ok)}
+.dq-steps li.cur{color:var(--info);font-weight:700}.dq-steps li.cur b{background:var(--info);color:#fff}
+.dq-steps li.att{color:var(--warn);font-weight:700}.dq-steps li.att b{background:var(--warn);color:#fff}
+.dq-steps li.bad{color:var(--bad)}.dq-steps li.bad b{background:var(--badbg);color:var(--bad)}
+.dq-steps li.skip{opacity:.45}
+.dq-feed summary{cursor:pointer;display:flex;gap:8px;align-items:center}.dq-flist{margin:10px 0}.dq-flist li{padding:6px 8px;border-radius:8px}.dq-flist li.new{background:var(--infobg)}
+@media (max-width:600px){.dq-steps li{font-size:11px}}

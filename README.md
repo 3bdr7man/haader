@@ -78,6 +78,7 @@ python3 tools/build_web.py           # يبني docs/
 node tests/stack/auth.test.js        # 93 اختباراً للخادم (يتطلب الخادم المحلي)
 node tests/stack/e2e.test.js         # 43 اختباراً في المتصفح
 node tests/stack/dreq.test.js        # 89 اختباراً لطلبات رفع الحرمان (الخادم)
+node tests/stack/dreq2.test.js       # 47 اختباراً لبطاقة التقييم قبل القرار وإشعارات رئيس القسم (supabase/20_dreq_review.sql)
 node tests/stack/dreq-ui.test.js     # 26 اختباراً لواجهتها في المتصفح
 ```
 

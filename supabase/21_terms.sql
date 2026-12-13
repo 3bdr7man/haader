@@ -276,6 +276,9 @@ begin
   end if;
   lock table doc in exclusive mode;                                   -- لا كتابة أثناء النقل
   perform term_check_known();
+  if to_regprocedure('haader_backup.take(text,text)') is not null then   -- نسخة احتياطية قبل النقل
+    perform haader_backup.take('before_term_change', 'قبل تفعيل ' || p_term);
+  end if;
   cur := term_active_id();
   alter table doc disable trigger user;
   if cur is not null then
@@ -300,6 +303,9 @@ begin
   if term_active_id() is distinct from p_term then raise exception 'يُغلق الفصل النشط وحده'; end if;
   lock table doc in exclusive mode;
   perform term_check_known();
+  if to_regprocedure('haader_backup.take(text,text)') is not null then
+    perform haader_backup.take('before_term_change', 'قبل إغلاق ' || p_term);
+  end if;
   alter table doc disable trigger user;
   n := term_move_out(p_term);
   alter table doc enable trigger user;

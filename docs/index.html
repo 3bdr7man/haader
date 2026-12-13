@@ -1172,7 +1172,7 @@ tr.dim td{opacity:.55}
 </div>
 <div id="toast" role="status" dir="rtl" hidden></div>
 <div id="tip" dir="rtl" hidden></div>
-<script>window.HAADER_CFG={"url": "https://urtdulwbpabslicxtsoa.supabase.co", "key": "sb_publishable_6VS8qehDCUIjjOOgB6hchg_w9J-4ubi"};window.HAADER_BUILD="7f75baa9d59c";</script>
+<script>window.HAADER_CFG={"url": "https://urtdulwbpabslicxtsoa.supabase.co", "key": "sb_publishable_6VS8qehDCUIjjOOgB6hchg_w9J-4ubi"};window.HAADER_BUILD="0f799ae873ca";</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" crossorigin="anonymous"></script>
 <script>
 /* ====================================================================
@@ -9813,6 +9813,62 @@ if (document.getElementById('shell')) (() => {
     save(`${repName()}.html`, printDoc(repName(), body));
   };
 
+  /* ---------- الإنذار المبكر: متابعة المعادين من الحرمان (تُضاف إلى صفحة «الإنذار المبكر» القائمة) ----------
+     لكل متدرب صدر له قرار إعادة في شعبة: الغياب بعد تاريخ آخر قرار، والغياب الآن، وما يبقى قبل الحرمان.
+     للتنبيه فقط؛ لا تغيّر الكشف ولا الطلبات. المدرب يرى شعبه، ورئيس القسم والمسؤول والاطلاع يرون الكل. */
+  const EWL = [['bad', 'بلغ حد الحرمان مجدداً'], ['bad', 'بقي يوم واحد قبل الحرمان'], ['warn', 'غاب بعد قرار الإعادة'], ['ok', 'منتظم بعد الإعادة']];
+  function ewRows() {
+    const m = A.m; if (!m || !m.sections) return [];
+    const R = m.reinstated || [], cnt = {};
+    R.forEach((x) => { cnt[x.id] = (cnt[x.id] || 0) + 1; });
+    const out = [];
+    m.sections.forEach((sec) => {
+      if (!(seeAll() || secOwner(sec.crn) === (A.me && A.me.id))) return;
+      (sec.rows || []).forEach((row) => {
+        const mine = R.filter((x) => x.crn === sec.crn && x.id === row.id);
+        if (!mine.length || (row.name || '').includes('تم سحبه')) return;
+        const st = H.stat(m, sec, row); if (st.withdrawn) return;
+        const [, dep] = H.limits(m, sec);
+        const last = mine.map((x) => x.date || '').filter(Boolean).sort((a, b) => dk(a).localeCompare(dk(b))).pop() || '';
+        const absAt = (i) => { const c = st.codes[i]; return c === 'غ' || (H.isLate(c) && H.lateMin(c) > m.s.lateLimit); };
+        const after = last ? sec.dates.filter((d, i) => dk(d) > dk(last) && absAt(i)).length : 0;
+        const left = typeof st.leftDep === 'number' ? st.leftDep : 0;
+        const lvl = st.cat === 2 ? 0 : left <= 1 ? 1 : after ? 2 : 3;
+        out.push({ id: row.id, name: row.name, crn: sec.crn, course: sec.course, absent: st.absent, dep, left, after, last, n: cnt[row.id] || mine.length, lvl, req: (mine[mine.length - 1] || {}).req || '' });
+      });
+    });
+    return out.sort((a, b) => a.lvl - b.lvl || a.left - b.left || b.after - a.after);
+  }
+  function ewHtml() {
+    const R = ewRows(); if (!R.length) return '';
+    const risk = R.filter((x) => x.lvl < 3).length;
+    return `<section class="panel dq-ew"><h2>متابعة المعادين من الحرمان${seeAll() ? '' : ' في شعبك'}</h2><div class="sub">متدربون صدر لهم قرار إعادة في الشعبة: ${risk ? `${risk} منهم ${risk === 1 ? 'يحتاج' : 'يحتاجون'} متابعة.` : 'كلهم منتظمون بعد الإعادة.'} القائمة للتنبيه فقط، ولا تغيّر شيئاً في الكشف أو الطلبات.</div>
+    <div class="tw"><table class="dq-t"><thead><tr><th>المتدرب</th><th>المقرر والشعبة</th><th class="n">آخر قرار إعادة</th><th class="n">غياب بعد القرار</th><th class="n">الغياب الآن</th><th class="n">يبقى قبل الحرمان</th><th>الحالة</th><th></th></tr></thead><tbody>${R.map((x) => `<tr data-ew="${esc(x.crn + '_' + x.id)}"><td><b>${esc(x.name)}</b> ${lvChip(x.n)}<br><small class="n">${esc(x.id)}</small></td><td>${esc(x.course)}<br><small class="n">${esc(x.crn)}</small></td><td class="n">${x.last ? ld(x.last) : '—'}</td><td class="n">${x.after}</td><td class="n">${x.absent} من ${x.dep}</td><td class="n">${x.lvl === 0 ? 'بلغ الحد' : x.left}</td><td><span class="chip ${EWL[x.lvl][0]}">${EWL[x.lvl][1]}</span></td><td>${x.req && (A.raw.dreq || {})[x.req] ? `<button class="btn s" data-act="dq-open" data-id="${esc(x.req)}">الطلب</button>` : ''}</td></tr>`).join('')}</tbody></table></div></section>`;
+  }
+  { const oAl = VIEWS.alerts; if (oAl) VIEWS.alerts = () => { const h = oAl(), p = ewHtml(), k = '<section class="panel"><h2>قائمة اليوم'; return !p ? h : h.includes(k) ? h.replace(k, () => p + k) : h + p; }; }
+
+  /* ---------- قرارات الإعادة لإدخالها في رايات (دون اتصال برايات) ----------
+     لا يوجد تكامل رسمي مع رايات أو تقني؛ فالمنصة لا ترسل إليهما شيئاً. الملف يجمع ما يحتاجه صاحب الصلاحية
+     لإدخال كل قرار يدوياً في رايات، ويبيّن القرارات التي لم يُسجَّل لها «مرجع التنفيذ في رايات». */
+  const rayEv = () => list().filter((r) => r.status === 'reinstated' && r.reinst).sort((a, b) => String(b.reinst.at).localeCompare(String(a.reinst.at)));
+  const rayBar = () => {
+    const ev = rayEv(), no = ev.filter((r) => !String(r.reinst.rayat || '').trim()).length;
+    return `<div class="row dq-dbar"><div class="sub" style="flex:1">${ev.length ? `${ev.length} ${ev.length === 1 ? 'قرار قائم' : 'قرارات قائمة'}، ${no ? `${no} منها دون مرجع تنفيذ في رايات` : 'ولكلها مرجع تنفيذ في رايات'}.` : 'لا قرارات إعادة قائمة.'} المنصة لا تتصل برايات ولا تغيّر فيه شيئاً؛ يُدخَل القرار في رايات يدوياً من صاحب الصلاحية.</div>${ev.length ? '<button class="btn" data-act="dq-rayat">تصدير القرارات لإدخالها في رايات</button>' : ''}</div>`;
+  };
+  ACT['dq-rayat'] = async () => {
+    const ev = rayEv(); if (!ev.length) { toast('لا قرارات إعادة قائمة.'); return; }
+    toast('جارٍ تجهيز الملف…');
+    let XL; try { XL = await loadXLSX(); } catch (e) { toast('تعذر تحميل مكتبة Excel.'); return; }
+    const wb = XL.utils.book_new(); wb.Workbook = { Views: [{ RTL: true }] };
+    const head = ['رقم الطلب', 'الرقم التدريبي', 'اسم المتدرب', 'الشعبة', 'المقرر', 'تاريخ القرار', 'المرجع النظامي', 'تاريخ المرجع', 'التواريخ التي أصبحت «ح»', 'عدد التواريخ', 'خانات «سحب» المعدّلة', 'مدرب المقرر', 'مرجع التنفيذ في رايات', 'الحالة'];
+    const rows = ev.map((r) => { const x = r.reinst, ds = x.dates || []; return [r.id, r.tid, r.name, r.crn, r.course, x.hijri ? `${x.hijri}هـ` : fmtD(x.at), x.ref || '', x.refDate || '', ds.join('، '), ds.length, (x.changes || []).filter((c) => c.code === 'أعيد من الحرمان').length, x.byName || '', x.rayat || '', String(x.rayat || '').trim() ? 'سُجّل مرجع التنفيذ' : 'لم يُسجَّل مرجع التنفيذ']; });
+    const ws = XL.utils.aoa_to_sheet([[`${COLLEGE} — قرارات الإعادة من الحرمان لإدخالها في رايات`], [`أُعدّ في ${fmtAt(new Date().toISOString())}. المنصة لا تتصل برايات ولا تغيّر فيه شيئاً؛ يُدخَل كل قرار يدوياً من صاحب الصلاحية.`], [], head, ...rows]);
+    ws['!views'] = [{ RTL: true }]; ws['!cols'] = [18, 13, 26, 9, 24, 13, 22, 13, 40, 9, 11, 20, 20, 20].map((w) => ({ wch: w }));
+    XL.utils.book_append_sheet(wb, ws, 'قرارات الإعادة');
+    await save(`قرارات الإعادة لإدخالها في رايات - ${new Date().toISOString().slice(0, 10)}.xlsx`, new Blob([XL.write(wb, { type: 'array', bookType: 'xlsx' })]));
+  };
+  VIEW_ACTS.add('dq-rayat');
+
   VIEWS.dreq = () => {
     const L = list(), s = stats(L), C = cfg(), U = unresolvedRows();
     if (W) loadU(false);
@@ -9875,9 +9931,9 @@ if (document.getElementById('shell')) (() => {
     ev.sort((a, b) => String(b.x.at).localeCompare(String(a.x.at)));
     const per = {}; ev.filter((e) => e.on).forEach((e) => { const p = per[e.r.tid] || (per[e.r.tid] = { name: e.r.name, n: 0, c: new Set() }); p.n++; p.c.add(e.r.course); });
     const top = Object.entries(per).sort((a, b) => b[1].n - a[1].n);
-    return `<div class="sub">كل قرار إعادة سجلٌ مستقل لا يُحذف. القرار الملغى يبقى ظاهراً ولا يُحتسب في العداد. العدد الإجمالي لمتدرب في كل المقررات يظهر عند فتح طلبه وفي ملفه الشامل.</div>
+    return `${rayBar()}<div class="sub">كل قرار إعادة سجلٌ مستقل لا يُحذف. القرار الملغى يبقى ظاهراً ولا يُحتسب في العداد. العدد الإجمالي لمتدرب في كل المقررات يظهر عند فتح طلبه وفي ملفه الشامل.</div>
     ${top.length ? `<h3>المعادون من الحرمان${seeAll() ? '' : ' في شعبك'}</h3><div class="tw"><table class="dq-t"><thead><tr><th>المتدرب</th><th class="n">مرات الإعادة</th><th class="n">المقررات</th><th></th></tr></thead><tbody>${top.map(([tid, p]) => `<tr><td><b>${esc(p.name)}</b> ${lvChip(p.n)}<br><small class="n">${esc(tid)}</small></td><td class="n">${p.n}</td><td class="n">${p.c.size}</td><td><button class="btn s" data-act="dq-cnt" data-id="${esc(tid)}">في كل المقررات</button></td></tr>`).join('')}</tbody></table></div>` : ''}
-    <h3>القرارات</h3>${ev.length ? `<div class="tw"><table class="dq-t"><thead><tr><th>التاريخ</th><th>المتدرب</th><th>المقرر والشعبة</th><th>المرجع النظامي</th><th>المدرب</th><th>الحالة</th><th></th></tr></thead><tbody>${ev.map(({ r, x, on }) => `<tr><td>${fmtD(x.at)}${x.hijri ? `<br><small class="n">${esc(x.hijri)}هـ</small>` : ''}</td><td><b>${esc(r.name)}</b><br><small class="n">${esc(r.tid)}</small></td><td>${esc(r.course)}<br><small class="n">${esc(r.crn)}</small></td><td>${esc(x.ref || '')}</td><td>${esc(x.byName || '')}</td><td>${on ? '<span class="chip ok">قائم</span>' : `<span class="chip" title="${esc((x.cancelled || {}).why || '')}">ملغى</span>`}</td><td><button class="btn s" data-act="dq-open" data-id="${esc(r.id)}">الطلب</button></td></tr>`).join('')}</tbody></table></div>` : '<div class="panel empty"><div class="sub">لم يصدر قرار إعادة بعد.</div></div>'}`;
+    <h3>القرارات</h3>${ev.length ? `<div class="tw"><table class="dq-t"><thead><tr><th>التاريخ</th><th>المتدرب</th><th>المقرر والشعبة</th><th>المرجع النظامي</th><th>المدرب</th><th>رايات</th><th>الحالة</th><th></th></tr></thead><tbody>${ev.map(({ r, x, on }) => `<tr><td>${fmtD(x.at)}${x.hijri ? `<br><small class="n">${esc(x.hijri)}هـ</small>` : ''}</td><td><b>${esc(r.name)}</b><br><small class="n">${esc(r.tid)}</small></td><td>${esc(r.course)}<br><small class="n">${esc(r.crn)}</small></td><td>${esc(x.ref || '')}</td><td>${esc(x.byName || '')}</td><td>${!on ? '—' : String(x.rayat || '').trim() ? esc(x.rayat) : '<span class="chip warn">لم يُسجَّل</span>'}</td><td>${on ? '<span class="chip ok">قائم</span>' : `<span class="chip" title="${esc((x.cancelled || {}).why || '')}">ملغى</span>`}</td><td><button class="btn s" data-act="dq-open" data-id="${esc(r.id)}">الطلب</button></td></tr>`).join('')}</tbody></table></div>` : '<div class="panel empty"><div class="sub">لم يصدر قرار إعادة بعد.</div></div>'}`;
   }
   ACT['dq-cnt'] = (e) => { const tid = e.dataset.id; modal(`<h2>مرات الإعادة من الحرمان</h2><div id="dqCnt">${countsHtml(tid)}</div><div class="row"><button class="btn" data-act="modal-close">إغلاق</button></div>`); fetchCounts(tid); };
 

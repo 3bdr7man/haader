@@ -80,6 +80,7 @@ node tests/stack/e2e.test.js         # 43 اختباراً في المتصفح
 node tests/stack/dreq.test.js        # 89 اختباراً لطلبات رفع الحرمان (الخادم)
 node tests/stack/dreq2.test.js       # 47 اختباراً لبطاقة التقييم قبل القرار وإشعارات رئيس القسم (supabase/20_dreq_review.sql)
 node tests/stack/dreq-dash.test.js   # 26 اختباراً للوحة المتابعة والتقارير وبطاقة التقييم ومراحل الطلب داخل jsdom (بلا متصفح؛ يحتاج jsdom خارج المستودع)
+node tests/stack/dreq-ew.test.js     # 30 اختباراً لمتابعة المعادين من الحرمان في «الإنذار المبكر» وتصدير قرارات الإعادة لإدخالها في رايات (jsdom)
 node tests/stack/dreq-ui.test.js     # 26 اختباراً لواجهتها في المتصفح
 ```
 

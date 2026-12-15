@@ -245,3 +245,31 @@
 :root[data-look="v3"] #v2prof .pf-x{background:none;border-color:transparent;font-size:16px}
 .pf-o{padding-inline:16px}
 :root[data-look="v3"] #modal .mbody>.row:last-child,:root[data-look="v3"] #modal .mbody>*:last-child>.row:last-child,:root[data-look="v3"] #modal .mbody>*:last-child>*:last-child>.row:last-child{background:var(--surface);border-top:1px solid var(--line)}
+
+/* ---------- الصفحة الرئيسية والخط الزمني ---------- */
+.tl-more{display:none}
+:root[data-look="v3"] .tl-more{display:inline-flex}
+:root[data-look="v3"] .tlbar:not(.open) .tll li.more{display:none}
+:root[data-look="v3"] .hv{display:grid;gap:16px;margin-bottom:16px}
+:root[data-look="v3"] .hv-term{background:var(--nav);color:#fff;border-radius:var(--v3-r3);padding:18px 20px}
+:root[data-look="v3"] .hv-tt{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px}
+:root[data-look="v3"] .hv-term h2{margin:0;font-size:19px;font-weight:700;color:#fff}
+:root[data-look="v3"] .hv-term p{margin:2px 0 0;font-size:14px;color:rgba(255,255,255,.82)}
+:root[data-look="v3"] .hv-left{font-size:14px;color:rgba(255,255,255,.82)}
+:root[data-look="v3"] .hv-left b{font-size:30px;line-height:1.1;font-weight:700;color:#fff;font-variant-numeric:tabular-nums;margin-inline-end:4px}
+:root[data-look="v3"] .hv-wk{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:4px;margin-top:14px}
+:root[data-look="v3"] .hv-wk i{height:12px;border-radius:4px;background:rgba(255,255,255,.16)}
+:root[data-look="v3"] .hv-wk i.p{background:rgba(255,255,255,.5)}:root[data-look="v3"] .hv-wk i.n{background:#fff}
+:root[data-look="v3"] .hv-2{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;align-items:stretch}
+:root[data-look="v3"] .hv-2>.panel{margin:0}
+:root[data-look="v3"] .hv-day .today{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+:root[data-look="v3"] .hv-in ul{list-style:none;margin:8px 0 0;padding:0}
+:root[data-look="v3"] .hv-in li+li{border-top:1px solid var(--line)}
+:root[data-look="v3"] .hv-in li button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:6px 8px;border-radius:var(--v3-r1);font-size:14px;font-weight:600}
+:root[data-look="v3"] .hv-in li button:hover{background:var(--surface2)}
+:root[data-look="v3"] .hv-in li button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+:root[data-look="v3"] .hv-in li .chip{flex:none}
+@media (max-width:1100px){:root[data-look="v3"] .hv-2{grid-template-columns:minmax(0,1fr)}}
+@media print{:root[data-look="v3"] .hv-term{border:1px solid #999;color:#000;background:none}}
+:root[data-look="v3"] .brand b::before{position:absolute;inset:0;margin:auto}
+@media (max-width:640px){:root[data-look="v3"] .tlbar .tll li{flex-direction:column;align-items:flex-start;gap:4px}:root[data-look="v3"] .hv-term{padding:16px}:root[data-look="v3"] .hv-wk{gap:3px}}

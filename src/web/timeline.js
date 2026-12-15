@@ -57,9 +57,11 @@ if (document.getElementById('shell')) (() => {
     if (!doc || doc.show === false || !(doc.tl || []).length) return '';
     const p = picks(doc), list = p.now.concat(p.soon);
     const min = ss.get('haader.tlMin') === (doc.at || '1');
-    const head = `<div class="tlh"><span class="tli">${ICON}</span><div class="tlt"><b>${esc(doc.title || 'الخط الزمني لأعمال الفصل التدريبي')}</b><small>اليوم ${showD(days().day)}${doc.source ? ' • ' + esc(doc.source) : ''}</small></div><div class="tlb"><button class="btn s" data-tl="all">الخط الزمني كاملاً</button><button class="btn s" data-tl="${min ? 'max' : 'min'}" aria-expanded="${!min}">${min ? 'إظهار' : 'تصغير'}</button></div></div>`;
-    const items = list.length ? `<ul class="tll">${list.map(({ r, s }) => `<li class="${s.k}">${badge(r, s)}<span class="tlx"><b>${esc(r.t)}</b><small>${esc(r.w || '')} • ${period(r)}</small></span></li>`).join('')}</ul>` : '<p class="sub">لا مواعيد جارية ولا قادمة في الخط الزمني.</p>';
-    return `<section class="${where === 'tp' ? 'tp-card ' : ''}tlbar${min ? ' min' : ''}" id="${where === 'tp' ? 'tlBarTp' : 'tlBar'}" role="note" aria-label="تنبيه: الخط الزمني لأعمال الفصل التدريبي">${head}${min ? '' : items}</section>`;
+    /* الهوية الجديدة تعرض الجاري الآن (وبندين على الأقل)، والباقي بزر واحد. المظهر السابق يعرض الكل كما كان */
+    const cut = (x, i) => i >= 2 && x.s.k !== 'now', nCut = list.filter(cut).length, open = ss.get('haader.tlAll') === '1';
+    const head = `<div class="tlh"><span class="tli">${ICON}</span><div class="tlt"><b>${esc(doc.title || 'الخط الزمني لأعمال الفصل التدريبي')}</b><small>اليوم ${showD(days().day)}${doc.source ? ' • ' + esc(doc.source) : ''}</small></div><div class="tlb"><button class="btn s" data-tl="all">الخط الزمني كاملاً</button>${nCut && !min ? `<button class="btn s tl-more" data-tl="more" aria-expanded="${open}">${open ? 'عرض الأقرب فقط' : `عرض القادم (${nCut})`}</button>` : ''}<button class="btn s" data-tl="${min ? 'max' : 'min'}" aria-expanded="${!min}">${min ? 'إظهار' : 'تصغير'}</button></div></div>`;
+    const items = list.length ? `<ul class="tll">${list.map(({ r, s }, i) => `<li class="${s.k}${cut({ s }, i) ? ' more' : ''}">${badge(r, s)}<span class="tlx"><b>${esc(r.t)}</b><small>${esc(r.w || '')} • ${period(r)}</small></span></li>`).join('')}</ul>` : '<p class="sub">لا مواعيد جارية ولا قادمة في الخط الزمني.</p>';
+    return `<section class="${where === 'tp' ? 'tp-card ' : ''}tlbar${min ? ' min' : ''}${open ? ' open' : ''}" id="${where === 'tp' ? 'tlBarTp' : 'tlBar'}" role="note" aria-label="تنبيه: الخط الزمني لأعمال الفصل التدريبي">${head}${min ? '' : items}</section>`;
   }
   function full(doc) {
     if (!doc) return;
@@ -87,6 +89,7 @@ if (document.getElementById('shell')) (() => {
     const k = b.dataset.tl, d = docNow();
     if (k === 'all') full(d);
     else if (k === 'close') { const o = b.closest('.tl-ov'); if (o) o.remove(); }
+    else if (k === 'more') { ss.set('haader.tlAll', ss.get('haader.tlAll') === '1' ? '' : '1'); refresh(); }
     else if (k === 'min' || k === 'max') { ss.set('haader.tlMin', k === 'min' ? ((d && d.at) || '1') : ''); refresh(); }
   });
   document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') { const o = document.querySelector('.tl-ov'); if (o) { o.remove(); ev.stopPropagation(); } } }, true);

@@ -43,7 +43,7 @@ const URL0 = 'http://127.0.0.1:8080/haader/?sb=' + encodeURIComponent(L.BASE);
       await p.evaluate(() => closeModal());
       // الرجوع إلى المظهر الكلاسيكي
       await p.click('#topbar [data-v2prof]'); await p.click('#v2prof [data-v3look="classic"]');
-      const cl = await p.evaluate(() => ({ look: document.documentElement.dataset.look, top: getComputedStyle(document.getElementById('topbar')).display, ic: getComputedStyle(document.querySelector('.v2-ic') || document.body).display, rad: getComputedStyle(document.querySelector('.panel')).borderRadius }));
+      const cl = await p.evaluate(() => ({ look: document.documentElement.dataset.look, top: getComputedStyle(document.getElementById('topbar')).display, ic: document.querySelector('.v2-ic') ? getComputedStyle(document.querySelector('.v2-ic')).display : 'none', rad: getComputedStyle(document.querySelector('.panel')).borderRadius }));
       check('المظهر الكلاسيكي: يختفي الشريط العلوي والأيقونات وتعود اللوحات كما كانت', cl.look === 'classic' && cl.top === 'none' && cl.ic === 'none' && cl.rad === '18px', cl);
       await p.reload(); await p.waitForFunction(() => typeof A !== 'undefined' && A.me && A.fresh, null, { timeout: 30000 });
       check('اختيار المظهر يُحفظ بعد إعادة التحميل', await p.evaluate(() => document.documentElement.dataset.look) === 'classic');
@@ -76,6 +76,11 @@ const URL0 = 'http://127.0.0.1:8080/haader/?sb=' + encodeURIComponent(L.BASE);
   // تقليل الحركة: لا حركات
   const [c, p] = await open({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
   await p.evaluate(() => go('roll')); await p.waitForTimeout(100);
+  await p.evaluate(() => { const O = ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس']; A.raw.meta.calendar = { rows: A.raw.meta.calendar.rows.map((r) => { const x = r.slice(); x[3] = 'الأسبوع ' + (O[r[3] - 1] || r[3]); return x; }) }; rebuild(); });
+  const hv = await p.evaluate(() => { go('home'); const m = document.getElementById('main'), t = () => [...m.querySelectorAll('h2')].map((x) => x.textContent.replace(/\s*—.*/, '')), o = { v3: t(), wk: m.querySelectorAll('.hv-wk i').length, now: m.querySelectorAll('.hv-wk i.n').length, want: new Set(A.m.cal.map((x) => x.week).filter((w) => /^الأسبوع/.test(w || ''))).size, n: m.querySelectorAll('.hv').length }; render(true); o.again = m.querySelectorAll('.hv').length; HAADER_V2.setLook('v2'); o.v2 = t(); o.gone = m.querySelectorAll('.hv').length; HAADER_V2.setLook('v3'); go('roll'); return o; });
+  check('الرئيسية: محاضرات اليوم وما يحتاج متابعة قبل لوحة القيادة', hv.n === 1 && hv.again === 1 && hv.v3.indexOf('محاضرات اليوم') >= 0 && hv.v3.indexOf('محاضرات اليوم') < hv.v3.indexOf('لوحة القيادة') && hv.v3.indexOf('يحتاج متابعتك') < hv.v3.indexOf('لوحة القيادة'), hv);
+  check('الرئيسية: أسابيع الفصل بعدد أسابيع التقويم', hv.wk === hv.want && hv.wk === 5 && hv.now === 1, hv);
+  check('الرئيسية: لا قسم محذوف، والمظهر السابق بترتيبه', hv.gone === 0 && hv.v2.every((x) => hv.v3.includes(x)), hv);
   check('تقليل الحركة يُحترم', await p.evaluate(() => getComputedStyle(document.querySelector('#main > *')).animationName) === 'none');
   await c.close();
   check('لا أخطاء JavaScript', !errs.length, errs.slice(0, 5));

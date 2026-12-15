@@ -8,7 +8,7 @@ if (document.getElementById('shell')) (() => {
   /* v3 الهوية الجديدة (الافتراضي)، v2 المظهر المطوّر السابق، classic الكلاسيكي. من اختار مظهراً قبل الهوية الجديدة يراها أول مرة ثم يختار */
   const LOOKS = ['v3', 'v2', 'classic'], KEY3 = 'haader.look3';
   const getLook = () => { try { const v = localStorage.getItem(KEY3) || (localStorage.getItem(KEY) === 'classic' ? 'classic' : ''); return LOOKS.includes(v) ? v : 'v3'; } catch (e) { return 'v3'; } };
-  const setLook = (v) => { try { localStorage.setItem(KEY3, v); } catch (e) { /* تفضيل للعرض فقط */ } document.documentElement.setAttribute('data-look', v); try { applySkin(); if (A.me && A.view === 'theme') render(); } catch (e) { /* قبل تحميل البيانات */ } };
+  const setLook = (v) => { try { localStorage.setItem(KEY3, v); } catch (e) { /* تفضيل للعرض فقط */ } document.documentElement.setAttribute('data-look', v); try { applySkin(); if (A.me && (A.view === 'theme' || A.view === 'home')) render(); } catch (e) { /* قبل تحميل البيانات */ } };
   const look = () => document.documentElement.getAttribute('data-look'), rich = () => look() !== 'classic';
   /* نهاري أو ليلي أو حسب الجهاز (يُحفظ في هذا المتصفح). دون اختيار تبقى سمة العارض أو الجهاز كما هي */
   const MKEY = 'haader.mode', root = document.documentElement;

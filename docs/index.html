@@ -1412,6 +1412,34 @@ tr.dim td{opacity:.55}
 :root[data-look="v3"] #v2prof .pf-x{background:none;border-color:transparent;font-size:16px}
 .pf-o{padding-inline:16px}
 :root[data-look="v3"] #modal .mbody>.row:last-child,:root[data-look="v3"] #modal .mbody>*:last-child>.row:last-child,:root[data-look="v3"] #modal .mbody>*:last-child>*:last-child>.row:last-child{background:var(--surface);border-top:1px solid var(--line)}
+
+/* ---------- الصفحة الرئيسية والخط الزمني ---------- */
+.tl-more{display:none}
+:root[data-look="v3"] .tl-more{display:inline-flex}
+:root[data-look="v3"] .tlbar:not(.open) .tll li.more{display:none}
+:root[data-look="v3"] .hv{display:grid;gap:16px;margin-bottom:16px}
+:root[data-look="v3"] .hv-term{background:var(--nav);color:#fff;border-radius:var(--v3-r3);padding:18px 20px}
+:root[data-look="v3"] .hv-tt{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px}
+:root[data-look="v3"] .hv-term h2{margin:0;font-size:19px;font-weight:700;color:#fff}
+:root[data-look="v3"] .hv-term p{margin:2px 0 0;font-size:14px;color:rgba(255,255,255,.82)}
+:root[data-look="v3"] .hv-left{font-size:14px;color:rgba(255,255,255,.82)}
+:root[data-look="v3"] .hv-left b{font-size:30px;line-height:1.1;font-weight:700;color:#fff;font-variant-numeric:tabular-nums;margin-inline-end:4px}
+:root[data-look="v3"] .hv-wk{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:4px;margin-top:14px}
+:root[data-look="v3"] .hv-wk i{height:12px;border-radius:4px;background:rgba(255,255,255,.16)}
+:root[data-look="v3"] .hv-wk i.p{background:rgba(255,255,255,.5)}:root[data-look="v3"] .hv-wk i.n{background:#fff}
+:root[data-look="v3"] .hv-2{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;align-items:stretch}
+:root[data-look="v3"] .hv-2>.panel{margin:0}
+:root[data-look="v3"] .hv-day .today{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+:root[data-look="v3"] .hv-in ul{list-style:none;margin:8px 0 0;padding:0}
+:root[data-look="v3"] .hv-in li+li{border-top:1px solid var(--line)}
+:root[data-look="v3"] .hv-in li button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:6px 8px;border-radius:var(--v3-r1);font-size:14px;font-weight:600}
+:root[data-look="v3"] .hv-in li button:hover{background:var(--surface2)}
+:root[data-look="v3"] .hv-in li button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+:root[data-look="v3"] .hv-in li .chip{flex:none}
+@media (max-width:1100px){:root[data-look="v3"] .hv-2{grid-template-columns:minmax(0,1fr)}}
+@media print{:root[data-look="v3"] .hv-term{border:1px solid #999;color:#000;background:none}}
+:root[data-look="v3"] .brand b::before{position:absolute;inset:0;margin:auto}
+@media (max-width:640px){:root[data-look="v3"] .tlbar .tll li{flex-direction:column;align-items:flex-start;gap:4px}:root[data-look="v3"] .hv-term{padding:16px}:root[data-look="v3"] .hv-wk{gap:3px}}
 </style>
 <div id="gate" dir="rtl" lang="ar"></div>
 <div id="shell" dir="rtl" lang="ar" hidden>
@@ -1420,7 +1448,7 @@ tr.dim td{opacity:.55}
 </div>
 <div id="toast" role="status" dir="rtl" hidden></div>
 <div id="tip" dir="rtl" hidden></div>
-<script>window.HAADER_CFG={"url": "https://urtdulwbpabslicxtsoa.supabase.co", "key": "sb_publishable_6VS8qehDCUIjjOOgB6hchg_w9J-4ubi"};window.HAADER_BUILD="0e6b27716f20";</script>
+<script>window.HAADER_CFG={"url": "https://urtdulwbpabslicxtsoa.supabase.co", "key": "sb_publishable_6VS8qehDCUIjjOOgB6hchg_w9J-4ubi"};window.HAADER_BUILD="aa247cfeffb5";</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" crossorigin="anonymous"></script>
 <script>
 /* ====================================================================
@@ -7659,9 +7687,11 @@ if (document.getElementById('shell')) (() => {
     if (!doc || doc.show === false || !(doc.tl || []).length) return '';
     const p = picks(doc), list = p.now.concat(p.soon);
     const min = ss.get('haader.tlMin') === (doc.at || '1');
-    const head = `<div class="tlh"><span class="tli">${ICON}</span><div class="tlt"><b>${esc(doc.title || 'الخط الزمني لأعمال الفصل التدريبي')}</b><small>اليوم ${showD(days().day)}${doc.source ? ' • ' + esc(doc.source) : ''}</small></div><div class="tlb"><button class="btn s" data-tl="all">الخط الزمني كاملاً</button><button class="btn s" data-tl="${min ? 'max' : 'min'}" aria-expanded="${!min}">${min ? 'إظهار' : 'تصغير'}</button></div></div>`;
-    const items = list.length ? `<ul class="tll">${list.map(({ r, s }) => `<li class="${s.k}">${badge(r, s)}<span class="tlx"><b>${esc(r.t)}</b><small>${esc(r.w || '')} • ${period(r)}</small></span></li>`).join('')}</ul>` : '<p class="sub">لا مواعيد جارية ولا قادمة في الخط الزمني.</p>';
-    return `<section class="${where === 'tp' ? 'tp-card ' : ''}tlbar${min ? ' min' : ''}" id="${where === 'tp' ? 'tlBarTp' : 'tlBar'}" role="note" aria-label="تنبيه: الخط الزمني لأعمال الفصل التدريبي">${head}${min ? '' : items}</section>`;
+    /* الهوية الجديدة تعرض الجاري الآن (وبندين على الأقل)، والباقي بزر واحد. المظهر السابق يعرض الكل كما كان */
+    const cut = (x, i) => i >= 2 && x.s.k !== 'now', nCut = list.filter(cut).length, open = ss.get('haader.tlAll') === '1';
+    const head = `<div class="tlh"><span class="tli">${ICON}</span><div class="tlt"><b>${esc(doc.title || 'الخط الزمني لأعمال الفصل التدريبي')}</b><small>اليوم ${showD(days().day)}${doc.source ? ' • ' + esc(doc.source) : ''}</small></div><div class="tlb"><button class="btn s" data-tl="all">الخط الزمني كاملاً</button>${nCut && !min ? `<button class="btn s tl-more" data-tl="more" aria-expanded="${open}">${open ? 'عرض الأقرب فقط' : `عرض القادم (${nCut})`}</button>` : ''}<button class="btn s" data-tl="${min ? 'max' : 'min'}" aria-expanded="${!min}">${min ? 'إظهار' : 'تصغير'}</button></div></div>`;
+    const items = list.length ? `<ul class="tll">${list.map(({ r, s }, i) => `<li class="${s.k}${cut({ s }, i) ? ' more' : ''}">${badge(r, s)}<span class="tlx"><b>${esc(r.t)}</b><small>${esc(r.w || '')} • ${period(r)}</small></span></li>`).join('')}</ul>` : '<p class="sub">لا مواعيد جارية ولا قادمة في الخط الزمني.</p>';
+    return `<section class="${where === 'tp' ? 'tp-card ' : ''}tlbar${min ? ' min' : ''}${open ? ' open' : ''}" id="${where === 'tp' ? 'tlBarTp' : 'tlBar'}" role="note" aria-label="تنبيه: الخط الزمني لأعمال الفصل التدريبي">${head}${min ? '' : items}</section>`;
   }
   function full(doc) {
     if (!doc) return;
@@ -7689,6 +7719,7 @@ if (document.getElementById('shell')) (() => {
     const k = b.dataset.tl, d = docNow();
     if (k === 'all') full(d);
     else if (k === 'close') { const o = b.closest('.tl-ov'); if (o) o.remove(); }
+    else if (k === 'more') { ss.set('haader.tlAll', ss.get('haader.tlAll') === '1' ? '' : '1'); refresh(); }
     else if (k === 'min' || k === 'max') { ss.set('haader.tlMin', k === 'min' ? ((d && d.at) || '1') : ''); refresh(); }
   });
   document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') { const o = document.querySelector('.tl-ov'); if (o) { o.remove(); ev.stopPropagation(); } } }, true);
@@ -11368,7 +11399,7 @@ if (document.getElementById('shell')) (() => {
   /* v3 الهوية الجديدة (الافتراضي)، v2 المظهر المطوّر السابق، classic الكلاسيكي. من اختار مظهراً قبل الهوية الجديدة يراها أول مرة ثم يختار */
   const LOOKS = ['v3', 'v2', 'classic'], KEY3 = 'haader.look3';
   const getLook = () => { try { const v = localStorage.getItem(KEY3) || (localStorage.getItem(KEY) === 'classic' ? 'classic' : ''); return LOOKS.includes(v) ? v : 'v3'; } catch (e) { return 'v3'; } };
-  const setLook = (v) => { try { localStorage.setItem(KEY3, v); } catch (e) { /* تفضيل للعرض فقط */ } document.documentElement.setAttribute('data-look', v); try { applySkin(); if (A.me && A.view === 'theme') render(); } catch (e) { /* قبل تحميل البيانات */ } };
+  const setLook = (v) => { try { localStorage.setItem(KEY3, v); } catch (e) { /* تفضيل للعرض فقط */ } document.documentElement.setAttribute('data-look', v); try { applySkin(); if (A.me && (A.view === 'theme' || A.view === 'home')) render(); } catch (e) { /* قبل تحميل البيانات */ } };
   const look = () => document.documentElement.getAttribute('data-look'), rich = () => look() !== 'classic';
   /* نهاري أو ليلي أو حسب الجهاز (يُحفظ في هذا المتصفح). دون اختيار تبقى سمة العارض أو الجهاز كما هي */
   const MKEY = 'haader.mode', root = document.documentElement;
@@ -11546,6 +11577,39 @@ if (document.getElementById('shell')) (() => {
   };
   try { applySkin(); } catch (e) { /* قبل تحميل البيانات */ }
   window.HAADER_V2 = { setLook, getLook, setMode, getMode, decorateTiles, openProf, closeProf };
+})();
+
+/* ====================================================================
+   الصفحة الرئيسية في الهوية الجديدة: تقدم الفصل، ثم محاضرات اليوم وما يحتاج تدخلاً، ثم بقية اللوحة كما هي.
+   إعادة ترتيب للعرض فقط: لا تحذف قسماً ولا تحسب رقماً جديداً، وكل الأرقام من مصادرها في المنصة.
+   ==================================================================== */
+if (document.getElementById('shell')) (() => {
+  const on = () => document.documentElement.getAttribute('data-look') === 'v3';
+  const left = (n) => (n === 1 ? ['', 'يوم واحد'] : n === 2 ? ['', 'يومان'] : [n, n <= 10 ? 'أيام' : 'يوماً']);
+  /* أسابيع الفصل من تقويم المنصة نفسه (الإجازات لا تُعد أسبوعاً تدريبياً) */
+  function term() {
+    const cal = (A.m && A.m.cal) || [], T = window.HAADER_TERMS, cur = T && T.cur, W = [];
+    cal.forEach((x) => { if (!/^الأسبوع/.test(x.week || '')) return; const l = W[W.length - 1]; if (l && l.n === x.week) l.b = x.serial; else W.push({ n: x.week, a: x.serial, b: x.serial }); });
+    if (W.length < 2) return '';
+    const t = today(), end = W[W.length - 1].b, c = cal.find((x) => x.serial === t), i = W.findIndex((w) => t >= w.a && t <= w.b), name = cur && T.label ? T.label(cur) : 'الفصل التدريبي', d = end - t, L = left(d);
+    const now = t < W[0].a ? 'لم يبدأ الفصل بعد' : t > end ? 'انتهى الفصل' : i >= 0 ? `${W[i].n} من ${W.length}` : c && c.week ? c.week : '';
+    return `<section class="hv-term" aria-label="تقدم الفصل التدريبي"><div class="hv-tt"><div><h2>${esc(name)}</h2><p>${esc(now)}</p></div>${d > 0 && t >= W[0].a ? `<div class="hv-left">${L[0] ? `<b>${L[0]}</b> ` : ''}<span>${L[0] ? L[1] + ' على نهاية الفصل' : 'بقي ' + L[1] + ' على نهاية الفصل'}</span></div>` : ''}</div>
+      <div class="hv-wk" style="--n:${W.length}" role="img" aria-label="${esc(now)}">${W.map((w) => `<i class="${t > w.b ? 'p' : t >= w.a ? 'n' : ''}" title="${esc(w.n)}"></i>`).join('')}</div></section>`;
+  }
+  function urgent() {
+    let r = []; try { r = hInbox().filter((x) => x.p <= 2).sort((a, b) => a.p - b.p); } catch (e) { return ''; }
+    const L = r.slice(0, 4);
+    return `<section class="panel hv-in"><div class="row between"><h2 style="margin:0">يحتاج متابعتك</h2>${r.length ? `<button class="lnk" data-act="h-go" data-v="inbox" data-crn="">مركز الإشعارات (${r.length})</button>` : ''}</div>${L.length ? `<ul>${L.map((x) => `<li><button data-act="h-go" data-v="${esc(x.view)}" data-crn="${esc(x.crn || '')}"><span class="chip ${x.p === 1 ? 'bad' : 'warn'}">${x.p === 1 ? 'عاجل' : 'مهم'}</span><span>${esc(x.text)}</span></button></li>`).join('')}</ul>` : '<p class="sub">لا يوجد ما يحتاج تدخلاً الآن.</p>'}</section>`;
+  }
+  function arrange() {
+    const main = document.getElementById('main'); if (!on() || !A.me || A.view !== 'home' || !main || main.querySelector('.hv')) return;
+    const head = main.querySelector('.head'), day = main.querySelector('.today'), dayP = day ? day.closest('.panel') : [...main.querySelectorAll(':scope>.panel')].find((p) => /^محاضرات اليوم/.test((p.querySelector('h2') || {}).textContent || ''));
+    if (!head || !dayP) return;
+    const box = document.createElement('div'); box.className = 'hv'; box.innerHTML = term() + '<div class="hv-2">' + urgent() + '</div>';
+    head.insertAdjacentElement('afterend', box); box.querySelector('.hv-2').prepend(dayP); dayP.classList.add('hv-day');
+  }
+  const base = render;
+  render = function () { const r = base.apply(this, arguments); try { arrange(); } catch (e) { /* العرض أولاً: يبقى الترتيب السابق */ } return r; };
 })();
 
 /* ====================================================================

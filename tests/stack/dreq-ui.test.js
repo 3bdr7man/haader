@@ -43,7 +43,9 @@ const shellUp = (p) => p.waitForFunction(() => typeof A !== 'undefined' && A.me 
   console.log('\n— المتدرب يقدّم طلباً —');
   const s = await page(browser);
   await login(s, '446000005', PW.s5);
-  await s.waitForSelector('.dq-p', { timeout: 25000 });
+  await s.waitForSelector('.sv-card[data-k="dreq"]', { timeout: 25000 }); await s.waitForTimeout(600);
+  { const q = await s.$('.tp-modal [data-tp="close"]'); if (q) await q.click(); } // تنبيه كلمة المرور المؤقتة
+  await s.click('.sv-card[data-k="dreq"]'); await s.waitForSelector('.dq-p', { timeout: 25000 });
   await s.waitForTimeout(800); const later = await s.$('[data-tp="close"]'); if (later) await later.click();
   const card = await s.textContent('.dq-p');
   check('بطاقة طلبات رفع الحرمان في بوابة المتدرب', /طلبات رفع الحرمان/.test(card));
@@ -63,6 +65,7 @@ const shellUp = (p) => p.waitForFunction(() => typeof A !== 'undefined' && A.me 
   check('زر الإرسال معطل قبل إرفاق شاهد', await s.$eval('#dqForm button[type=submit]', (b) => b.disabled));
   await s.setInputFiles('#dqF', { name: 'تقرير طبي.pdf', mimeType: 'application/pdf', buffer: PDF });
   await s.waitForFunction(() => document.querySelectorAll('#dqForm .dq-files li').length === 1, null, { timeout: 15000 });
+  await s.fill('#dqDt', 'راجعت الطوارئ في اليومين المذكورين'); await s.waitForTimeout(300);
   const sum = await s.textContent('#dqForm');
   check('ملخص الطلب قبل الإرسال (جزئي: 2 من 5)', /ملخص الطلب/.test(sum) && /2 من 5/.test(sum) && /جزئي/.test(sum));
   await s.screenshot({ path: OUT + '/2-trainee-form.png', fullPage: true });

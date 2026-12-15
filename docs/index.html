@@ -1257,6 +1257,49 @@ tr.dim td{opacity:.55}
   .ubt .uc-r{grid-column:1;grid-row:1/3;align-self:start}.ubt .uc-n{grid-column:2/4;grid-row:1}.ubt .uc-t{grid-column:4;grid-row:1/3;align-self:center}.ubt .uc-i{grid-column:2/4;grid-row:2;text-align:start!important;padding-inline-start:22px!important;font-size:14px!important;color:var(--ink2)}.ubt .uc-i small{display:inline;margin-inline-start:8px}.ubt .uc-y{grid-column:2;grid-row:3;text-align:start!important}.ubt .uc-f{grid-column:3/5;grid-row:3;text-align:start!important}.ubt :is(.uc-y,.uc-f)::before{content:attr(data-l);display:block;white-space:nowrap;font-size:12.5px;color:var(--ink2)}.ubt :is(.uc-y,.uc-f) .up{min-width:0}.ubt .off :is(.uc-y,.uc-f):has(.z){opacity:.75}.ut{min-width:76px;padding:4px 10px}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tpa:9%}}:root[data-theme="dark"]{--tpa:9%}
 
+/* ---------- خدمات المتدرب الإلكترونية ---------- */
+.sv-sr{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.chip.sv-c,.chip.mute{font-weight:700}.chip.mute{background:var(--mutebg,#E9EDF2);color:var(--mute,#4A5868)}.chip.lk{border:0;cursor:pointer;font:inherit;font-size:12.5px;font-weight:700;min-height:32px}
+.sv-dot{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#B3261E;color:#fff;font-style:normal;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+/* المتدرب */
+.sv-bell{position:relative;display:inline-flex;align-items:center;gap:6px}.sv-bell svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.800;stroke-linecap:round;stroke-linejoin:round}.sv-bell i{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#fff;color:#9A1F18;font-style:normal;font-size:12px;font-weight:800}
+.sv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.sv-card{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-content:start;align-items:center;min-height:96px;padding:14px;border:1px solid var(--line,#D5DEE9);border-radius:14px;background:var(--surface,#fff);transition:border-color .15s,background .15s}
+.sv-card:hover{border-color:var(--blue,#0066CC);background:color-mix(in srgb,var(--blue,#0066CC) 4%,var(--surface,#fff))}.sv-card:focus-visible{outline:3px solid var(--blue,#0066CC);outline-offset:2px}
+.sv-ic{grid-row:1/3;display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--infobg,#E6F0FB);color:var(--info,#0A5CAD)}.sv-ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}
+.sv-card b{font-size:16px;line-height:1.5;align-self:end}.sv-card small{font-size:13px;color:var(--ink2,#4A5D75);line-height:1.6;align-self:start}.sv-card .chip{grid-column:2;justify-self:start;margin-top:4px;font-style:normal}
+.sv-pg{display:grid;gap:12px}.sv-hd{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}.sv-hd>div{flex:1 1 240px;min-width:0}.sv-hd h2{margin:0;outline:none}.sv-hd .btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;margin-inline-end:4px}
+.sv-h3{margin:8px 2px 0;font-size:16px}.sv-e{text-align:center;padding:30px 16px;border:1px dashed var(--line,#D5DEE9);border-radius:14px;background:var(--surface,#fff)}.sv-e p{margin:4px 0 0;color:var(--ink2)}
+.sv-lead ul,.sv-ls,.sv-in,.sv-nt,.sv-it,.sv-dc{list-style:none;margin:8px 0 0;padding:0}
+.sv-lead li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line,#E3E9F0)}.sv-lead li:first-child{border:0;padding-top:4px}.sv-lead li b{font-size:16.500px;display:block}.sv-lead li small{display:block;font-size:13px;color:var(--ink2)}.sv-lead li.no b{font-size:15px;font-weight:600;color:var(--ink2)}
+.sv-av{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--infobg,#E6F0FB);color:var(--info,#0A5CAD);font-size:20px;font-weight:800}.no .sv-av{background:var(--mutebg,#E9EDF2);color:var(--mute,#4A5868)}.sv-la{display:grid;gap:6px;justify-items:end}.sv-la .btn{min-height:42px}
+.sv-ls li{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line,#E3E9F0)}.sv-ls li:first-child{border:0}.sv-ls li>div:first-child{min-width:0;flex:1 1 200px}.sv-ls b{font-size:15px}.sv-ls small{display:block;font-size:13px;color:var(--ink2)}.sv-ls small b{font-size:14px}.sv-tg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end}
+.sv-r{display:grid;gap:8px}.sv-r p{margin:0}.sv-rh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.sv-rh b{font-size:16px;display:block}.sv-rh small{color:var(--ink2);font-size:13px}.sv-ab{font-size:15px}.sv-r.dr{border-style:dashed}.sv-r>.btn{justify-self:start}.sv-r summary{min-height:32px}
+.sv-dl{display:grid;grid-template-columns:minmax(96px,auto) minmax(0,1fr);gap:6px 14px;margin:8px 0;font-size:14.500px}.sv-dl dt{color:var(--ink2);font-size:13.500px}.sv-dl dd{margin:0;min-width:0;overflow-wrap:anywhere}.sv-dl.hi{padding:10px 12px;border-radius:10px;background:var(--infobg,#E6F0FB)}
+.sv-it li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line,#E3E9F0);font-size:14.500px}.sv-it li:first-child{border:0}.sv-it em{font-style:normal;font-size:13.500px;font-weight:700;color:var(--mute,#4A5868)}.sv-it .ok em{color:var(--ok)}.sv-it .no em{color:var(--bad)}
+.sv-tl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:0}.sv-tl li{position:relative;padding:0 22px 14px 0;display:grid;gap:1px;font-size:14px}.sv-tl li::before{content:"";position:absolute;inset-inline-start:0;top:6px;width:10px;height:10px;border-radius:50%;background:var(--mute,#7A8797)}.sv-tl li:not(:last-child)::after{content:"";position:absolute;inset-inline-start:4px;top:19px;bottom:-3px;width:2px;background:var(--line,#D5DEE9)}.sv-tl .info::before{background:var(--info)}.sv-tl .warn::before{background:var(--warn)}.sv-tl .ok::before{background:var(--ok)}.sv-tl .bad::before{background:var(--bad)}.sv-tl small{color:var(--ink2);font-size:12.500px}.sv-tl span{overflow-wrap:anywhere}
+.sv-fl{display:flex;flex-wrap:wrap;gap:10px}.sv-fl label{display:grid;gap:4px;flex:1 1 150px;min-width:0;font-size:13px;font-weight:600;color:var(--ink2)}.sv-fl label.q{flex:2 1 240px}.sv-fl :is(select,input){width:100%;min-width:0;min-height:42px;padding:6px 10px;border:1px solid var(--line,#C9D4E0);border-radius:10px;font:inherit;font-size:14.500px;background:var(--surface,#fff);color:var(--ink);box-sizing:border-box}
+.sv-go{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}.tp-course td .sv-tg{justify-content:flex-start}
+/* المحادثة */
+.sv-cv{display:grid;gap:10px}.sv-ms{display:grid;gap:8px;align-content:start;max-height:min(54vh,520px);min-height:140px;overflow-y:auto;padding:4px}.sv-b{justify-self:end;max-width:min(82%,520px);padding:8px 12px;border-radius:14px;border-end-end-radius:4px;background:var(--mutebg,#EDF1F5);display:grid;gap:2px}.sv-b.me{justify-self:start;border-radius:14px;border-end-start-radius:4px;background:var(--infobg,#E1EEFB)}.sv-b p{margin:0;font-size:15px;line-height:1.8;overflow-wrap:anywhere}.sv-b small,.sv-b i{font-style:normal;font-size:12px;color:var(--ink2)}.sv-b .linkbtn{justify-self:start}
+.sv-cm{display:grid;gap:6px}.sv-cm textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line,#C9D4E0);border-radius:12px;font:inherit;font-size:16px;background:var(--surface,#fff);color:var(--ink);resize:vertical}.sv-cr{display:flex;align-items:center;gap:10px}.sv-cr .p{margin-inline-start:auto;min-height:44px;min-width:110px}#svN{font-size:13.500px;color:var(--ink2);font-variant-numeric:tabular-nums}#svN.full{color:var(--bad);font-weight:700}.sv-cr label.btn{cursor:pointer}
+.sv-ca{display:flex;flex-wrap:wrap;gap:8px;align-items:end;padding-bottom:10px;border-bottom:1px solid var(--line,#E3E9F0)}.sv-ca label{display:grid;gap:2px;font-size:12.500px;color:var(--ink2)}.sv-ca select{min-height:38px;padding:4px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--surface);color:var(--ink)}
+.sv-in li{border-top:1px solid var(--line,#E3E9F0)}.sv-in li:first-child{border:0}.sv-in button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 8px;border-radius:10px}.sv-in button:hover{background:var(--surface2,#F3F6FA)}.sv-in button:focus-visible,.sv-nt button:focus-visible{outline:2px solid var(--blue,#0066CC)}.sv-in button>div:first-child{min-width:0;flex:1}.sv-in span:not(.chip){display:block;font-size:14px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sv-in small{font-size:12.500px;color:var(--ink2)}.sv-in .un span:not(.chip){color:var(--ink);font-weight:600}
+.sv-nt li{border-top:1px solid var(--line,#E3E9F0)}.sv-nt li:first-child{border:0}.sv-nt button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;gap:2px;padding:10px 8px;border-radius:10px;font-size:14.500px}.sv-nt button:hover{background:var(--surface2,#F3F6FA)}.sv-nt small{font-size:12.500px;color:var(--ink2)}.sv-nt .un button{font-weight:700;border-inline-start:4px solid var(--info,#0A5CAD);border-radius:4px;padding-inline-start:12px}
+/* النماذج */
+.tp-modal.sv-fm .tp-card,.tp-modal.dq-fm .tp-card{width:min(600px,100%)}.sv-fm .tp-card{align-content:start}.sv-fm :is(select,textarea,input[type=text]),#svAsk :is(select,textarea,input[type=text]){min-height:44px;font-size:16px;box-sizing:border-box;width:100%;padding:8px 10px;border:1px solid var(--line,#C9D4E0);border-radius:10px;font-family:inherit;background:var(--surface,#fff);color:var(--ink)}.sv-fm label,#svAsk label{font-size:14px;font-weight:600}#svAsk p{margin:0;font-size:14.500px;line-height:1.8}
+.sv-fs{border:1px solid var(--line,#D5DEE9);border-radius:12px;padding:8px 12px;display:grid;gap:4px;margin:0}.sv-fs legend{font-size:14px;font-weight:700;padding:0 4px}.sv-fs .ck,.sv-m .ck,#svAsk .ck,.panel .ck{display:flex;gap:10px;align-items:flex-start;font-weight:400;padding:6px 0;cursor:pointer;min-height:32px}.ck input[type=checkbox],.ck input[type=radio]{width:20px;height:20px;flex:none;margin:2px 0 0;min-height:0}.sv-fs .ck small{display:block;font-size:13px;color:var(--ink2)}.sv-fs .dis{opacity:.6;cursor:default}.sv-sum{margin:0;font-weight:700;font-size:14.500px;color:var(--info,#0A5CAD)}
+.sv-fa{position:sticky;bottom:-14px;background:var(--surface,#fff);padding:10px 0;margin-bottom:-10px;display:flex;flex-wrap:wrap;gap:8px}.sv-fa .p{min-height:46px;flex:1 1 180px}.btn.bad{background:#A3312A;border-color:#A3312A;color:#fff}.btn.bad.s{background:none;color:var(--bad,#A3312A);border-color:currentColor}
+/* المدرب */
+.sv-ks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}.sv-k{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.sv-k:hover{border-color:var(--blue)}.sv-k:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.sv-k span{font-size:13.500px;color:var(--ink2)}.sv-k b{font-size:26px;line-height:1.350;font-variant-numeric:tabular-nums}.sv-k small{font-size:12.500px;color:var(--ink2)}.sv-k.info b{color:var(--info)}.sv-k.warn b{color:var(--warn)}.sv-k.ok b{color:var(--ok)}.sv-k.bad b{color:var(--bad)}
+.sv-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.sv-no summary{cursor:pointer}
+.sv-t{width:100%}.sv-t td{vertical-align:middle}.sv-t td small{display:block;font-size:12.500px;color:var(--ink2)}.sv-t .nm b{font-size:14.500px}.sv-t tr.un .nm b::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--info);margin-inline-end:6px}.sv-t .ac,.sv-t td[data-l="رقم الطلب"]{white-space:nowrap}.sv-t td[data-l="رقم الطلب"]{font-size:13px}.sv-t .ac .btn+.btn{margin-inline-start:6px}.panel>.sv-fl{margin-bottom:12px}
+.sv-m{display:grid;gap:10px}.sv-m h3{margin:10px 0 4px;font-size:15.500px}.sv-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 28px}.sv-m .gnote{margin:0}.sv-m :is(textarea,input[type=text]){width:100%;box-sizing:border-box}.sv-m label{display:grid;gap:4px}.sv-m .ck{display:flex}.sv-m .ck input[type=number]{width:80px}.sv-inn{border-style:dashed!important}.sv-m .err{color:var(--bad);font-weight:700}.sv-acts{flex-wrap:wrap}
+.sv-dc li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}.sv-dc li:first-child{border:0}.sv-sw{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.sv-sw label{display:block;cursor:pointer}.sv-sw input{position:absolute;opacity:0;width:1px;height:1px}.sv-sw span{display:block;padding:7px 16px;font-weight:700;background:var(--surface)}.sv-sw input[value=ok]:checked+span{background:var(--okbg);color:var(--ok)}.sv-sw input[value=no]:checked+span{background:var(--badbg);color:var(--bad)}.sv-sw input:focus-visible+span{outline:2px solid var(--blue);outline-offset:-2px}
+@media (max-width:900px){.sv-ks{grid-template-columns:repeat(2,minmax(0,1fr))}.sv-g2{grid-template-columns:minmax(0,1fr)}
+  .sv-t,.sv-t tbody{display:block}.sv-t thead{display:none}#main .sv-t tr{display:grid;gap:4px;padding:12px 0;border-bottom:1px solid var(--line)}#main .sv-t td{display:flex;justify-content:space-between;gap:12px;border:0;padding:1px 0;text-align:start;background:none}.sv-t td[data-l]::before{content:attr(data-l);color:var(--ink2);font-size:13px;flex:none}#main .sv-t td.nm{display:block;order:-2}#main .sv-t td.st{order:-1;justify-content:flex-start;flex-wrap:wrap}#main .sv-t td.ac{flex-wrap:wrap;justify-content:flex-start;margin-top:6px}.sv-t td.ac .btn{min-height:42px}.sv-t .nm b{font-size:16px}}
+@media (max-width:720px){.sv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sv-card{grid-template-columns:minmax(0,1fr);padding:12px;gap:4px}.sv-ic{grid-row:auto;width:40px;height:40px}.sv-card .chip{grid-column:1}.sv-lead li{grid-template-columns:auto minmax(0,1fr)}.sv-la{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center}.sv-la .btn{flex:1 1 200px}.sv-bell span{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)}.tp-modal.sv-fm{padding:0;place-items:end stretch}.sv-fm .tp-card{width:100%!important;max-height:94vh;border-radius:18px 18px 0 0;box-sizing:border-box}}
+
 
 /* =====================================================================
    منصة حاضر — الهوية الجديدة (v3)، من النموذج المعتمد «مسار وحاضر» (2026/12/15)
@@ -1540,7 +1583,7 @@ tr.dim td{opacity:.55}
 </div>
 <div id="toast" role="status" dir="rtl" hidden></div>
 <div id="tip" dir="rtl" hidden></div>
-<script>window.HAADER_CFG={"url": "https://urtdulwbpabslicxtsoa.supabase.co", "key": "sb_publishable_6VS8qehDCUIjjOOgB6hchg_w9J-4ubi"};window.HAADER_BUILD="fb7f12ae2aaf";</script>
+<script>window.HAADER_CFG={"url": "https://urtdulwbpabslicxtsoa.supabase.co", "key": "sb_publishable_6VS8qehDCUIjjOOgB6hchg_w9J-4ubi"};window.HAADER_BUILD="7af14f9abe8d";</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" crossorigin="anonymous"></script>
 <script>
 /* ====================================================================
@@ -1638,7 +1681,7 @@ tr.dim td{opacity:.55}
      إلا سجل الدخول، فلا يُعدَّل فصل سابق ولا تختلط بياناته بالفصل الحالي. */
   const TV = (() => { const v = sstore.get('haader.termview'); return v && /^\d{4}-[123]$/.test(v) ? v : null; })();
   const TMETA = new Set(['calendar', 'excuses', 'reinstated', 'lectures', 'timeline', 'audit', 'rayat']);
-  const TCOLS = new Set(['sections', 'marks', 'notes', 'qrs', 'gsec', 'gmarks', 'gsnap', 'gops', 'gvis', 'gsrc', 'dlist', 'dreq', 'exc', 'warnlog', 'glog', 'glogs']);
+  const TCOLS = new Set(['sections', 'marks', 'notes', 'qrs', 'gsec', 'gmarks', 'gsnap', 'gops', 'gvis', 'gsrc', 'dlist', 'dreq', 'sreq', 'lead', 'exc', 'warnlog', 'glog', 'glogs']);
   const termCol = (col, id) => (col === 'meta' ? TMETA.has(id) : TCOLS.has(col) || /^glogs?\//.test(col));
   const RO_RPC = new Set(['login_salt', 'whoami', 'term_state', 'term_compare', 'term_log_list', 'term_compare2', 'term_dash', 'term_sections', 'term_search', 'term_fix', 'term_section_save', 'term_section_state', 'term_managers', 'grades_imports', 'msync_log', 'msync_run_get', 'att_alerts', 'att_log_list', 'ctl_config', 'email_check', 'advisor_lookup', 'pw_change_log']);
   const roErr = () => new HErr('أنت تستعرض فصلاً تدريبياً سابقاً للقراءة فقط. ارجع إلى الفصل الحالي لأي تعديل.', 403, 'read_only');
@@ -7602,7 +7645,7 @@ if (document.getElementById('shell')) (() => {
     const G0 = P.data && P.data.grades; if (!G0) return '';
     const list = Object.values(G0).sort((a, b) => String(a.name).localeCompare(String(b.name), 'ar') || String(a.crn).localeCompare(String(b.crn)));
     if (!list.length) return '<section class="tp-card tp-grades"><h2>درجاتي</h2><p class="sub">لا توجد لك شعبة رصد درجات في المنصة بعد.</p></section>';
-    return list.map(gradeCard).join('');
+    return list.map(gradeCard).join('') + (window.HAADER_SVC && window.HAADER_SVC.V.d && window.HAADER_SVC.V.d.targets.length ? '<section class="tp-card sv-go"><p class="sub">لديك ملاحظة على درجة اختبار أو واجب؟</p><button class="btn" data-sv="go" data-k="grade">الاعتراض على درجة</button></section>' : '');
   }
   function gradeCard(gr) {
     {
@@ -7631,14 +7674,14 @@ if (document.getElementById('shell')) (() => {
     ((P.data && P.data.warn) || []).forEach((w) => alerts.push(['info', `أُرسل إليك ${w.type === 'dep' ? 'إشعار حرمان' : w.type === 'warn' ? 'إنذار' : 'تنبيه'} في «${w.course || w.crn}» بتاريخ ${String(w.at || '').slice(0, 10)}.`]));
     const dept = ((P.m && P.m.sections.find((x) => x.dept)) || {}).dept || DEPT;
     const pv = P.pv ? `<div class="tp-pv" role="status"><span>معاينة كما يراها المتدرب — للاطلاع فقط، ولا يُسجَّل أي إجراء باسمه.</span><span class="row"><button class="btn s" data-tp="pv-other">متدرب آخر</button><button class="btn s" data-tp="pv-end">العودة إلى المنصة</button></span></div>` : '';
-    root.innerHTML = `${pv}<header class="tp-head"><div class="tp-org"><div class="lgplate"><img src="${LOGO}" alt="${LOGO_ALT}"></div><div class="lgdept">${esc(dept)}</div></div><div class="tp-who"><b>${esc(name)}</b><small>الرقم التدريبي ${esc((P.data && P.data.id) || (P.me && P.me.id) || '')}</small></div><div class="tp-act">${P.pv ? '' : '<button class="btn" data-tp="pw">كلمة المرور</button><button class="btn" data-tp="out">خروج</button>'}</div></header>
+    root.innerHTML = `${pv}<header class="tp-head"><div class="tp-org"><div class="lgplate"><img src="${LOGO}" alt="${LOGO_ALT}"></div><div class="lgdept">${esc(dept)}</div></div><div class="tp-who"><b>${esc(name)}</b><small>الرقم التدريبي ${esc((P.data && P.data.id) || (P.me && P.me.id) || '')}</small></div><div class="tp-act">${window.HAADER_SVC ? window.HAADER_SVC.bell() : ''}${P.pv ? '' : '<button class="btn" data-tp="pw">كلمة المرور</button><button class="btn" data-tp="out">خروج</button>'}</div></header>
     <main class="tp-main">
       ${qrCard()}
       ${P.busy ? '<section class="tp-card"><h2>جارٍ تحميل بياناتك…</h2><div class="gspin"></div></section>' : ''}
       ${P.err ? `<section class="tp-card bad"><h2>تعذر تحميل بياناتك</h2><p>${esc(P.err)}</p><button class="btn p" data-tp="reload">إعادة المحاولة</button></section>` : ''}
-      ${!P.busy && P.data ? `
+      ${!P.busy && P.data && window.HAADER_SVC && window.HAADER_SVC.view() ? window.HAADER_SVC.page() : !P.busy && P.data ? `
       <section class="tp-card"><h2>التنبيهات</h2>${alerts.length ? `<ul class="tp-alerts">${alerts.map((a) => `<li class="${a[0]}">${esc(a[1])}</li>`).join('')}</ul>` : '<p class="sub">لا تنبيهات. استمر على انتظامك.</p>'}</section>
-      ${window.HAADER_DREQ ? window.HAADER_DREQ.portalCard() : ''}
+      ${window.HAADER_SVC ? window.HAADER_SVC.home() : ''}
       ${window.HAADER_TL ? window.HAADER_TL.bar((P.data.meta || {}).timeline, 'tp') : ''}
       ${gradesCards()}
       ${window.HAADER_ADV ? window.HAADER_ADV.portalCard(P.data.id) : ''}
@@ -7646,7 +7689,7 @@ if (document.getElementById('shell')) (() => {
         <div class="tp-kpi"><div><b>${r.st.pres + r.st.late}</b><span>حضور</span></div><div><b>${r.st.absent}</b><span>غياب محتسب</span></div><div><b>${hrs(r.absMin)}</b><span>ساعات الغياب</span></div><div><b>${pct(r.st.rate)}</b><span>نسبة الغياب</span></div><div><b>${r.st.late}</b><span>تأخير${r.st.lateMins ? ` (${r.st.lateMins} د)` : ''}</span></div></div>
         <div class="tp-bar" role="img" aria-label="الغياب ${r.st.absent} من حد الحرمان ${r.dep}"><i style="width:${Math.min(100, (r.st.absent / Math.max(1, r.dep)) * 100)}%" class="${r.status[1]}"></i><em style="inset-inline-start:${(r.warn / Math.max(1, r.dep)) * 100}%"></em></div>
         <p class="sub">حد الإنذار ${r.warn} وحد الحرمان ${r.dep} محاضرات غياب. ${r.st.withdrawn ? '' : `يبقى ${typeof r.st.leftWarn === 'number' ? r.st.leftWarn + ' قبل الإنذار و' : ''}${typeof r.st.leftDep === 'number' ? r.st.leftDep + ' قبل الحرمان' : 'بلغت حد الحرمان'}.`}${r.st.lateAbs ? ` التأخير أكثر من ${P.m.s.lateLimit} دقيقة يُحتسب غياباً (${r.st.lateAbs}).` : ''}</p>
-        <details><summary>سجل الحضور (${r.log.length} محاضرة)</summary>${r.log.length ? `<div class="tw"><table><thead><tr><th>التاريخ</th><th>اليوم</th><th>الحالة</th></tr></thead><tbody>${r.log.slice().reverse().map((x) => `<tr><td class="n">${esc(x.d)}</td><td>${esc((x.cal && x.cal.day) || '')}</td><td><span class="chip ${codeTone(x.c)}">${esc(codeText(x.c))}</span></td></tr>`).join('')}</tbody></table></div>` : '<p class="sub">لم يُسجَّل شيء بعد.</p>'}</details></section>`).join('') : '<section class="tp-card"><h2>لا مقررات</h2><p class="sub">لا تظهر لك شعب في المنصة بعد. راجع مدرب المقرر.</p></section>'}
+        <details><summary>سجل الحضور (${r.log.length} محاضرة)</summary>${r.log.length ? `<div class="tw"><table><thead><tr><th>التاريخ</th><th>اليوم</th><th>الحالة</th>${window.HAADER_SVC ? '<th><span class="sv-sr">إجراء</span></th>' : ''}</tr></thead><tbody>${r.log.slice().reverse().map((x) => `<tr><td class="n">${esc(x.d)}</td><td>${esc((x.cal && x.cal.day) || '')}</td><td><span class="chip ${codeTone(x.c)}">${esc(codeText(x.c))}</span></td>${window.HAADER_SVC ? `<td>${window.HAADER_SVC.objBtn(r.sec.crn, x.d, x.c)}</td>` : ''}</tr>`).join('')}</tbody></table></div>` : '<p class="sub">لم يُسجَّل شيء بعد.</p>'}</details></section>`).join('') : '<section class="tp-card"><h2>لا مقررات</h2><p class="sub">لا تظهر لك شعب في المنصة بعد. راجع مدرب المقرر.</p></section>'}
       <section class="tp-card"><h2>تسجيل الحضور بـQR</h2><p class="sub">امسح الرمز المعروض في القاعة بكاميرا الجوال، فيفتح هذه الصفحة ويُسجَّل حضورك مباشرة. الرمز يتجدد كل نصف دقيقة، فلا تنفع صورته خارج القاعة.</p></section>` : ''}
     </main>
     <footer class="tp-foot">${ORG} — ${COLLEGE}</footer>`;
@@ -7708,6 +7751,7 @@ if (document.getElementById('shell')) (() => {
   async function preview(id) {
     if (!mayPreview()) return;
     closeModal();
+    if (window.HAADER_SVC) window.HAADER_SVC.reset();
     P.pv = id; P.data = null; P.m = null; P.qr = null; P.err = '';
     let root = $('#tportal');
     if (!root) { root = document.createElement('div'); root.id = 'tportal'; root.dir = 'rtl'; root.lang = 'ar'; document.body.appendChild(root); }
@@ -7716,7 +7760,7 @@ if (document.getElementById('shell')) (() => {
     try { audit([[new Date().toISOString(), '—', id, 'معاينة بوابة المتدرب', '', '', 'معاينة البوابة كما يراها المتدرب', 'معاينة', A.me ? A.me.name : '']]); } catch (e) { /* السجل لا يمنع العرض */ }
   }
   function endPreview(keep) {
-    P.pv = null; P.data = null; P.m = null;
+    P.pv = null; P.data = null; P.m = null; if (window.HAADER_SVC) window.HAADER_SVC.reset();
     const root = $('#tportal'); if (root) root.remove();
     $('#shell').hidden = false; if (!keep) { render(true); window.scrollTo(0, 0); }
   }
@@ -7733,7 +7777,7 @@ if (document.getElementById('shell')) (() => {
     const b = document.createElement('button'); b.className = 'wbtn swtr tpv'; b.dataset.act = 'tp-preview'; b.textContent = 'معاينة بوابة المتدرب';
     const row = c.querySelector('.row'); (row || c).insertAdjacentElement(row ? 'beforebegin' : 'beforeend', b);
   };
-  window.HAADER_PORTAL = { start, load, P, preview, endPreview, localData, paint };
+  window.HAADER_PORTAL = { rowsOf, start, load, P, preview, endPreview, localData, paint };
 })();
 
 /* ====================================================================
@@ -10035,7 +10079,7 @@ if (document.getElementById('shell')) (() => {
   const DEF = { deadline: 7, unresolvedDays: 14, maxFiles: 5, maxMB: 5, maxCount: 7, other: 'أسباب أخرى',
     reasons: ['مراجعة المستشفى أو المركز الصحي', 'التنويم في المستشفى', 'موعد طبي أو مراجعة صحية', 'ظرف صحي طارئ', 'وفاة أحد الأقارب', 'مرافقة مريض من أفراد الأسرة', 'حادث مروري', 'مراجعة جهة حكومية رسمية', 'ظروف قهرية أو طارئة', 'أسباب أخرى'] };
   const cfg = () => Object.assign({}, DEF, ((A.raw.meta || {}).dreqcfg) || {});
-  const ST = { new: ['جديد', 'info'], review: ['قيد المراجعة', 'warn'], docs: ['بانتظار استكمال المستندات', 'warn'], accepted: ['عذر مقبول — ينتظر قرار الإعادة', 'ok'], rejected: ['مرفوض', 'bad'], reinstated: ['أُعيد من الحرمان', 'ok'] };
+  const ST = { new: ['جديد', 'info'], review: ['قيد المراجعة', 'warn'], docs: ['بانتظار استكمال المستندات', 'warn'], accepted: ['عذر مقبول — ينتظر قرار الإعادة', 'ok'], rejected: ['مرفوض', 'bad'], reinstated: ['أُعيد من الحرمان', 'ok'], cancelled: ['ألغاه المتدرب', ''], closed: ['مغلق', ''] };
   const PENDING = ['new', 'review', 'docs'];
   const NOTICE = 'يرجى إرفاق الشواهد والمستندات الرسمية التي تثبت سبب الغياب، حيث سيخضع الطلب للمراجعة من قبل مدرب المقرر، ولن يتم رفع الحرمان تلقائياً بمجرد تقديم الطلب.';
   const errMsg = (e, d) => (e && e.message && /[؀-ۿ]/.test(e.message) ? e.message : d);
@@ -10377,6 +10421,7 @@ if (document.getElementById('shell')) (() => {
     ${!W ? '<div class="gnote info">نسخة للاطلاع: القرارات وفتح المرفقات من الرابط الرسمي للمنصة.</div>' : !own(r) && PENDING.concat(['accepted']).includes(r.status) ? '<div class="gnote info">القرار في هذا الطلب لمدرب المقرر وحده.</div>' : ''}
     <div class="dq-grid"><section><h3>بيانات الطلب</h3><table class="kv"><tbody>
       ${kv('سبب الغياب', esc(r.reason) + (r.other ? `<br><small>${esc(r.other)}</small>` : ''))}
+      ${r.detail ? kv('شرح المتدرب', esc(r.detail).replace(/\n/g, '<br>')) : ''}
       ${kv('عدد اللقاءات', `${r.count} <span class="chip ${r.match === 'ok' ? 'ok' : 'info'}">${r.match === 'ok' ? 'مطابق للسجل' : `جزئي: يغطي ${r.count} من ${sn.absent}`}</span>`)}
       ${kv('التواريخ', (r.dates || []).map((d) => `<span class="chip n">${esc(d)}</span>`).join(' '))}
       ${kv('تاريخ التقديم', fmtAt(r.at))}
@@ -10395,6 +10440,7 @@ if (document.getElementById('shell')) (() => {
     ${(r.reinstHist || []).map((x) => `<div class="gnote"><b>قرار إعادة ملغى</b> (${fmtAt(x.at)}، المرجع ${esc(x.ref)}) — أُلغي في ${fmtAt((x.cancelled || {}).at)} بواسطة ${esc((x.cancelled || {}).byName || '')}: ${esc((x.cancelled || {}).why || '')}</div>`).join('')}
     <section class="dq-prof"><h3>بطاقة التقييم قبل القرار</h3><div id="dqProf">${W ? profHtml(r) : '<div class="sub">تظهر البطاقة كاملة في الرابط الرسمي للمنصة.</div>'}</div></section>
     <h3>الشواهد والمرفقات</h3><div id="dqFiles">${W ? filesHtml(r) : '<div class="sub">تُفتح المرفقات من الرابط الرسمي.</div>'}</div>
+    ${window.HAADER_SVC ? window.HAADER_SVC.notesHtml(r) : ''}
     <div id="dqSub">${D.sub ? subForm(r) : ''}</div>
     <details><summary>سجل الإجراءات (${log.length})</summary><div class="tw"><table><thead><tr><th>الوقت</th><th>الإجراء</th><th>بواسطة</th><th>التفاصيل</th></tr></thead><tbody>${log.map((x) => `<tr><td>${fmtAt(x[0])}</td><td>${esc(x[1])}</td><td>${esc(x[2])}</td><td>${esc(x[3])}</td></tr>`).join('')}</tbody></table></div></details>
     <div class="row">${D.sub ? '' : acts}<button class="btn" data-act="modal-close">إغلاق</button></div></div>`;
@@ -10407,7 +10453,7 @@ if (document.getElementById('shell')) (() => {
     SRV('dreq_profile', { p_id: r.id }).then((x) => { PROF[r.id] = x; }).catch((e) => { PROF[r.id] = { err: errMsg(e, 'تعذر تحميل بطاقة التقييم.') }; })
       .finally(() => { const el = $('#dqProf'); if (el && D.cur === r.id) el.innerHTML = profHtml(r); });
   }
-  const STN = { new: 'جديد', review: 'قيد المراجعة', docs: 'بانتظار المستندات', accepted: 'عذر مقبول', rejected: 'مرفوض', reinstated: 'أُعيد' };
+  const STN = { new: 'جديد', review: 'قيد المراجعة', docs: 'بانتظار المستندات', accepted: 'عذر مقبول', rejected: 'مرفوض', reinstated: 'أُعيد', cancelled: 'ملغي', closed: 'مغلق' };
   function profHtml(r) {
     const p = PROF[r.id];
     if (!p) return '<div class="sub">جارٍ التحميل…</div>';
@@ -10531,8 +10577,6 @@ if (document.getElementById('shell')) (() => {
     Q.busy = true; Q.err = '';
     W.rpc('dreq_mine', {}).then((x) => { Q.data = x; Q.loaded = true; }).catch((e) => { Q.err = errMsg(e, 'تعذر تحميل طلباتك.'); }).finally(() => { Q.busy = false; repaint(); });
   }
-  const seenKey = () => 'haader.dqSeen.' + tidOf();
-  const getSeen = () => { try { return localStorage.getItem(seenKey()) || ''; } catch (e) { return ''; } };
   /* مراحل الطلب كما يراها المتدرب: التقديم ← مراجعة المدرب ← قرار العذر ← قرار الإعادة */
   function steps(r) {
     const S = r.status;
@@ -10551,16 +10595,11 @@ if (document.getElementById('shell')) (() => {
     if (!Q.loaded && !Q.busy && !Q.err) setTimeout(qload, 0);
     const d = Q.data, C = qcfg();
     if (!d) return `<section class="tp-card"><h2>طلبات رفع الحرمان</h2>${Q.err ? `<p class="sub">${esc(Q.err)}</p><button class="btn" data-tq="reload">إعادة المحاولة</button>` : '<div class="gspin"></div>'}</section>`;
-    const seen = getSeen(), notes = [];
-    d.requests.forEach((r) => (r.log || []).forEach((x) => { if (x[0] > seen && x[1] !== 'تقديم الطلب') notes.push([x[0], `${r.course} — ${x[1]}${x[3] ? ': ' + x[3] : ''}`]); }));
-    notes.sort((a, b) => String(b[0]).localeCompare(String(a[0])));
     const un = d.sections.filter((s) => s.unresolved);
     const canNew = d.sections.some((s) => s.absent > 0);
-    if (notes.length) setTimeout(() => { try { localStorage.setItem(seenKey(), notes[0][0]); } catch (e) { /* */ } }, 4000);
     return `<section class="tp-card dq-p"><div class="tp-ch"><div><h2>طلبات رفع الحرمان</h2><p class="sub">قدّم طلباً لرفع الحرمان بسبب الغياب، وأرفق الشواهد. الطلب يراجعه مدرب المقرر خلال ${C.deadline} أيام.</p></div>${canNew ? '<button class="btn p" data-tq="new">تقديم طلب جديد</button>' : ''}</div>
       ${Q.done ? `<div class="tp-gnote ok" role="status">${esc(Q.done)}</div>` : ''}
       ${un.map((s) => `<div class="tp-gnote bad">مضى ${s.days} يوم تدريب على حرمانك في «${esc(s.course)}» دون معالجة. قدّم طلبك أو تابع طلبك القائم.</div>`).join('')}
-      ${notes.length ? `<h3>الإشعارات</h3><ul class="tp-alerts">${notes.slice(0, 8).map((n) => `<li class="info">${esc(n[1])} <small>${fmtAt(n[0])}</small></li>`).join('')}</ul>` : ''}
       <h3>طلباتي</h3>${d.requests.length ? d.requests.map((r) => `<div class="dq-pr"><div class="row between"><b>${esc(r.course)} <small class="n">${esc(r.crn)}</small></b>${chip(r.status)}</div>
         <div class="sub"><span dir="ltr" class="n">${esc(r.id)}</span> • ${esc(r.reason)} • ${r.count} لقاء • ${fmtAt(r.at)}</div>
         ${steps(r)}
@@ -10568,7 +10607,9 @@ if (document.getElementById('shell')) (() => {
         ${r.decision && r.decision.dec === 'reject' ? `<div class="tp-gnote bad">سبب الرفض: ${esc(r.decision.text || '')}</div>` : ''}
         ${r.status === 'accepted' ? '<div class="tp-gnote ok">قُبل عذرك، ولم يُرفع الحرمان بعد. ستُشعَر عند صدور قرار الإعادة من مدرب المقرر.</div>' : ''}
         ${r.status === 'reinstated' ? `<div class="tp-gnote ok">صدر قرار إعادتك من الحرمان في ${fmtD(r.reinst && r.reinst.at)}.</div>` : ''}
-        <details><summary>التفاصيل والردود</summary><p class="sub">التواريخ: ${(r.dates || []).map(ld).join('، ')}</p><p class="sub">المرفقات: ${(r.files || []).map((f) => `<button class="linkbtn" data-tq="file" data-id="${esc(f.id)}">${esc(f.name)}</button>`).join('، ') || '—'}</p>
+        ${(r.replies || []).map((x) => `<div class="tp-gnote info"><b>رد المدرب</b> ${fmtAt(x.at)}<br>${esc(x.text)}</div>`).join('')}
+        ${PENDING.includes(r.status) ? `<div><button class="btn s" data-sv="cancel" data-id="${esc(r.id)}">إلغاء الطلب</button></div>` : ''}
+        <details><summary>التفاصيل والردود</summary>${r.detail ? `<p class="sub">الشرح: ${esc(r.detail)}</p>` : ''}<p class="sub">التواريخ: ${(r.dates || []).map(ld).join('، ')}</p><p class="sub">المرفقات: ${(r.files || []).map((f) => `<button class="linkbtn" data-tq="file" data-id="${esc(f.id)}">${esc(f.name)}</button>`).join('، ') || '—'}</p>
         <ul class="tp-alerts">${(r.log || []).slice().reverse().map((x) => `<li>${esc(x[1])}${x[3] ? ': ' + esc(x[3]) : ''} <small>${fmtAt(x[0])}</small></li>`).join('')}</ul></details></div>`).join('') : '<p class="sub">لا طلبات سابقة.</p>'}
       <p class="sub">${esc(NOTICE)}</p></section>`;
   }
@@ -10579,26 +10620,29 @@ if (document.getElementById('shell')) (() => {
   const draftSet = (v) => { try { if (v) localStorage.setItem(dkey(), JSON.stringify(v)); else localStorage.removeItem(dkey()); } catch (e) { /* */ } };
   function newForm() {
     const d = Q.data, dr = draftGet() || {};
-    const files = (d.drafts || []).filter((f) => !dr.files || dr.files.includes(f.id) || true);
-    Q.form = { crn: dr.crn || '', reason: dr.reason || '', other: dr.other || '', count: dr.count || 0, dates: dr.dates || [], files, err: '' };
+    const other = window.HAADER_SVC ? window.HAADER_SVC.draftFiles() : [], files = (d.drafts || []).filter((f) => !other.includes(f.id));
+    Q.form = { crn: dr.crn || '', reason: dr.reason || '', other: dr.other || '', count: dr.count || 0, dates: dr.dates || [], detail: dr.detail || '', files, err: '' };
     paintForm();
   }
-  function fsave() { const f = Q.form; if (f) draftSet({ crn: f.crn, reason: f.reason, other: f.other, count: f.count, dates: f.dates, files: f.files.map((x) => x.id) }); }
+  function fsave() { const f = Q.form; if (f) draftSet({ crn: f.crn, reason: f.reason, other: f.other, count: f.count, dates: f.dates, detail: f.detail, files: f.files.map((x) => x.id) }); }
+  /* النسبة والساعات من سجل المتدرب نفسه في البوابة */
+  const rateOf = (crn) => { try { const r = window.HAADER_PORTAL.rowsOf().find((x) => x.sec.crn === crn); return r ? ` نسبة غيابك ${(r.st.rate * 100).toFixed(1)}%${r.absMin ? `، وساعات الغياب ${(r.absMin / 60).toFixed(1)}` : ''}.` : ''; } catch (e) { return ''; } };
   function paintForm() {
     let w = document.getElementById('dqForm');
     if (!w) { w = document.createElement('div'); w.className = 'tp-modal dq-fm'; w.id = 'dqForm'; w.dir = 'rtl'; document.body.appendChild(w); }
     const d = Q.data, f = Q.form, C = qcfg(), s = d.sections.find((x) => x.crn === f.crn);
     const maxN = s ? Math.min(C.maxCount, s.absent) : 0;
     const okDates = s && f.count && f.dates.length === +f.count;
-    const sum = s && f.reason && okDates && f.files.length && (f.reason !== C.other || f.other.trim().length >= 5);
+    const sum = s && f.reason && okDates && f.files.length && f.detail.trim().length >= 10 && (f.reason !== C.other || f.other.trim().length >= 5);
     w.innerHTML = `<form class="tp-card stack" data-tqf="new" novalidate><h2>طلب رفع حرمان جديد</h2>
       <label>المقرر التدريبي والشعبة<select id="dqC"><option value="">اختر</option>${d.sections.map((x) => `<option value="${esc(x.crn)}"${x.crn === f.crn ? ' selected' : ''}${x.absent ? '' : ' disabled'}>${esc(x.course)} — الشعبة ${esc(x.crn)}${x.absent ? '' : ' (لا غياب مسجل)'}</option>`).join('')}</select></label>
-      ${s ? `<div class="tp-gnote ${s.deprived ? 'bad' : 'info'}">سجل الحضور: ${s.absent} ${s.absent === 1 ? 'غياب' : 'غيابات'} محتسبة من حد الحرمان ${s.dep}${s.deprived ? ' — محروم' : ''}. التأخير بأكثر من ${s.lateLimit} دقيقة يُحتسب غياباً.</div>
+      ${s ? `<div class="tp-gnote ${s.deprived ? 'bad' : 'info'}">سجل الحضور: ${s.absent} ${s.absent === 1 ? 'غياب' : 'غيابات'} محتسبة من حد الحرمان ${s.dep}${s.deprived ? ' — محروم' : ''}. التأخير بأكثر من ${s.lateLimit} دقيقة يُحتسب غياباً.${rateOf(s.crn)}<br>المدرب المسؤول: ${esc(s.trainerName || '—')}</div>
         <label>عدد المحاضرات (اللقاءات) التي تم الغياب عنها<select id="dqN"><option value="">اختر</option>${Array.from({ length: maxN }, (_, i) => i + 1).map((n) => `<option${+f.count === n ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
         ${f.count ? `<fieldset class="dq-dates"><legend>حدد ${f.count} من تواريخ غيابك المسجلة</legend>${s.abs.map((x) => `<label class="ck"><input type="checkbox" name="dqPD" value="${esc(x)}"${f.dates.includes(x) ? ' checked' : ''}> <span class="n">${esc(x)}</span></label>`).join('')}</fieldset>
           <div class="sub">${f.dates.length} من ${f.count} محددة.</div>` : ''}` : ''}
       <label>سبب الغياب<select id="dqR"><option value="">اختر</option>${C.reasons.map((x) => `<option${x === f.reason ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select></label>
       ${f.reason === C.other ? `<label>وضّح السبب (إلزامي)<textarea id="dqO" rows="2">${esc(f.other)}</textarea></label>` : ''}
+      <label>شرح تفصيلي للطلب (10 أحرف فأكثر)<textarea id="dqDt" rows="3" maxlength="2000">${esc(f.detail)}</textarea></label>
       <div class="stack"><b>الشواهد والمستندات</b><div class="sub">PDF أو صورة، حتى ${C.maxMB} ميجابايت للملف، و${C.maxFiles} ملفات للطلب.</div>
         <ul class="dq-files">${f.files.map((x) => `<li><span>${/pdf/.test(x.type) ? 'PDF' : 'صورة'}</span><b>${esc(x.name)}</b><small>${kb(x.size)}</small><button type="button" class="btn s" data-tq="file" data-id="${esc(x.id)}">معاينة</button><button type="button" class="btn s" data-tq="rm" data-id="${esc(x.id)}">حذف</button><button type="button" class="btn s" data-tq="rep" data-id="${esc(x.id)}">استبدال</button></li>`).join('')}</ul>
         ${f.files.length < C.maxFiles ? `<label class="btn">${Q.up ? 'جارٍ الرفع…' : 'إرفاق ملف'}<input type="file" id="dqF" accept="application/pdf,image/jpeg,image/png,image/webp" multiple hidden></label>` : ''}</div>
@@ -10657,7 +10701,7 @@ if (document.getElementById('shell')) (() => {
     else return;
     fsave(); fpaint();
   });
-  document.addEventListener('input', (ev) => { const t = ev.target; if (!t || !Q.form) return; if (t.id === 'dqO') { Q.form.other = t.value; fsave(); } if (t.id === 'dqNote') Q.form.note = t.value; });
+  document.addEventListener('input', (ev) => { const t = ev.target; if (!t || !Q.form) return; if (t.id === 'dqO') { Q.form.other = t.value; fsave(); } if (t.id === 'dqDt') { const was = Q.form.detail.trim().length >= 10; Q.form.detail = t.value; fsave(); if (was !== (t.value.trim().length >= 10)) { const p = t.selectionStart; paintForm(); const n = document.getElementById('dqDt'); n.focus({ preventScroll: true }); n.setSelectionRange(p, p); } } if (t.id === 'dqNote') Q.form.note = t.value; });
   async function uploadDocs(L) {
     const f = Q.form, maxB = qcfg().maxMB * 1048576; Q.up = true; f.err = ''; Q.paintDocs();
     try { for (const raw of L) { const file = await shrink(raw, maxB); if (file.size > maxB) { f.err = `«${raw.name}» أكبر من الحد.`; continue; } f.files.push(await W.rpc('dreq_file_put', { p_name: file.name, p_type: file.type, p_b64: b64(await file.arrayBuffer()) })); } }
@@ -10687,7 +10731,7 @@ if (document.getElementById('shell')) (() => {
         await W.rpc('dreq_complete', { p_id: f.docs, p_files: f.files.map((x) => x.id), p_note: f.note || '' });
         Q.done = 'أُرسلت المستندات، وعاد طلبك للمراجعة.';
       } else {
-        const r = await W.rpc('dreq_submit', { p: { crn: f.crn, reason: f.reason, other: f.other, count: +f.count, dates: f.dates, files: f.files.map((x) => x.id) } });
+        const r = await W.rpc('svc_dreq', { p: { crn: f.crn, reason: f.reason, other: f.other, detail: f.detail, count: +f.count, dates: f.dates, files: f.files.map((x) => x.id) } });
         draftSet(null);
         Q.done = `تم استلام طلبك بنجاح (رقم الطلب ${r.id})، وسيتم إشعار مدرب المقرر لمراجعته. يمكنك متابعة حالة الطلب من خلال قسم طلباتي السابقة.`;
       }
@@ -10700,7 +10744,414 @@ if (document.getElementById('shell')) (() => {
   window.HAADER_DREQ_GATE = () => `<div class="dq-tg"><p>ليس لديك حساب دخول؟ تواصل مع مسؤول المنصة عبر تليجرام</p><div class="row"><a class="btn" href="${TG}" target="_blank" rel="noopener">t.me/gbgab</a><button type="button" class="btn s" data-act="dq-tg-copy">نسخ قالب الرسالة</button></div><small>أرسل اسمك ورقمك التدريبي والمقرر والشعبة.</small></div>`;
   ACT['dq-tg-copy'] = async () => { try { await navigator.clipboard.writeText(TPL); toast('نُسخ قالب الرسالة. الصقه في تليجرام وأكمل بياناتك.'); } catch (e) { toast('انسخ الرسالة يدوياً: الاسم والرقم التدريبي والمقرر والشعبة.'); } };
 
-  window.HAADER_DREQ = { portalCard, D, Q, clock, list, openReq };
+  window.HAADER_DREQ = { portalCard, D, Q, clock, list, openReq, load: qload, shrink, b64 };
+})();
+
+/* ====================================================================
+   خدمات المتدرب الإلكترونية
+   مساران منفصلان:
+   - الطلبات والاعتراضات الرسمية: رفع الحرمان (خدمتها القائمة dreq.js)، والإذن عن اللقاءات، والاعتراض على الغياب،
+     والاعتراض على الدرجة. تذهب إلى مدرب الشعبة مباشرة، ولا يمسها إيقاف التواصل مع القائد.
+   - التواصل مع قائد الشعبة: رسائل قصيرة للاستفسار والتنسيق. القائد لا يطلع على الطلبات ولا يقرر فيها.
+   كل التحقق والصلاحيات على الخادم (supabase/27_svc.sql)؛ الواجهة تعرض وتستدعي الدوال، وتعيد القراءة بعد كل حفظ.
+   نسخة Claude للاطلاع: تعرض الطلبات وقادة الشعب، والرسائل والإجراءات من الرابط الرسمي.
+   ==================================================================== */
+if (document.getElementById('shell')) (() => {
+  const W = window.HAADER_WEB || null, PAST = !!(W && W.termView);
+  const RPC = (fn, a) => (W ? W.rpc(fn, a || {}) : Promise.reject(new Error('الإجراءات من الرابط الرسمي للمنصة.')));
+  const errMsg = (e, d) => (e && e.message && /[؀-ۿ]/.test(e.message) ? e.message : d);
+  const at = (iso) => { if (!iso) return '—'; try { return new Date(iso).toLocaleString('ar-SA-u-nu-latn', { timeZone: 'Asia/Riyadh', dateStyle: 'medium', timeStyle: 'short' }); } catch (e) { return iso; } };
+  const nCid = () => 'c' + Date.now().toString(36) + '-' + Array.from(crypto.getRandomValues(new Uint8Array(8)), (x) => x.toString(16).padStart(2, '0')).join('');
+  const kb = (n) => (n < 1048576 ? `${Math.max(1, Math.round(n / 1024))} ك.ب` : `${(n / 1048576).toFixed(1)} م.ب`);
+  const nl = (t) => esc(t).replace(/\n/g, '<br>'), num = (v) => (v === null || v === undefined || v === '' ? '—' : String(Math.round(v * 100) / 100));
+  const cnt = (n, one, two, few, many) => (n === 1 ? one : n === 2 ? two : n <= 10 ? `${n} ${few}` : `${n} ${many}`), meetN = (n) => cnt(n, 'لقاء واحد', 'لقاءان', 'لقاءات', 'لقاءً');
+  const codeT = (c) => (!c ? 'غير مسجل' : H.isLate(c) ? `متأخر ${H.lateMin(c)} دقيقة` : ({ 'ح': 'حاضر', 'غ': 'غائب', 'س': 'مستأذن' })[c] || c);
+  const dk = (d) => 'd' + String(d).slice(6) + String(d).slice(3, 5) + String(d).slice(0, 2);
+  const svg = (p) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`;
+  /* الحالات الموحدة لكل الأنواع. الأزرق جديد، والبرتقالي مراجعة، والأخضر موافقة، والأحمر الهادئ رفض، والرمادي منتهٍ */
+  const ST = { draft: ['مسودة', 'mute'], new: ['جديد', 'info'], review: ['قيد المراجعة', 'warn'], docs: ['مطلوب استكمال البيانات', 'warn'], accepted: ['تمت الموافقة', 'ok'], reinstated: ['تمت الموافقة، وأُعيد من الحرمان', 'ok'], rejected: ['مرفوض', 'bad'], cancelled: ['ملغي', 'mute'], closed: ['مغلق', 'mute'] };
+  const KD = { dreq: ['طلب رفع الحرمان', 'رفع الحرمان'], leave: ['طلب إذن', 'طلب الإذن'], abs: ['اعتراض على غياب', 'اعتراض الغياب'], grade: ['اعتراض على درجة', 'اعتراض الدرجة'] };
+  const kindOf = (r) => (/^R/.test(r.id) ? 'dreq' : r.kind), PEND = ['new', 'review', 'docs'];
+  const stText = (r) => (r.status === 'accepted' && r.decision && r.decision.part ? 'موافقة على بعض اللقاءات' : kindOf(r) === 'dreq' && r.status === 'accepted' ? 'قُبل العذر، وينتظر قرار الإعادة' : r.status === 'closed' && r.final ? `مغلق (${r.final === 'accepted' ? 'تمت الموافقة' : 'مرفوض'})` : (ST[r.status] || [r.status])[0]);
+  const chip = (r) => `<span class="chip sv-c ${(ST[r.status] || ['', ''])[1]}">${esc(stText(r))}</span>`;
+  const about = (r) => { const k = kindOf(r); return k === 'leave' ? `${meetN(r.count)}: ${r.items.map((i) => i.d).join('، ')}` : k === 'abs' ? `غياب ${r.day || ''} ${r.date}` : k === 'grade' ? `${r.title}${r.part ? `، ${r.part}` : ''}: ${num(r.cur)} من ${num(r.max)}` : `${meetN(r.count)}: ${(r.dates || []).join('، ')}`; };
+  const LOGT = { 'تقديم الطلب': 'info', 'بدء المراجعة': 'warn', 'مراجعة السجل': 'warn', 'طلب استكمال البيانات': 'warn', 'طلب استكمال مستندات': 'warn', 'استكمال المستندات': 'info', 'الموافقة على الطلب': 'ok', 'موافقة على بعض اللقاءات': 'ok', 'قبول العذر': 'ok', 'رفض الطلب': 'bad', 'قرار الإعادة من الحرمان': 'ok', 'تصحيح سجل الحضور': 'ok', 'تسجيل الاستئذان في الكشف': 'ok', 'تعديل الدرجة': 'ok' };
+  const timeline = (r) => `<ol class="sv-tl">${(r.log || []).map((x) => `<li class="${LOGT[x[1]] || ''}"><b>${esc(x[1])}</b>${x[3] ? `<span>${esc(x[3])}</span>` : ''}<small>${at(x[0])}${x[2] ? `، ${esc(x[2])}` : ''}</small></li>`).join('')}</ol>`;
+  const itemsHtml = (r) => `<ul class="sv-it">${r.items.map((i) => `<li class="${i.dec || ''}"><span>${esc(i.day || '')} <b class="n">${esc(i.d)}</b>${i.start ? ` <small>${esc(i.start)}</small>` : ''}</span><em>${i.dec === 'ok' ? 'موافَق عليه' : i.dec === 'no' ? 'مرفوض' : 'بانتظار القرار'}</em></li>`).join('')}</ul>`;
+  async function openFile(id, b) {
+    const w = window.open('', '_blank'); if (b) b.disabled = true;
+    try { const f = await RPC('dreq_file_get', { p_id: id }), bin = atob(f.b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); const url = URL.createObjectURL(new Blob([u], { type: f.type })); if (w) w.location.href = url; else { const a = document.createElement('a'); a.href = url; a.download = f.name; a.click(); } setTimeout(() => URL.revokeObjectURL(url), 120000); }
+    catch (e) { if (w) w.close(); toast(errMsg(e, 'تعذر فتح المرفق.')); } if (b) b.disabled = false;
+  }
+  /* محادثة: للمتدرب والقائد والمدرب */
+  const bubbles = (c) => `<div class="sv-ms" id="svMs" role="log" aria-live="polite">${c.msgs.length ? c.msgs.map((m) => { const mine = m.side === c.side; return `<div class="sv-b ${mine ? 'me' : ''}"><small>${esc(m.side === 't' ? m.by || 'المتدرب' : m.side === 'l' ? `${m.by || ''}، قائد الشعبة` : `${m.by || ''}، المدرب`)}</small><p>${nl(m.body)}</p>${m.file ? `<button class="linkbtn" data-sv="file" data-id="${esc(m.file.id)}">${esc(m.file.name)}</button>` : ''}<i>${at(m.at)}${mine ? ` • ${m.answered ? 'تم الرد عليها' : m.read ? 'تم الاطلاع عليها' : 'مرسلة'}` : ''}</i></div>`; }).join('') : '<p class="sub">لا رسائل بعد.</p>'}</div>`;
+  const composer = (max, files) => `<form class="sv-cm" data-svf="msg"><label class="sv-sr" for="svT">نص الرسالة</label><textarea id="svT" rows="3" maxlength="${max}" placeholder="اكتب رسالتك"></textarea><div class="sv-cr"><span id="svN" class="n" aria-live="off">0 / ${max}</span>${files ? `<label class="btn s">إرفاق<input type="file" id="svMF" accept="application/pdf,image/jpeg,image/png,image/webp" hidden></label><span id="svMFn" class="sub"></span>` : ''}<button class="btn p" type="submit">إرسال</button></div></form>`;
+  const count = () => { const t = document.getElementById('svT'), n = document.getElementById('svN'); if (t && n) { const l = [...t.value].length; n.textContent = `${l} / ${t.maxLength}`; n.classList.toggle('full', l >= t.maxLength - 20); } };
+  const bottom = () => { const b = document.getElementById('svMs'); if (b) b.scrollTop = b.scrollHeight; };
+  document.addEventListener('input', (ev) => { if (ev.target && ev.target.id === 'svT') count(); });
+
+  /* ====================================================================
+     حساب المتدرب
+     ==================================================================== */
+  const V = { d: null, err: '', busy: false, view: '', conv: null, f: { st: '', k: '' }, F: null, up: false, ok: '', mf: null, at: 0, crn: '' };
+  const PT = () => (window.HAADER_PORTAL && window.HAADER_PORTAL.P) || {}, ro = () => !!PT().pv;
+  const inPortal = () => !!document.getElementById('tportal') && !document.getElementById('tportal').hidden;
+  const repaint = () => { try { window.HAADER_PORTAL.paint(); } catch (e) { /* */ } if (V.view === 'conv') { bottom(); count(); } };
+  const DQ = () => (window.HAADER_DREQ && window.HAADER_DREQ.Q) || {};
+  async function load(quiet) {
+    if (!W || V.busy || (W.phase !== 'trainee' && !ro())) return;
+    V.busy = true; let ch = false;
+    try { const d = await RPC('svc_me', ro() ? { p_id: PT().pv } : {}); ch = JSON.stringify(d) !== JSON.stringify(V.d); V.d = d; V.err = ''; } catch (e) { if (!quiet || !V.d) { V.err = errMsg(e, 'تعذر تحميل خدمات المتدرب.'); ch = true; } }
+    V.busy = false; V.at = Date.now(); if (!ch && quiet) return;
+    if (V.view === 'conv' && V.conv) return; const a = document.activeElement; if (quiet && a && a.closest && a.closest('#tportal') && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) return; repaint();
+  }
+  async function loadConv(quiet) {
+    if (!V.conv || !V.conv.id) return; const id = V.conv.id;
+    try { const c = await RPC('svc_conv_get', { p_conv: id }); if (!V.conv || V.conv.id !== id) return; const same = quiet && JSON.stringify(c.msgs) === JSON.stringify(V.conv.msgs) && c.status === V.conv.status; V.conv = c; if (same) return; const b = document.getElementById('svMs'); if (b && quiet) { b.outerHTML = bubbles(c); bottom(); } else repaint(); }
+    catch (e) { if (!quiet) toast(errMsg(e, 'تعذر تحميل المحادثة.')); }
+  }
+  if (W) setInterval(() => { if (document.hidden || !inPortal() || ro() || W.phase !== 'trainee') return; if (V.view === 'conv') loadConv(true); if (Date.now() - V.at > (V.view ? 25000 : 45000)) load(true); }, 10000);
+  const unN = () => (V.d ? V.d.notifs.filter((n) => !n.read_at).length : 0), secOf = (crn) => (V.d ? V.d.sections.find((s) => s.crn === crn) : null);
+  /* كل الطلبات، ومنها طلبات رفع الحرمان من خدمتها، والمسودات المحفوظة في الجهاز */
+  const dKey = (k) => `haader.sv.${V.d ? V.d.id : ''}.${k}`, dGet = (k) => { try { return JSON.parse(localStorage.getItem(dKey(k)) || 'null'); } catch (e) { return null; } }, dSet = (k, v) => { try { if (v) localStorage.setItem(dKey(k), JSON.stringify(v)); else localStorage.removeItem(dKey(k)); } catch (e) { /* المسودة اختيارية */ } };
+  const draftFiles = () => ['leave', 'abs', 'grade'].flatMap((k) => ((dGet(k) || {}).files || []));
+  const reqs = () => (V.d ? V.d.requests : []).concat((!ro() && DQ().data && DQ().data.requests) || []).sort((a, b) => String(b.at).localeCompare(String(a.at)));
+
+  const IC = { dreq: 'M6 3.5h9l4 4V20.5H6zM15 3.5v4h4M9 13.5l2 2 4-4', leave: 'M5 5.5h14v14H5zM5 10h14M9 3.5v4M15 3.5v4M9.500 14.500h5', abs: 'M12 8v5m0 3v.5M10.300 4.500L3 17.500A2 2 0 004.700 20.500h14.600a2 2 0 001.700-3L13.700 4.500a2 2 0 00-3.400 0z', grade: 'M5 4h14v16H5zM8.500 9h7M8.500 13h7M8.500 17h4', lead: 'M12 12a4 4 0 100-8 4 4 0 000 8zm-7.500 8.500a7.500 7.500 0 0115 0M17.500 5l1 2 2 .3-1.500 1.400.4 2', mine: 'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01', inbox: 'M4 5h16v11H9l-5 4z', back: 'M9 6l6 6-6 6', bell: 'M6 16V11a6 6 0 1112 0v5l2 2H4zM10 20.500h4' };
+  const CARDS = [['dreq', 'رفع الحرمان', 'تقديم طلب رفع الحرمان ومتابعته'], ['leave', 'طلب الإذن', 'طلب الإذن عن لقاء أو عدة لقاءات'], ['abs', 'الاعتراض على الغياب', 'مراجعة غياب مسجل'], ['grade', 'الاعتراض على الدرجة', 'مراجعة درجة اختبار أو واجب'], ['lead', 'قائد الشعبة', 'عرض اسم القائد والتواصل معه'], ['mine', 'طلباتي', 'متابعة جميع الطلبات السابقة']];
+  const bell = () => (V.d && !ro() ? `<button class="btn sv-bell" data-sv="go" data-k="notifs" aria-label="الإشعارات${unN() ? `، ${unN()} غير مقروء` : ''}">${svg(IC.bell)}<span>الإشعارات</span>${unN() ? `<i>${unN()}</i>` : ''}</button>` : '');
+  function home() {
+    if (!W) return '<section class="tp-card"><h2>خدمات المتدرب الإلكترونية</h2><p class="sub">تظهر للمتدرب بحسابه في الرابط الرسمي للمنصة: الطلبات والاعتراضات والتواصل مع قائد الشعبة.</p></section>';
+    if (!V.d && !V.busy && !V.err) setTimeout(() => load(), 0);
+    if (!V.d) return `<section class="tp-card"><h2>خدمات المتدرب الإلكترونية</h2>${V.err ? `<p class="sub">${esc(V.err)}</p><button class="btn" data-sv="reload">إعادة المحاولة</button>` : '<div class="gspin"></div>'}</section>`;
+    if (!ro() && window.HAADER_DREQ && !DQ().loaded && !DQ().busy && !DQ().err) setTimeout(window.HAADER_DREQ.load, 0);
+    const R = reqs(), open = (k) => R.filter((r) => (k === 'mine' || kindOf(r) === k) && PEND.includes(r.status)).length, need = (k) => R.filter((r) => (k === 'mine' || kindOf(r) === k) && r.status === 'docs').length, msgs = V.d.convs.reduce((a, c) => a + c.unread, 0), inb = V.d.inbox.reduce((a, c) => a + c.unread, 0);
+    const note = (k) => (k === 'lead' ? (msgs ? [`${msgs} غير مقروء`, 'info'] : null) : need(k) ? ['مطلوب استكمال', 'warn'] : open(k) ? [`${open(k)} مفتوح`, 'info'] : null);
+    const un = ((DQ().data || {}).sections || []).filter((s) => s.unresolved);
+    return `<section class="tp-card sv-home"><h2>خدمات المتدرب الإلكترونية</h2><p class="sub">الطلبات والاعتراضات الرسمية تصل إلى مدرب المقرر مباشرة. ورسائل قائد الشعبة للاستفسار والتنسيق فقط.</p>
+      ${un.map((s) => `<div class="tp-gnote bad">مضى ${s.days} يوم تدريب على حرمانك في «${esc(s.course)}» دون معالجة. قدّم طلبك أو تابع طلبك القائم من «رفع الحرمان».</div>`).join('')}
+      <div class="sv-grid">${CARDS.concat(V.d.lead.length ? [['inbox', 'رسائل المتدربين', 'الرد على رسائل شعبتك ومراسلة المدرب']] : []).map(([k, t, s]) => { const n = k === 'inbox' ? (inb ? [`${inb} غير مقروء`, 'info'] : null) : note(k); return `<button class="sv-card" data-sv="go" data-k="${k}"><span class="sv-ic">${svg(IC[k])}</span><b>${t}</b><small>${s}</small>${n ? `<i class="chip ${n[1]}">${n[0]}</i>` : ''}</button>`; }).join('')}</div></section>${leadBox(true)}`;
+  }
+  function leadBox(brief) {
+    const L = V.d.sections; if (!L.length) return '';
+    return `<section class="tp-card sv-lead"><h2>قائد الشعبة</h2>${brief ? '' : '<p class="sub">للاستفسارات والتنسيق والملاحظات اليومية. القائد لا يقرر في الحضور ولا الدرجات ولا الطلبات الرسمية.</p>'}<ul>${L.map((s) => { const l = s.leader, c = l && V.d.convs.find((x) => x.crn === s.crn && x.leader === l.tid);
+      if (!l) return `<li class="no"><span class="sv-av" aria-hidden="true">؟</span><div><b>لم يتم تعيين قائد لهذه الشعبة حالياً</b><small>${esc(s.course)}، ${esc(s.kind)}، الشعبة ${esc(s.crn)}</small></div></li>`;
+      return `<li><span class="sv-av" aria-hidden="true">${esc(String(l.name || '').trim().charAt(0))}</span><div><b>${esc(l.name)}</b><small>الرقم التدريبي <span class="n">${esc(l.tid)}</span></small><small>${esc(s.course)}، ${esc(s.kind)}، الشعبة ${esc(s.crn)}</small></div><div class="sv-la"><span class="chip ${l.self ? 'info' : l.on ? 'ok' : 'mute'}">${l.self ? 'أنت القائد' : l.on ? 'التواصل متاح' : 'التواصل غير متاح حالياً'}</span>${l.self ? '' : `<button class="btn ${l.on ? 'p' : ''}" data-sv="chat" data-crn="${esc(s.crn)}" ${ro() || (!l.on && !c) ? 'disabled' : ''}>${l.on ? 'التواصل مع قائد الشعبة' : 'الرسائل السابقة'}${c && c.unread ? ` <i class="sv-dot">${c.unread}</i>` : ''}</button>`}</div></li>`; }).join('')}</ul></section>`;
+  }
+  const head = (t, s, act) => `<section class="tp-card sv-hd"><button class="btn s" data-sv="go" data-k="">${svg(IC.back)}رجوع</button><div><h2>${t}</h2>${s ? `<p class="sub">${s}</p>` : ''}</div>${act || ''}</section>${V.ok ? `<div class="tp-gnote ok" role="status">${esc(V.ok)}</div>` : ''}`;
+  const empty = (t, s) => `<div class="sv-e"><b>${t}</b>${s ? `<p>${s}</p>` : ''}</div>`;
+  function reqCard(r, open) {
+    const k = kindOf(r), dq = r.docsReq;
+    return `<article class="tp-card sv-r" id="sv-${esc(r.id)}"><div class="sv-rh"><div><b>${KD[k][0]}</b><small>${esc(r.course)}، الشعبة ${esc(r.crn)}</small></div>${chip(r)}</div>
+      <p class="sv-ab">${esc(about(r))}</p><p class="sub">رقم الطلب <span dir="ltr" class="n">${esc(r.id)}</span> • قُدّم ${at(r.at)} • المدرب: ${esc(r.trainerName || '—')}</p>
+      ${r.status === 'docs' && dq ? `<div class="tp-gnote warn"><b>المطلوب استكماله:</b> ${nl(dq.text || '')}${ro() ? '' : `<br><button class="btn p s" data-sv="comp" data-id="${esc(r.id)}">استكمال البيانات</button>`}</div>` : ''}
+      ${r.decision ? `<div class="tp-gnote ${r.decision.dec === 'reject' ? 'bad' : 'ok'}"><b>${r.decision.dec === 'reject' ? 'رُفض الطلب' : esc(r.decision.part ? 'موافقة على بعض اللقاءات' : k === 'dreq' ? 'قُبل العذر' : 'تمت الموافقة')}</b> في ${at(r.decision.at)}${r.decision.text ? `<br>${r.decision.dec === 'reject' ? 'السبب: ' : ''}${nl(r.decision.text)}` : ''}</div>` : ''}
+      ${k === 'leave' && r.decision ? itemsHtml(r) : ''}
+      ${r.apply ? `<p class="sub">${k === 'grade' ? `عُدّلت الدرجة من ${num(r.apply.old)} إلى <b>${num(r.apply.new)}</b>.` : (r.apply.changes || []).map((c) => `${c.d}: من «${codeT(c.old)}» إلى «${codeT(c.new)}»`).join('، ') + '.'}</p>` : ''}
+      ${(r.replies || []).map((x) => `<div class="tp-gnote info"><b>رد المدرب</b> ${at(x.at)}<br>${nl(x.text)}</div>`).join('')}
+      <details ${open ? 'open' : ''}><summary>التفاصيل والسجل الزمني</summary><dl class="sv-dl"><dt>${k === 'grade' ? 'نوع الاعتراض' : 'السبب'}</dt><dd>${esc(r.reason || '—')}${r.other ? `، ${esc(r.other)}` : ''}</dd>${r.detail ? `<dt>الشرح</dt><dd>${nl(r.detail)}</dd>` : ''}${r.again ? `<dt>مبرر إعادة النظر</dt><dd>${nl(r.again)} <small>(بعد ${esc(r.prev)})</small></dd>` : ''}<dt>المرفقات</dt><dd>${(r.files || []).map((f) => `<button class="linkbtn" data-sv="file" data-id="${esc(f.id)}">${esc(f.name)}</button>`).join('، ') || 'لا يوجد'}</dd></dl>${k === 'leave' && !r.decision ? itemsHtml(r) : ''}${timeline(r)}</details>
+      ${PEND.includes(r.status) && !ro() ? `<button class="btn s" data-sv="cancel" data-id="${esc(r.id)}">إلغاء الطلب</button>` : ''}</article>`;
+  }
+  const draftCards = (k) => (ro() ? [] : ['leave', 'abs', 'grade']).filter((x) => !k || x === k).map((x) => [x, dGet(x)]).filter(([, d]) => d).map(([x, d]) => `<article class="tp-card sv-r dr"><div class="sv-rh"><div><b>${KD[x][0]}</b><small>${esc((secOf(d.crn) || {}).course || 'لم يُحدَّد المقرر')}</small></div><span class="chip mute">مسودة</span></div><p class="sub">محفوظة في هذا الجهاز ولم تُرسل إلى المدرب.</p><div class="row"><button class="btn p s" data-sv="new" data-k="${x}" data-dr="1">متابعة المسودة</button><button class="btn s" data-sv="undraft" data-k="${x}">حذف المسودة</button></div></article>`).join('');
+  const mineOf = (k) => { const L = reqs().filter((r) => kindOf(r) === k); return draftCards(k) + (L.length ? `<h3 class="sv-h3">طلباتي في هذه الخدمة</h3>${L.map((r) => reqCard(r)).join('')}` : ''); };
+  const onOff = (k) => (V.d.cfg[k] === false ? '<div class="tp-gnote warn">هذه الخدمة متوقفة حالياً بقرار مسؤول المنصة.</div>' : '');
+  const VW = {
+    mine() {
+      const K = V.f.k, S = V.f.st, G = { open: PEND, ok: ['accepted', 'reinstated'], no: ['rejected'], end: ['cancelled', 'closed'] }, L = reqs().filter((r) => (!K || kindOf(r) === K) && (!S || G[S].includes(r.status)));
+      const o = (v, t, c) => `<option value="${v}" ${c === v ? 'selected' : ''}>${t}</option>`;
+      return `${head('طلباتي', 'كل طلباتك واعتراضاتك بحالاتها وسجلها الزمني. لا يُحذف منها شيء.')}<div class="sv-fl"><label>النوع<select data-svc="k">${o('', 'كل الأنواع', K)}${Object.entries(KD).map(([k, v]) => o(k, v[0], K)).join('')}</select></label><label>الحالة<select data-svc="st">${o('', 'كل الحالات', S)}${o('open', 'قيد المعالجة', S)}${o('ok', 'تمت الموافقة', S)}${o('no', 'مرفوض', S)}${o('end', 'ملغي أو مغلق', S)}</select></label></div>${S ? '' : draftCards(K)}${L.length ? L.map((r) => reqCard(r)).join('') : empty('لا طلبات هنا', 'اختر خدمة من «خدمات المتدرب الإلكترونية» لتقديم طلب.')}`;
+    },
+    dreq: () => head('رفع الحرمان', '') + (window.HAADER_DREQ ? window.HAADER_DREQ.portalCard() : ''),
+    leave() {
+      const n = V.d.sections.reduce((a, s) => a + (s.wd ? 0 : s.meets.filter((m) => !m.req).length), 0);
+      return `${head('طلب الإذن', 'اختر اللقاءات من جدولك الفعلي، ويقرر المدرب في كل لقاء.', n && !ro() && V.d.cfg.leave !== false ? '<button class="btn p" data-sv="new" data-k="leave">تقديم طلب إذن</button>' : '')}${onOff('leave')}
+      <div class="tp-gnote info">الموافقة تسجّل اللقاء «مستأذن» في الكشف، وليس «حاضر»، ولا يُحتسب غياباً في منصة حاضر. وما لم تصدر الموافقة يبقى حضورك مطلوباً.</div>${n ? '' : empty('لا لقاءات قادمة متاحة للإذن', 'تظهر هنا لقاءات جدولك التي لم تبدأ بعد ولم تطلب الإذن عنها.')}${mineOf('leave')}`;
+    },
+    abs() {
+      const L = V.d.sections.filter((s) => s.abs.length);
+      return `${head('الاعتراض على الغياب', 'اختر الغياب من سجلك، ثم اكتب سبب الاعتراض وأرفق ما يثبته.')}${onOff('abs')}${L.length ? L.map((s) => `<section class="tp-card"><h2>${esc(s.course)}</h2><p class="sub">${esc(s.kind)}، الشعبة ${esc(s.crn)}، المدرب: ${esc(s.trainerName)}</p><ul class="sv-ls">${s.abs.map((a) => `<li><div><b>${esc(a.day || '')} <span class="n">${esc(a.d)}</span></b><small>${esc(codeT(a.code))}${a.week ? `، ${esc(a.week)}` : ''}</small></div>${actFor(a.req, 'abs', s.crn, `data-d="${esc(a.d)}"`)}</li>`).join('')}</ul></section>`).join('') : empty('لا غياب مسجل عليك', 'لا يوجد ما يُعترض عليه في شعبك.')}${mineOf('abs')}`;
+    },
+    grade() {
+      const g = {}; V.d.targets.forEach((t) => { (g[t.crn] = g[t.crn] || []).push(t); });
+      return `${head('الاعتراض على الدرجة', 'اختر الاختبار أو الواجب، ثم اكتب سبب الاعتراض. لا تتغير الدرجة إلا بقرار المدرب.')}${onOff('grade')}${Object.keys(g).length ? Object.entries(g).map(([crn, L]) => `<section class="tp-card"><h2>${esc(L[0].course || '')}</h2><p class="sub">شعبة الرصد ${esc(crn)}</p><ul class="sv-ls">${L.map((t) => `<li><div><b>${esc(t.n || t.desc || t.k)}</b><small>${t.part ? esc(t.part) + '، ' : ''}${t.cur === null || t.cur === undefined ? 'لم تُرصد' : 'الدرجة'} ${t.cur === null || t.cur === undefined ? '' : `<b class="n">${num(t.cur)}</b> `}من ${num(t.max)}</small></div>${actFor(t.req, 'grade', crn, `data-gk="${esc(t.k)}" data-n="${esc(t.n)}"`)}</li>`).join('')}</ul></section>`).join('') : empty('لا درجات ظاهرة لك بعد', 'تظهر هنا الدرجات التي أتاحها المدرب.')}${mineOf('grade')}`;
+    },
+    lead: () => head('قائد الشعبة', '') + (V.d.cfg.lead === false ? '<div class="tp-gnote warn">التواصل مع قائد الشعبة متوقف حالياً بقرار مسؤول المنصة. الطلبات الرسمية متاحة.</div>' : '') + leadBox(false) + '<div class="tp-gnote info">للطلبات والاعتراضات الرسمية استخدم خدماتها في هذه الصفحة، فهي تصل إلى المدرب مباشرة ولا تتأثر بحالة التواصل مع القائد.</div>',
+    notifs() {
+      const L = V.d.notifs; return `${head('الإشعارات', '', unN() ? '<button class="btn" data-sv="read">تعليم الكل مقروءاً</button>' : '')}${L.length ? `<section class="tp-card"><ul class="sv-nt">${L.map((n) => `<li class="${n.read_at ? '' : 'un'}"><button data-sv="nt" data-id="${n.id}" data-ref="${esc(n.ref || '')}" data-t="${esc(n.type)}" data-crn="${esc(n.crn || '')}"><span>${esc(n.body)}</span><small>${at(n.at)}</small></button></li>`).join('')}</ul></section>` : empty('لا إشعارات', 'يصلك هنا كل تحديث على طلباتك ورسائلك.')}`;
+    },
+    conv() {
+      const c = V.conv; if (!c) { V.view = 'lead'; return VW.lead(); }
+      const s = secOf(c.crn), l = s && s.leader, t = c.side === 't', off = t && !(l && l.on && l.tid === c.leader), max = V.d.cfg.msgMax || 300;
+      const act = c.side === 'l' && c.kind === 'tl' ? `<div class="sv-ca"><label>التصنيف<select data-svc="tag"><option value="">بلا تصنيف</option>${V.d.cfg.tags.map((x) => `<option ${c.tag === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></label><button class="btn s" data-sv="cst" data-s="${c.status === 'closed' ? 'open' : 'closed'}">${c.status === 'closed' ? 'إعادة فتح المحادثة' : 'إغلاق المحادثة'}</button>${c.blocked ? '<span class="chip mute">التواصل موقوف</span>' : `<button class="btn s bad" data-sv="block" data-crn="${esc(c.crn)}" data-tid="${esc(c.tid)}" data-n="${esc(c.name)}">إيقاف التواصل مع هذا المتدرب</button>`}</div>` : '';
+      return `<section class="tp-card sv-hd"><button class="btn s" data-sv="go" data-k="${t ? 'lead' : 'inbox'}">${svg(IC.back)}رجوع</button><div><h2>${esc(t ? c.leaderName || 'قائد الشعبة' : c.kind === 'lt' ? `المدرب ${(s && s.trainerName) || ''}` : c.name)}</h2><p class="sub">${t ? 'قائد الشعبة' : c.kind === 'lt' ? 'مراسلة مدرب المقرر' : `الرقم التدريبي ${esc(c.tid)}`}، ${esc(c.course || '')}، الشعبة ${esc(c.crn)}${c.status === 'closed' ? '، المحادثة مغلقة' : ''}</p></div></section>
+        <section class="tp-card sv-cv">${act}${bubbles(c)}${off ? `<div class="tp-gnote warn">التواصل المباشر مع قائد الشعبة غير متاح حالياً. الطلبات والاعتراضات الرسمية متاحة لك كالمعتاد.</div>` : composer(max, V.d.cfg.msgFiles && c.kind === 'tl')}${t ? '<p class="sub">يقرأ رسائلك قائد الشعبة. ولمدرب المقرر الاطلاع عليها إن أُوقف التواصل، لمراجعة السبب.</p>' : ''}</section>`;
+    },
+    inbox() {
+      const I = V.d.inbox, tl = I.filter((c) => c.kind === 'tl'), B = V.d.blocks.filter((b) => !b.ended_at && (!b.until || new Date(b.until) > new Date())), old = V.d.blocks.filter((b) => !B.includes(b));
+      const li = (c) => `<li class="${c.unread ? 'un' : ''}"><button data-sv="conv" data-id="${esc(c.id)}"><div><b>${esc(c.name)}</b> <small class="n">${esc(c.tid)}</small><span>${c.lastSide === 'l' ? 'أنت: ' : ''}${esc(c.lastBody || '')}</span><small>${esc(c.course)}، الشعبة ${esc(c.crn)} • ${at(c.last)}</small></div><div class="sv-tg">${c.unread ? `<i class="sv-dot">${c.unread}</i>` : ''}${c.tag ? `<span class="chip info">${esc(c.tag)}</span>` : ''}${c.blocked ? '<span class="chip mute">موقوف</span>' : c.status === 'closed' ? '<span class="chip mute">مغلقة</span>' : !c.unread && c.lastSide === 'l' ? '<span class="chip ok">تم الرد</span>' : ''}</div></button></li>`;
+      return `${head('رسائل المتدربين', `أنت قائد ${V.d.lead.length === 1 ? 'الشعبة' : 'الشعب'} ${V.d.lead.map(esc).join('، ')}. الطلبات الرسمية والحضور والدرجات من اختصاص المدرب.`)}
+        <section class="tp-card"><h2>الوارد</h2>${tl.length ? `<ul class="sv-in">${tl.map(li).join('')}</ul>` : empty('لا رسائل بعد', 'تظهر هنا رسائل متدربي شعبتك.')}</section>
+        <section class="tp-card"><h2>مراسلة المدرب</h2><ul class="sv-ls">${V.d.lead.map((crn) => { const c = I.find((x) => x.kind === 'lt' && x.crn === crn), s = secOf(crn) || {}; return `<li><div><b>${esc(s.trainerName || 'المدرب')}</b><small>${esc(s.course || '')}، الشعبة ${esc(crn)}</small></div><button class="btn s p" data-sv="trainer" data-crn="${esc(crn)}">مراسلة المدرب${c && c.unread ? ` <i class="sv-dot">${c.unread}</i>` : ''}</button></li>`; }).join('')}</ul></section>
+        <section class="tp-card"><h2>إيقاف التواصل</h2><p class="sub">الإيقاف عند الإزعاج أو إساءة الاستخدام. يطلع المدرب على السبب وله إلغاؤه، ولا يمنع المتدرب من طلباته الرسمية.</p>${B.length ? `<ul class="sv-ls">${B.map((b) => `<li><div><b>${esc(b.name)}</b><small>${nl(b.reason)}</small><small>منذ ${at(b.at)}، ${b.until ? `حتى ${at(b.until)}` : 'حتى إشعار آخر'}</small></div><button class="btn s" data-sv="unblock" data-id="${esc(b.id)}">إعادة التواصل</button></li>`).join('')}</ul>` : '<p class="sub">لا أحد موقوف الآن.</p>'}${old.length ? `<details><summary>الإيقافات السابقة (${old.length})</summary><ul class="sv-ls">${old.map((b) => `<li><div><b>${esc(b.name)}</b><small>${nl(b.reason)}</small><small>${at(b.at)}، ${b.ended_at ? `أعاده ${esc(b.ended_role || '')} في ${at(b.ended_at)}` : 'انتهت مدته'}</small></div></li>`).join('')}</ul></details>` : ''}</section>`;
+    },
+  };
+  function actFor(req, k, crn, data) {
+    const go = req ? `<button class="chip sv-c ${(ST[req.st] || [0, ''])[1]} lk" data-sv="see" data-id="${esc(req.id)}">${esc((ST[req.st] || [req.st])[0])}</button>` : '';
+    return `<div class="sv-tg">${go}${ro() || V.d.cfg[k] === false || (req && PEND.includes(req.st)) ? '' : `<button class="btn s ${req ? '' : 'p'}" data-sv="new" data-k="${k}" data-crn="${esc(crn)}" ${data}>${req ? 'طلب إعادة النظر' : 'تقديم اعتراض'}</button>`}</div>`;
+  }
+  const page = () => { if (!V.view) return ''; if (!V.d) { V.view = ''; return ''; } return `<div class="sv-pg">${(VW[V.view] || VW.mine)()}</div>`; };
+  function go(k, keep) { if (!keep) V.ok = ''; if (k !== 'conv') { V.conv = null; V.mf = null; } V.view = k; repaint(); window.scrollTo(0, 0); const h = document.querySelector('.sv-pg h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } if (k) load(true); }
+
+  /* ---------- النماذج: نافذة واحدة للإذن والاعتراضين والاستكمال ---------- */
+  function formBox() { let w = document.getElementById('svForm'); if (!w) { w = document.createElement('div'); w.id = 'svForm'; w.className = 'tp-modal dq-fm sv-fm'; w.dir = 'rtl'; document.body.appendChild(w); } return w; }
+  const closeForm = () => { const w = document.getElementById('svForm'); if (w) w.remove(); V.F = null; };
+  const saveDraft = () => { const f = V.F; if (f && ['leave', 'abs', 'grade'].includes(f.k)) dSet(f.k, { crn: f.crn, dates: f.dates, d: f.d, gk: f.gk, n: f.n, reason: f.reason, detail: f.detail, again: f.again, files: f.files.map((x) => x.id), cid: f.cid, mode: f.mode }); };
+  function newForm(k, p) {
+    const dr = p.dr ? dGet(k) || {} : {}, files = (V.d.drafts || []).filter((x) => (dr.files || []).includes(x.id));
+    V.F = { k, crn: p.crn || dr.crn || '', dates: dr.dates || [], d: p.d || dr.d || '', gk: p.gk || dr.gk || '', n: p.n !== undefined ? p.n : dr.n || '', reason: dr.reason || '', detail: dr.detail || '', again: dr.again || '', files, err: '', cid: dr.cid || nCid(), mode: dr.mode || '' };
+    if (k === 'leave' && !V.F.crn) { const L = V.d.sections.filter((s) => !s.wd && s.meets.some((m) => !m.req)); if (L.length === 1) V.F.crn = L[0].crn; } paintForm();
+  }
+  const fSelf = (s) => `<dl class="sv-dl me"><dt>المتدرب</dt><dd>${esc((PT().data || {}).name || '')} <small class="n">${esc(V.d.id)}</small></dd>${s ? `<dt>المقرر والشعبة</dt><dd>${esc(s.course)}، ${esc(s.crn)}</dd><dt>المدرب المسؤول</dt><dd>${esc(s.trainerName)}</dd>` : ''}</dl>`;
+  const fFiles = (f, t) => `<div class="stack"><b>${t}</b><div class="sub">PDF أو صورة، حتى ${V.d.cfg.maxMB} ميجابايت للملف و${V.d.cfg.maxFiles} ملفات.</div>${f.files.length ? `<ul class="dq-files">${f.files.map((x) => `<li><span>${/pdf/.test(x.type) ? 'PDF' : 'صورة'}</span><b>${esc(x.name)}</b><small>${kb(x.size)}</small><button type="button" class="btn s" data-sv="rmf" data-id="${esc(x.id)}">حذف</button></li>`).join('')}</ul>` : ''}${f.files.length < V.d.cfg.maxFiles ? `<label class="btn">${V.up ? 'جارٍ الرفع…' : 'إرفاق ملف'}<input type="file" id="svF" accept="application/pdf,image/jpeg,image/png,image/webp" multiple hidden></label>` : ''}</div>`;
+  const fSel = (id, t, L, v) => `<label>${t}<select id="${id}"><option value="">اختر</option>${L.map((x) => `<option ${x === v ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></label>`;
+  function fReady(f) {
+    if (V.up) return false; const s = secOf(f.crn), dt = f.detail.trim().length;
+    if (f.k === 'comp') return f.files.length > 0 || f.note.trim().length >= 5 || (dt >= 10 && f.detail !== f.old);
+    if (f.k === 'leave') return !!(s && f.dates.length && f.reason && (f.reason !== 'أخرى' || dt >= 5));
+    return !!(f.reason && dt >= 10 && (!f.prev || f.again.trim().length >= 10));
+  }
+  function paintForm() {
+    const f = V.F, w = formBox(), C = V.d.cfg, s = secOf(f.crn) || (f.k === 'grade' ? { course: (V.d.targets.find((t) => t.crn === f.crn) || {}).course, crn: f.crn, trainerName: '' } : null); let body = '', title = '', send = 'إرسال الطلب';
+    const top = w.querySelector('.tp-card') ? w.querySelector('.tp-card').scrollTop : 0, det = (t, ph) => `<label>${t}<textarea id="svD" rows="4" maxlength="2000" placeholder="${ph || ''}">${esc(f.detail)}</textarea></label>`;
+    if (f.k === 'leave') {
+      title = 'طلب إذن عن لقاءات'; const av = s ? s.meets : [], L = V.d.sections.filter((x) => !x.wd && x.meets.length);
+      body = `${fSelf(null)}<label>المقرر والشعبة<select id="svS"><option value="">اختر</option>${L.map((x) => `<option value="${esc(x.crn)}" ${x.crn === f.crn ? 'selected' : ''}>${esc(x.course)}، ${esc(x.kind)}، الشعبة ${esc(x.crn)}</option>`).join('')}</select></label>
+        ${s ? `<p class="sub">المدرب المسؤول: ${esc(s.trainerName)}</p><fieldset class="sv-fs"><legend>اللقاءات المطلوب الإذن عنها من جدولك</legend>${av.map((m) => `<label class="ck ${m.req ? 'dis' : ''}"><input type="checkbox" name="svM" value="${esc(m.d)}" ${f.dates.includes(m.d) ? 'checked' : ''} ${m.req ? 'disabled' : ''}><span><b>${esc(m.day)} <span class="n">${esc(m.d)}</span></b><small>${m.start ? `الساعة ${esc(m.start)}، ` : ''}${esc(m.week || '')}${m.req ? `، سبق طلبه (${esc(m.req.id)})` : ''}</small></span></label>`).join('')}</fieldset>
+        <p class="sv-sum" role="status">${f.dates.length ? `${f.dates.length === 1 ? 'نوع الطلب: لقاء واحد' : `نوع الطلب: عدة لقاءات. العدد: ${meetN(f.dates.length)}، من ${f.dates[0]} إلى ${f.dates[f.dates.length - 1]}`}` : 'لم تحدد لقاءً بعد.'}</p>` : ''}
+        ${fSel('svR', 'سبب طلب الإذن', C.reasons, f.reason)}${det(f.reason === 'أخرى' ? 'وضّح السبب (إلزامي)' : 'توضيح (اختياري)')}${fFiles(f, 'المستندات أو الأعذار، إن وجدت')}<div class="tp-gnote warn">تقديم الطلب لا يعني الموافقة. حضورك مطلوب ما لم يوافق المدرب.</div>`;
+    } else if (f.k === 'abs') {
+      title = 'اعتراض على غياب'; send = 'إرسال الاعتراض'; const a = (s.abs || []).find((x) => x.d === f.d) || {}; f.prev = a.req && !PEND.includes(a.req.st) ? a.req.id : '';
+      body = `${fSelf(s)}<dl class="sv-dl hi"><dt>تاريخ الغياب</dt><dd>${esc(a.day || '')} <b class="n">${esc(f.d)}</b></dd><dt>اللقاء</dt><dd>${esc(a.week || '—')}</dd><dt>الحالة المسجلة</dt><dd>${esc(codeT(a.code))}</dd></dl>${fSel('svR', 'سبب الاعتراض', C.absReasons, f.reason)}${det('شرح تفصيلي (10 أحرف فأكثر)')}${f.prev ? `<label>مبرر إعادة النظر (سبق القرار في ${esc(f.prev)})<textarea id="svA" rows="2">${esc(f.again)}</textarea></label>` : ''}${fFiles(f, 'الأدلة، إن وجدت')}<div class="tp-gnote warn">الاعتراض لا يغيّر الغياب المسجل. التصحيح بقرار المدرب بعد المراجعة.</div>`;
+    } else if (f.k === 'grade') {
+      title = 'اعتراض على درجة'; send = 'إرسال الاعتراض'; const t = V.d.targets.find((x) => x.crn === f.crn && x.k === f.gk && x.n === f.n) || {}; f.prev = t.req && !PEND.includes(t.req.st) ? t.req.id : '';
+      body = `${fSelf(s)}<dl class="sv-dl hi"><dt>الاختبار أو الواجب</dt><dd>${esc(t.n || t.desc || t.k || '')}${t.part ? `، ${esc(t.part)}` : ''}</dd><dt>الدرجة الحالية</dt><dd>${t.cur === null || t.cur === undefined ? 'لم تُرصد' : `<b class="n">${num(t.cur)}</b>`} من ${num(t.max)}</dd><dt>تاريخ الرصد</dt><dd>${t.at ? at(t.at) : 'غير مسجل'}</dd></dl>${fSel('svR', 'نوع الاعتراض', C.gradeTypes, f.reason)}${det('شرح سبب الاعتراض (10 أحرف فأكثر)')}${f.prev ? `<label>مبرر إعادة النظر (سبق القرار في ${esc(f.prev)})<textarea id="svA" rows="2">${esc(f.again)}</textarea></label>` : ''}${fFiles(f, 'المرفقات، إن وجدت')}<div class="tp-gnote warn">الاعتراض لا يغيّر الدرجة. التعديل بقرار المدرب بعد المراجعة.</div>`;
+    } else if (f.k === 'comp') {
+      title = 'استكمال بيانات الطلب'; send = 'إرسال الاستكمال'; const r = reqs().find((x) => x.id === f.id) || {};
+      body = `<div class="tp-gnote warn"><b>المطلوب:</b> ${nl((r.docsReq || {}).text || '')}</div>${det('شرح الطلب (يمكنك تعديله)')}<label>ردك على طلب الاستكمال<textarea id="svNo" rows="2" maxlength="500">${esc(f.note)}</textarea></label>${fFiles(f, 'المرفقات المطلوبة')}`;
+    }
+    w.innerHTML = `<form class="tp-card stack" data-svf="req" novalidate role="dialog" aria-modal="true" aria-labelledby="svFt"><h2 id="svFt">${title}</h2>${body}<div class="err" role="alert" ${f.err ? '' : 'hidden'}>${esc(f.err)}</div><div class="row sv-fa"><button class="btn p" type="submit" ${fReady(f) ? '' : 'disabled'}>${send}</button><button type="button" class="btn" data-sv="fclose">${f.k === 'comp' ? 'إغلاق' : 'حفظ كمسودة وإغلاق'}</button></div></form>`; w.querySelector('.tp-card').scrollTop = top;
+  }
+  const fBtn = () => { const b = document.querySelector('#svForm button[type=submit]'); if (b && V.F) b.disabled = !fReady(V.F); };
+  async function upload(list) {
+    const f = V.F, D = window.HAADER_DREQ, mx = V.d.cfg.maxMB * 1048576; V.up = true; f.err = ''; paintForm();
+    for (const raw of list) { if (f.files.length >= V.d.cfg.maxFiles) { f.err = `الحد الأعلى ${V.d.cfg.maxFiles} ملفات.`; break; } if (!/^(application\/pdf|image\/(jpeg|png|webp))$/.test(raw.type)) { f.err = `«${raw.name}»: الصيغ المقبولة PDF أو صورة.`; continue; }
+      try { const x = await D.shrink(raw, mx); if (x.size > mx) { f.err = `«${raw.name}» أكبر من ${V.d.cfg.maxMB} ميجابايت.`; continue; } f.files.push(await RPC('dreq_file_put', { p_name: x.name, p_type: x.type, p_b64: D.b64(await x.arrayBuffer()) })); } catch (e) { f.err = errMsg(e, 'تعذر رفع الملف.'); } }
+    V.up = false; if (V.F === f) { saveDraft(); V.d.drafts = (V.d.drafts || []).concat(f.files.filter((x) => !(V.d.drafts || []).some((y) => y.id === x.id))); paintForm(); }
+  }
+  async function submit() {
+    const f = V.F, b = document.querySelector('#svForm button[type=submit]'); if (!f || f.busy || !fReady(f)) return; f.busy = true; if (b) { b.disabled = true; b.textContent = 'جارٍ الإرسال…'; }
+    const files = f.files.map((x) => x.id);
+    try {
+      if (f.k === 'comp') { await RPC('svc_complete', { p_id: f.id, p_files: files, p_note: f.note, p_detail: f.detail }); V.ok = `أُرسل الاستكمال، وعاد الطلب ${f.id} للمراجعة.`; }
+      else { const r = await RPC('svc_submit', { p: { kind: f.k, crn: f.crn, dates: f.dates, date: f.d, k: f.gk, item: f.n, reason: f.reason, detail: f.detail, again: f.again, files, cid: f.cid } }); V.ok = `تم استلام طلبك برقم ${r.id}، ووصل إلى المدرب. تابعه من هنا.`; dSet(f.k, null); }
+      const k = f.k; closeForm(); V.busy = false; await load(); if (window.HAADER_DREQ && k === 'comp') window.HAADER_DREQ.load(); go(k === 'comp' ? 'mine' : k, true);
+    } catch (e) { f.busy = false; f.err = errMsg(e, 'تعذر الإرسال. لم يُحفظ شيء، ومسودتك محفوظة في هذا الجهاز.'); if (V.F === f) paintForm(); }
+  }
+  document.addEventListener('input', (ev) => { const t = ev.target, f = V.F; if (!t || !f || !t.closest || !t.closest('#svForm')) return; if (t.id === 'svD') f.detail = t.value; else if (t.id === 'svA') f.again = t.value; else if (t.id === 'svNo') f.note = t.value; else return; saveDraft(); fBtn(); });
+  document.addEventListener('change', async (ev) => {
+    const t = ev.target; if (!t || !t.closest) return;
+    if (t.closest('#svForm') && V.F) { const f = V.F; if (t.id === 'svS') { f.crn = t.value; f.dates = []; } else if (t.name === 'svM') { f.dates = t.checked ? f.dates.concat(t.value) : f.dates.filter((x) => x !== t.value); if (f.dates.length > V.d.cfg.leaveMax) { f.dates.pop(); toast(`الحد الأعلى ${V.d.cfg.leaveMax} لقاءات في الطلب.`); } f.dates.sort((a, b) => dk(a).localeCompare(dk(b))); } else if (t.id === 'svR') f.reason = t.value; else if (t.id === 'svF') { await upload([...t.files]); return; } else return; f.err = ''; const id = t.id, v = t.value; saveDraft(); paintForm(); const n = id ? document.getElementById(id) : document.querySelector(`#svForm input[name="svM"][value="${v}"]`); if (n) n.focus({ preventScroll: true }); return; }
+    if (t.id === 'svMF') { V.mf = null; const f = t.files[0], el = document.getElementById('svMFn'); if (!f) return; el.textContent = 'جارٍ الرفع…'; try { const D = window.HAADER_DREQ, x = await D.shrink(f, 5 * 1048576); V.mf = await RPC('dreq_file_put', { p_name: x.name, p_type: x.type, p_b64: D.b64(await x.arrayBuffer()) }); el.textContent = V.mf.name; } catch (e) { el.textContent = errMsg(e, 'تعذر رفع الملف.'); } return; }
+    const k = t.dataset && t.dataset.svc; if (!k) return; if (k === 'k' || k === 'st') { V.f[k] = t.value; repaint(); } else if (k === 'tag') { try { const c = await RPC('svc_conv_set', { p_conv: V.conv.id, p_tag: t.value, p_status: null }); V.conv.tag = c.tag; toast('حُفظ التصنيف.'); } catch (e) { toast(errMsg(e, 'تعذر الحفظ.')); } }
+  });
+  const ask = (title, body, ok, fn, bad) => { const w = document.createElement('div'); w.className = 'tp-modal dq-fm'; w.id = 'svAsk'; w.dir = 'rtl'; w.innerHTML = `<form class="tp-card stack" role="dialog" aria-modal="true" aria-labelledby="svAt"><h2 id="svAt">${title}</h2>${body}<div class="err" role="alert" hidden></div><div class="row"><button class="btn ${bad ? 'bad' : 'p'}" type="submit">${ok}</button><button class="btn" type="button" data-x>رجوع</button></div></form>`; document.body.appendChild(w); const e = w.querySelector('.err'), b = w.querySelector('[type=submit]'); w.querySelector('[data-x]').onclick = () => w.remove(); const i = w.querySelector('textarea,input,select,button'); if (i) i.focus(); w.querySelector('form').onsubmit = async (ev) => { ev.preventDefault(); ev.stopPropagation(); b.disabled = true; try { await fn(w); w.remove(); } catch (x) { e.hidden = false; e.textContent = errMsg(x, x && x.own ? x.message : 'تعذر تنفيذ الإجراء.'); b.disabled = false; } }; return w; };
+  async function openConv(id) { try { V.conv = await RPC('svc_conv_get', { p_conv: id }); go('conv'); load(true); } catch (e) { toast(errMsg(e, 'تعذر فتح المحادثة.')); } }
+  const SEE = (id) => { const r = reqs().find((x) => x.id === id); if (!r) { go('mine'); return; } V.f = { st: '', k: '' }; go('mine'); const el = document.getElementById('sv-' + id); if (el) { el.querySelector('details').open = true; el.scrollIntoView({ block: 'start' }); } };
+  document.addEventListener('click', async (ev) => {
+    const b = ev.target.closest && ev.target.closest('[data-sv]'); if (!b) return; const k = b.dataset.sv, x = b.dataset;
+    if (k === 'go') go(x.k); else if (k === 'reload') { V.err = ''; load(); repaint(); } else if (k === 'file') openFile(x.id, b); else if (k === 'fclose') { saveDraft(); closeForm(); repaint(); }
+    else if (k === 'new') { if (ro()) return; newForm(x.k, { dr: !!x.dr || (x.k === 'leave' && !!dGet('leave')), crn: x.crn, d: x.d, gk: x.gk, n: x.n }); }
+    else if (k === 'undraft') { const d = dGet(x.k) || {}; for (const f of d.files || []) { try { await RPC('dreq_file_del', { p_id: f }); } catch (e) { /* */ } } dSet(x.k, null); repaint(); }
+    else if (k === 'rmf') { try { await RPC('dreq_file_del', { p_id: x.id }); } catch (e) { toast(errMsg(e, 'تعذر الحذف.')); return; } V.F.files = V.F.files.filter((f) => f.id !== x.id); saveDraft(); paintForm(); }
+    else if (k === 'comp') { const r = reqs().find((q) => q.id === x.id); V.F = { k: 'comp', id: x.id, crn: r.crn, detail: r.detail || '', old: r.detail || '', note: '', files: [], err: '' }; paintForm(); }
+    else if (k === 'see') SEE(x.id);
+    else if (k === 'cancel') ask('إلغاء الطلب', `<p>يُلغى الطلب <span dir="ltr" class="n">${esc(x.id)}</span> ويبقى في سجلك. لا يمكن التراجع عن الإلغاء، ولك تقديم طلب جديد.</p><label>السبب (اختياري)<input type="text" id="svW" maxlength="200"></label>`, 'تأكيد الإلغاء', async (w) => { await RPC('svc_cancel', { p_id: x.id, p_why: w.querySelector('#svW').value }); toast('أُلغي الطلب.'); if (/^R/.test(x.id)) window.HAADER_DREQ.load(); V.busy = false; await load(); }, true);
+    else if (k === 'chat') { const s = secOf(x.crn), l = s && s.leader, c = l && V.d.convs.find((q) => q.crn === x.crn && q.leader === l.tid); if (c) openConv(c.id); else if (l) { V.conv = { id: '', crn: x.crn, kind: 'tl', side: 't', leader: l.tid, leaderName: l.name, course: s.course, status: 'open', msgs: [] }; go('conv'); } }
+    else if (k === 'trainer') { const c = V.d.inbox.find((q) => q.kind === 'lt' && q.crn === x.crn); if (c) openConv(c.id); else { V.conv = { id: '', crn: x.crn, kind: 'lt', side: 'l', leader: V.d.id, course: (secOf(x.crn) || {}).course, status: 'open', msgs: [] }; go('conv'); } }
+    else if (k === 'conv') openConv(x.id);
+    else if (k === 'cst') { try { const c = await RPC('svc_conv_set', { p_conv: V.conv.id, p_tag: null, p_status: x.s }); V.conv.status = c.status; toast(x.s === 'closed' ? 'أُغلقت المحادثة، وتُفتح تلقائياً برسالة جديدة.' : 'فُتحت المحادثة.'); repaint(); } catch (e) { toast(errMsg(e, 'تعذر الحفظ.')); } }
+    else if (k === 'block') ask('إيقاف التواصل مع هذا المتدرب', `<p>لن يستطيع <b>${esc(x.n)}</b> إرسال رسائل جديدة إليك. تبقى الرسائل السابقة، وتبقى طلباته الرسمية متاحة، ويطلع المدرب على السبب.</p><label>سبب الإيقاف (إلزامي)<textarea id="svBr" rows="3" maxlength="500"></textarea></label><label>المدة<select id="svBd"><option value="">حتى إشعار آخر</option><option value="1">يوم واحد</option><option value="3">3 أيام</option><option value="7">7 أيام</option><option value="30">30 يوماً</option></select></label>`, 'تأكيد الإيقاف', async (w) => { await RPC('svc_block_set', { p_crn: x.crn, p_tid: x.tid, p_reason: w.querySelector('#svBr').value, p_days: +w.querySelector('#svBd').value || null }); toast('أُوقف التواصل مع المتدرب.'); V.busy = false; V.conv = null; V.view = 'inbox'; await load(); repaint(); }, true);
+    else if (k === 'unblock') ask('إعادة التواصل', '<p>يستطيع المتدرب مراسلتك من جديد.</p><label>ملاحظة (اختيارية)<input type="text" id="svW" maxlength="200"></label>', 'إعادة التواصل', async (w) => { await RPC('svc_block_end', { p_id: x.id, p_why: w.querySelector('#svW').value }); toast('عاد التواصل.'); V.busy = false; await load(); });
+    else if (k === 'read') { try { await RPC('svc_notif_read', { p_ids: null }); V.d.notifs.forEach((n) => { n.read_at = n.read_at || new Date().toISOString(); }); repaint(); } catch (e) { toast(errMsg(e, 'تعذر الحفظ.')); } }
+    else if (k === 'nt') { const n = V.d.notifs.find((q) => String(q.id) === x.id); if (n && !n.read_at) { n.read_at = new Date().toISOString(); RPC('svc_notif_read', { p_ids: [+x.id] }).catch(() => { /* يُعاد عند الفتح */ }); } if (x.t === 'msg' && x.ref) openConv(x.ref); else if (/^[RLAG]\d/.test(x.ref)) SEE(x.ref); else go(x.t === 'leader' && V.d.lead.length ? 'inbox' : 'lead'); }
+  });
+  let sending = false;
+  async function sendMsg() {
+    const t = document.getElementById('svT'); if (!t || sending) return; const v = t.value.trim(), st = S.conv && document.getElementById('modal') ? S : V, c = st.conv; if (!v || !c) { toast('اكتب نص الرسالة.'); return; }
+    const b = t.form.querySelector('[type=submit]'); sending = true; b.disabled = true; c.cid = c.cid || nCid();
+    try {
+      const a = { p_text: v, p_cid: c.cid }, r = c.id ? await RPC('svc_msg_reply', Object.assign({ p_conv: c.id, p_file: V.mf ? V.mf.id : null }, a)) : c.kind === 'lt' ? await RPC('svc_msg_trainer', Object.assign({ p_crn: c.crn }, a)) : await RPC('svc_msg_send', Object.assign({ p_crn: c.crn, p_file: V.mf ? V.mf.id : null }, a));
+      V.mf = null; st.conv = await RPC('svc_conv_get', { p_conv: r.conv }); if (st === V) { V.at = 0; repaint(); } else convModal(); const n = document.getElementById('svT'); if (n) n.focus({ preventScroll: true });
+    } catch (e) { toast(errMsg(e, 'لم تُرسل الرسالة. تحقق من الاتصال ثم أعد المحاولة.')); b.disabled = false; if (/غير متاح حالياً/.test(String(e && e.message))) { V.busy = false; load().then(repaint); } }
+    sending = false;
+  }
+  document.addEventListener('submit', (ev) => { const f = ev.target.closest && ev.target.closest('[data-svf]'); if (!f) return; ev.preventDefault(); ev.stopPropagation(); if (f.dataset.svf === 'msg') sendMsg(); else submit(); }, true);
+
+  /* ====================================================================
+     حساب المدرب ورئيس القسم والمسؤول
+     ==================================================================== */
+  ['sreq', 'lead'].forEach((c) => { A.raw[c] = A.raw[c] || {}; try { if (Array.isArray(HCOLS) && !HCOLS.includes(c)) HCOLS.push(c); } catch (e) { /* */ } });
+  { const o = boot; boot = async function () { await o(); if (typeof db !== 'undefined' && db) { try { gWatch('sreq'); gWatch('lead'); } catch (e) { /* */ } } }; }
+  const S = { tab: 'all', f: { q: '', crn: '', st: '', code: '' }, sort: 'new', x: null, err: '', busy: false, at: 0, log: null, conv: null, sub: '', files: {}, n: 60 };
+  const head2 = () => !!(A.me && A.me.role === 'head'), own = (crn) => !!(A.me && !isViewer() && secOwner(crn) === A.me.id), act = (crn) => own(crn) && !!W && !PAST, all = () => isAdmin() || head2();
+  const rowsS = () => Object.values(A.raw.sreq || {}).concat(Object.values(A.raw.dreq || {})).filter((r) => r && r.id && (all() || own(r.crn)));
+  const live = () => !!(W && !PAST && A.me && !isViewer());
+  async function loadS(force) {
+    if (!live() || S.busy || (!force && S.x && Date.now() - S.at < 40000)) return; S.busy = true; const was = JSON.stringify(S.x);
+    try { S.x = await RPC('svc_staff'); S.err = ''; } catch (e) { S.err = errMsg(e, 'تعذر تحميل الرسائل والإشعارات.'); } S.busy = false; S.at = Date.now();
+    if (JSON.stringify(S.x) !== was || S.err) { if (A.view === 'svc' && !(document.activeElement && document.activeElement.closest && document.activeElement.closest('#main') && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) render(true); else try { badges(); } catch (e) { /* */ } }
+  }
+  const xN = (k, f) => (S.x ? S.x[k].filter(f).length : 0), msgN = () => (S.x ? S.x.convs.reduce((a, c) => a + c.unread, 0) : 0);
+  const newN = () => rowsS().filter((r) => own(r.crn) && r.status === 'new').length;
+  const TABS = [['all', 'كل الطلبات'], ['dreq', 'طلبات رفع الحرمان'], ['leave', 'طلبات الإذن عن المحاضرات'], ['abs', 'اعتراضات الغياب'], ['grade', 'اعتراضات الدرجات'], ['msg', 'رسائل قادة الشعب'], ['blk', 'حالات إيقاف التواصل'], ['lead', 'قادة الشعب'], ['log', 'سجل العمليات']];
+  const TO = '<div class="gnote info">الرسائل وحالات الإيقاف والسجل من الرابط الرسمي للمنصة.</div>';
+  VIEWS.svc = () => {
+    if (isViewer()) return `${gHead('إدارة طلبات المتدربين', '')}<section class="panel empty"><h2>غير متاح لحساب الاطلاع</h2><p>طلبات المتدربين ومرفقاتهم خاصة بمدرب الشعبة.</p></section>`;
+    if (live()) setTimeout(() => loadS(), 0);
+    const R = rowsS(), c = (f) => R.filter(f).length, obj = (r) => ['abs', 'grade'].includes(kindOf(r)), tile = (k, v, t, s, f) => `<button class="sv-k ${k}" data-act="sv-f" data-v="${f}" ${f === '-' ? 'disabled' : ''}><span>${t}</span><b>${v}</b><small>${s}</small></button>`;
+    const K = `<div class="sv-ks">${tile('', R.length, 'إجمالي الطلبات', 'في هذا الفصل', '')}${tile('info', c((r) => r.status === 'new'), 'الطلبات الجديدة', 'لم تُفتح بعد', 'new')}${tile('warn', c((r) => r.status === 'review'), 'قيد المراجعة', 'تنتظر قرارك', 'review')}${tile('warn', c((r) => r.status === 'docs'), 'تحتاج إلى استكمال', 'عند المتدرب', 'docs')}${tile('ok', c((r) => ['accepted', 'reinstated'].includes(r.status) || r.final === 'accepted'), 'الموافق عليها', 'كلياً أو جزئياً', 'yes')}${tile('bad', c((r) => r.status === 'rejected' || r.final === 'rejected'), 'المرفوضة', 'بأسبابها', 'no')}${tile('info', c((r) => obj(r) && r.status === 'new'), 'الاعتراضات الجديدة', 'غياب ودرجات', 'obj')}${tile('info', live() ? msgN() : '—', 'الرسائل غير المقروءة', 'من قادة الشعب', 'msg')}</div>`;
+    const tabN = { all: 0, dreq: c((r) => kindOf(r) === 'dreq' && r.status === 'new'), leave: c((r) => kindOf(r) === 'leave' && r.status === 'new'), abs: c((r) => kindOf(r) === 'abs' && r.status === 'new'), grade: c((r) => kindOf(r) === 'grade' && r.status === 'new'), msg: msgN(), blk: xN('blocks', (b) => b.on) };
+    const tabs = `<div class="tabs sv-tabs" role="tablist">${TABS.concat(isAdmin() ? [['cfg', 'إعدادات الخدمات']] : []).map(([k, t]) => `<button class="tab ${S.tab === k ? 'on' : ''}" role="tab" aria-selected="${S.tab === k}" data-act="sv-tab" data-k="${k}">${t}${tabN[k] ? ` <i class="sv-dot">${tabN[k]}</i>` : ''}</button>`).join('')}</div>`;
+    return `${gHead('إدارة طلبات المتدربين', all() && !R.some((r) => own(r.crn)) ? 'للمتابعة. القرار في كل طلب لمدرب المقرر.' : 'كل الطلبات والاعتراضات ورسائل قادة الشعب في مكان واحد. القرار لك، ولا يتغير حضور ولا درجة إلا بقرارك.')}${W ? '' : '<div class="gnote info">نسخة للاطلاع: القرارات والمرفقات والرسائل من الرابط الرسمي للمنصة.</div>'}${K}${notifHtml()}${tabs}<div role="tabpanel">${['all', 'dreq', 'leave', 'abs', 'grade'].includes(S.tab) ? listHtml(R) : S.tab === 'msg' ? msgHtml() : S.tab === 'blk' ? blkHtml() : S.tab === 'lead' ? leadHtml() : S.tab === 'log' ? logHtml() : cfgHtml()}</div>`;
+  };
+  function notifHtml() { const L = S.x ? S.x.notifs : [], u = L.filter((n) => !n.read_at).length; if (!L.length) return ''; return `<details class="panel sv-no" ${S.no ? 'open' : ''}><summary data-act="sv-no"><b>الإشعارات</b> ${u ? `<span class="chip info">${u} جديد</span>` : '<span class="sub">لا جديد</span>'}</summary><ul class="sv-nt">${L.slice(0, u ? Math.max(u, 5) : 8).slice(0, 20).map((n) => `<li class="${n.read_at ? '' : 'un'}"><button data-act="sv-nt" data-id="${n.id}" data-ref="${esc(n.ref || '')}" data-t="${esc(n.type)}"><span>${esc(n.body)}</span><small>${at(n.at)}</small></button></li>`).join('')}</ul>${u ? '<button class="btn s" data-act="sv-read">تعليم الكل مقروءاً</button>' : ''}</details>`; }
+  const ok2 = (r) => ['accepted', 'reinstated'].includes(r.status) || r.final === 'accepted';
+  function pickR(R) {
+    const F = S.f, q = G.normName(String(F.q).replace(/[٠-٩]/g, (c) => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)));
+    const L = R.filter((r) => (S.tab === 'all' || kindOf(r) === S.tab) && (!F.crn || r.crn === F.crn) && (!F.code || r.course === F.code) && (!q || G.normName(r.name).includes(q) || r.tid.includes(q) || r.id.toLowerCase().includes(String(F.q).trim().toLowerCase())) && (!F.st || (F.st === 'yes' ? ok2(r) : F.st === 'no' ? r.status === 'rejected' || r.final === 'rejected' : F.st === 'obj' ? ['abs', 'grade'].includes(kindOf(r)) && r.status === 'new' : r.status === F.st)));
+    return L.sort((a, b) => (S.sort === 'pri' ? (PEND.includes(b.status) - PEND.includes(a.status)) || String(a.at).localeCompare(String(b.at)) : S.sort === 'old' ? String(a.at).localeCompare(String(b.at)) : String(b.at).localeCompare(String(a.at))));
+  }
+  function listHtml(R) {
+    const F = S.f, o = (v, t, c) => `<option value="${esc(v)}" ${c === v ? 'selected' : ''}>${esc(t)}</option>`, crs = [...new Set(R.map((r) => r.course))].sort(), sec = [...new Set(R.filter((r) => !F.code || r.course === F.code).map((r) => r.crn))].sort(), L = pickR(R);
+    const bar = `<div class="sv-fl"><label class="q">بحث<input type="search" id="svQ" value="${esc(F.q)}" placeholder="الاسم أو الرقم التدريبي أو رقم الطلب"></label><label>المقرر<select data-change="sv-f" data-k="code">${o('', 'كل المقررات', F.code)}${crs.map((x) => o(x, x, F.code)).join('')}</select></label><label>الشعبة<select data-change="sv-f" data-k="crn">${o('', 'كل الشعب', F.crn)}${sec.map((x) => o(x, x, F.crn)).join('')}</select></label><label>الحالة<select data-change="sv-f" data-k="st">${o('', 'كل الحالات', F.st)}${['new', 'review', 'docs'].map((k) => o(k, ST[k][0], F.st)).join('')}${o('yes', 'تمت الموافقة', F.st)}${o('no', 'مرفوض', F.st)}${o('cancelled', 'ملغي', F.st)}${o('closed', 'مغلق', F.st)}${o('obj', 'الاعتراضات الجديدة', F.st)}</select></label><label>الترتيب<select data-change="sv-sort">${o('new', 'الأحدث تقديماً', S.sort)}${o('old', 'الأقدم تقديماً', S.sort)}${o('pri', 'ما ينتظر القرار أولاً', S.sort)}</select></label></div>`;
+    if (!R.length) return `<section class="panel empty"><h2>لا طلبات بعد</h2><p>تظهر هنا طلبات متدربي شعبك فور تقديمها من حساباتهم.</p></section>`;
+    return `<section class="panel">${bar}${L.length ? `<div class="tw"><table class="sv-t"><thead><tr><th>رقم الطلب</th><th>المتدرب</th><th class="n">الرقم التدريبي</th><th>المقرر</th><th class="n">الشعبة</th><th>نوع الطلب</th><th>تاريخ التقديم</th><th>الحالة</th><th>الإجراء</th></tr></thead><tbody>${L.slice(0, S.n).map((r) => `<tr class="${r.status === 'new' ? 'un' : ''}"><td data-l="رقم الطلب"><span dir="ltr" class="n">${esc(r.id)}</span></td><td class="nm"><b>${esc(r.name)}</b><small>${esc(about(r))}</small></td><td class="n" data-l="الرقم التدريبي">${esc(r.tid)}</td><td data-l="المقرر">${esc(r.course)}</td><td class="n" data-l="الشعبة">${esc(r.crn)}</td><td data-l="نوع الطلب">${KD[kindOf(r)][0]}</td><td data-l="تاريخ التقديم">${at(r.at)}</td><td class="st">${chip(r)}</td><td class="ac"><button class="btn s ${PEND.includes(r.status) && act(r.crn) ? 'p' : ''}" data-act="sv-open" data-id="${esc(r.id)}">${PEND.includes(r.status) && act(r.crn) ? 'مراجعة' : 'التفاصيل'}</button></td></tr>`).join('')}</tbody></table></div>${L.length > S.n ? `<button class="btn" data-act="sv-more">عرض المزيد (${L.length - S.n})</button>` : ''}` : '<div class="gemp"><b>لا نتائج بهذه التصفية</b><p>غيّر البحث أو الحالة.</p></div>'}</section>`;
+  }
+  const wait = () => (S.err ? `<section class="panel"><div class="gnote warn">${esc(S.err)}</div><button class="btn" data-act="sv-re">إعادة المحاولة</button></section>` : '<section class="panel"><div class="gspin"></div></section>');
+  function msgHtml() {
+    if (!live()) return TO; if (!S.x) return wait(); const L = S.x.convs;
+    return `<section class="panel"><p class="sub">قادة شعبك يراسلونك هنا. أما رسائل المتدربين إليهم فلا تظهر لك إلا عند مراجعة حالة إيقاف.</p>${L.length ? `<ul class="sv-in">${L.map((c) => `<li class="${c.unread ? 'un' : ''}"><button data-act="sv-conv" data-id="${esc(c.id)}"><div><b>${esc(c.name)}</b> <small>قائد الشعبة ${esc(c.crn)}، ${esc(c.course)}</small><span>${c.lastSide === 'r' ? 'أنت: ' : ''}${esc(c.lastBody || '')}</span><small>${at(c.last)}</small></div><div class="sv-tg">${c.unread ? `<i class="sv-dot">${c.unread}</i>` : c.status === 'closed' ? '<span class="chip mute">مغلقة</span>' : c.lastSide === 'r' ? '<span class="chip ok">تم الرد</span>' : ''}</div></button></li>`).join('')}</ul>` : '<div class="gemp"><b>لا رسائل من قادة الشعب</b><p>عيّن قائداً لكل شعبة من تبويب «قادة الشعب».</p></div>'}</section>`;
+  }
+  function blkHtml() {
+    if (!live()) return TO; if (!S.x) return wait(); const L = S.x.blocks;
+    return `<section class="panel"><p class="sub">الإيقاف يمنع الرسائل المباشرة إلى القائد فقط، ولا يمس الطلبات والاعتراضات الرسمية.</p>${L.length ? `<div class="tw"><table class="sv-t"><thead><tr><th>المتدرب</th><th>الشعبة</th><th>القائد</th><th>السبب</th><th>منذ</th><th>الحالة</th><th>الإجراء</th></tr></thead><tbody>${L.map((b) => `<tr><td class="nm"><b>${esc(b.name)}</b><small class="n">${esc(b.tid)}</small></td><td data-l="الشعبة">${esc(b.course)} <span class="n">${esc(b.crn)}</span></td><td data-l="القائد">${esc(b.leader_name)}</td><td data-l="السبب">${nl(b.reason)}</td><td data-l="منذ">${at(b.at)}<br><small>${b.until ? `حتى ${at(b.until)}` : 'حتى إشعار آخر'}</small></td><td class="st"><span class="chip ${b.on ? 'warn' : 'mute'}">${b.on ? 'موقوف' : b.ended_at ? 'أُعيد التواصل' : 'انتهت المدة'}</span>${b.ended_at ? `<small>${esc(b.ended_role)}، ${at(b.ended_at)}${b.ended_why ? `: ${esc(b.ended_why)}` : ''}</small>` : ''}</td><td class="ac">${b.own && b.conv ? `<button class="btn s" data-act="sv-conv" data-id="${esc(b.conv)}">مراجعة المحادثة</button>` : ''}${b.on ? `<button class="btn s p" data-act="sv-unb" data-id="${esc(b.id)}">إعادة التواصل</button>` : ''}</td></tr>`).join('')}</tbody></table></div>` : '<div class="gemp"><b>لا حالات إيقاف</b><p>تظهر هنا كل حالة إيقاف بسببها، ولك إلغاؤها.</p></div>'}</section>`;
+  }
+  function leadHtml() {
+    const L = Object.values(A.raw.sections || {}).filter((s) => all() || own(s.crn)).sort((a, b) => String(a.crn).localeCompare(String(b.crn)));
+    return `<section class="panel"><p class="sub">القائد من متدربي الشعبة، ويظهر اسمه ورقمه التدريبي لزملائه فيها. يرد على الاستفسارات ولا يطلع على الطلبات الرسمية ولا يقرر فيها.</p><div class="tw"><table class="sv-t"><thead><tr><th>الشعبة</th><th>القائد الحالي</th><th>منذ</th><th>السابقون</th><th>الإجراء</th></tr></thead><tbody>${L.map((s) => { const l = (A.raw.lead || {})[s.crn] || {}, r = l.tid && (s.rows || []).find((x) => x.id === l.tid), may = (isAdmin() || own(s.crn)) && W && !PAST; return `<tr><td class="nm"><b>${esc(s.course || s.title || '')}</b><small>${esc(s.kind || '')}، الشعبة ${esc(s.crn)}</small></td><td data-l="القائد الحالي">${r ? `<b>${esc(r.name)}</b><br><small class="n">${esc(r.id)}</small>` : l.tid ? '<span class="chip warn">القائد لم يعد في الشعبة</span>' : '<span class="sub">لم يُعيَّن</span>'}</td><td data-l="منذ">${r ? at(l.at) : '—'}</td><td data-l="السابقون">${(l.hist || []).map((h) => `<small>${esc(h.name)}، إلى ${at(h.to)}</small>`).join('<br>') || '—'}</td><td class="ac">${may ? `<button class="btn s ${r ? '' : 'p'}" data-act="sv-lead" data-crn="${esc(s.crn)}">${r ? 'تغيير القائد' : 'تعيين قائد'}</button>${l.tid ? `<button class="btn s" data-act="sv-lead0" data-crn="${esc(s.crn)}">إنهاء التكليف</button>` : ''}` : ''}</td></tr>`; }).join('')}</tbody></table></div></section>`;
+  }
+  const ACTN = { submit: 'تقديم طلب', complete: 'استكمال بيانات', cancel: 'إلغاء من المتدرب', accept: 'موافقة', reject: 'رفض', docs: 'طلب استكمال', check: 'مراجعة السجل', mark: 'تعديل الحضور', grade: 'تعديل درجة', 'note-in': 'ملاحظة داخلية', 'note-out': 'رد للمتدرب', close: 'إغلاق طلب', leader: 'تكليف قائد', block: 'إيقاف التواصل', unblock: 'إعادة التواصل', 'conv-review': 'مراجعة محادثة', 'conv-closed': 'إغلاق محادثة', 'conv-open': 'فتح محادثة', cfg: 'إعدادات الخدمات', reinstate: 'قرار إعادة من الحرمان', 'reinst-cancel': 'إلغاء قرار إعادة' };
+  function logHtml() {
+    if (!live()) return TO; if (!S.log) { if (!S.logB) { S.logB = true; RPC('svc_log_list', { p: {} }).then((x) => { S.log = x; }).catch((e) => { S.log = []; toast(errMsg(e, 'تعذر تحميل السجل.')); }).finally(() => { S.logB = false; if (S.tab === 'log' && A.view === 'svc') render(true); }); } return wait(); }
+    return `<section class="panel"><p class="sub">كل تقديم وقرار وتعديل وإيقاف باسم من نفّذه ووقته. لا يُعدَّل ولا يُحذف.</p>${S.log.length ? `<div class="tw"><table class="sv-t"><thead><tr><th>الوقت</th><th>العملية</th><th>المنفّذ</th><th class="n">المتدرب</th><th class="n">الشعبة</th><th>السابق</th><th>الجديد</th><th>التفاصيل</th></tr></thead><tbody>${S.log.map((x) => { const a = String(x.act).replace(/^(svc|dreq)-/, ''); return `<tr><td data-l="الوقت">${at(x.at)}</td><td class="nm"><b>${esc(ACTN[a] || a)}</b></td><td data-l="المنفّذ">${esc(x.by_name || '')}</td><td class="n" data-l="المتدرب">${esc(x.trainee_id || '—')}</td><td class="n" data-l="الشعبة">${esc(x.crn || '—')}</td><td data-l="السابق">${esc(a === 'cfg' ? '' : x.old_val || '—')}</td><td data-l="الجديد">${esc(a === 'cfg' ? '' : (ST[x.new_val] || [x.new_val || '—'])[0])}</td><td data-l="التفاصيل">${esc(x.det || '')}</td></tr>`; }).join('')}</tbody></table></div>` : '<div class="gemp"><b>لا عمليات بعد</b></div>'}</section>`;
+  }
+  function cfgHtml() {
+    if (!live() || !isAdmin()) return TO; if (!S.x) return wait(); const c = S.x.cfg, ck = (k, t) => `<label class="ck"><input type="checkbox" id="sc-${k}" ${c[k] ? 'checked' : ''}><span>${t}</span></label>`, n = (k, t, a, b) => `<label>${t}<input type="number" id="sc-${k}" min="${a}" max="${b}" value="${c[k]}"></label>`;
+    return `<section class="panel"><form data-submit="svCfg" class="stack"><h2>الخدمات المتاحة للمتدربين</h2>${ck('leave', 'طلب الإذن عن اللقاءات')}${ck('abs', 'الاعتراض على الغياب')}${ck('grade', 'الاعتراض على الدرجة')}${ck('lead', 'التواصل مع قائد الشعبة')}${ck('msgFiles', 'السماح بإرفاق صورة أو PDF في رسائل القائد')}<div class="sv-fl">${n('leaveMax', 'أعلى عدد لقاءات في طلب الإذن', 1, 100)}${n('leavePast', 'الإذن عن لقاء مضى: عدد الأيام المسموح (0 يمنعه)', 0, 30)}${n('msgDay', 'حد رسائل المتدرب إلى القائد في اليوم', 1, 100)}</div><p class="sub">حد الرسالة 300 حرف ثابت. وأسباب الإذن من قائمة «أسباب الاستئذان» في إعدادات المنصة.</p><div class="row"><button class="btn p">حفظ الإعدادات</button></div></form></section>`;
+  }
+  SUBMIT.svCfg = async () => { const p = {}; ['leave', 'abs', 'grade', 'lead', 'msgFiles'].forEach((k) => { p[k] = $('#sc-' + k).checked; }); ['leaveMax', 'leavePast', 'msgDay'].forEach((k) => { p[k] = +$('#sc-' + k).value; }); try { await RPC('svc_cfg_set', { p }); toast('حُفظت إعدادات الخدمات.'); await loadS(true); render(true); } catch (e) { toast(errMsg(e, 'لم تُحفظ الإعدادات.')); } };
+
+  /* ---------- نافذة الطلب ---------- */
+  const getR = (id) => (A.raw[/^R/.test(id) ? 'dreq' : 'sreq'] || {})[id];
+  const readRef = (id) => { const u = S.x ? S.x.notifs.filter((n) => !n.read_at && n.ref === id) : []; if (u.length) RPC('svc_notif_read', { p_ids: u.map((n) => n.id) }).then(() => loadS(true)).catch(() => { /* تبقى غير مقروءة */ }); };
+  ACT['sv-open'] = (e) => { const id = e.dataset.id; delete S.files[id]; if (live()) readRef(id); if (/^R/.test(id)) { ACT['dq-open']({ dataset: { id } }); return; } S.cur = id; S.sub = ''; openR(); if (live()) RPC('svc_open', { p_id: id }).then((d) => { A.raw.sreq[id] = d; if (S.cur === id && !S.sub && document.querySelector('#modal .sv-m')) openR(); if (W.bump) W.bump('sreq'); }).catch((x) => toast(errMsg(x, 'تعذر فتح الطلب.'))); };
+  function filesOf(id) { const f = S.files[id]; if (!live()) return '<div class="sub">تُفتح المرفقات من الرابط الرسمي.</div>'; if (!f) { S.files[id] = { b: 1 }; RPC('svc_files', { p_id: id }).then((x) => { S.files[id] = { l: x }; }).catch((e) => { S.files[id] = { l: [], e: errMsg(e, 'تعذر تحميل المرفقات.') }; }).finally(() => { const el = document.getElementById('svFiles'); if (el && el.dataset.id === id) el.innerHTML = filesOf(id); }); return '<div class="sub">جارٍ التحميل…</div>'; } if (f.b) return '<div class="sub">جارٍ التحميل…</div>'; return f.e ? `<div class="gnote warn">${esc(f.e)}</div>` : f.l.length ? `<ul class="dq-files">${f.l.map((x) => `<li><span>${/pdf/.test(x.type) ? 'PDF' : 'صورة'}</span><b>${esc(x.name)}</b><small>${kb(x.size)}</small><button class="btn s" data-sv="file" data-id="${esc(x.id)}">فتح</button></li>`).join('')}</ul>` : '<div class="sub">لا مرفقات.</div>'; }
+  const notesHtml = (r) => { const me = act(r.crn); return `${(r.replies || []).map((x) => `<div class="gnote info"><b>رد رسمي ظاهر للمتدرب</b>، ${esc(x.by)}، ${at(x.at)}<br>${nl(x.text)}</div>`).join('')}${(r.inotes || []).map((x) => `<div class="gnote sv-inn"><b>ملاحظة داخلية لا تظهر للمتدرب</b>، ${esc(x.by)}، ${at(x.at)}<br>${nl(x.text)}</div>`).join('')}${me ? `<details class="sv-nb"><summary>إضافة رد أو ملاحظة</summary><label>النص<textarea id="svNt" rows="3" maxlength="1000"></textarea></label><div class="row"><button class="btn s" data-act="sv-note" data-id="${esc(r.id)}" data-k="out">إرسال رد رسمي للمتدرب</button><button class="btn s" data-act="sv-note" data-id="${esc(r.id)}" data-k="in">حفظ ملاحظة داخلية</button></div></details>` : ''}`; };
+  const nowCode = (r, d) => { try { return H.code(A.m, r.crn, r.tid, d) || ''; } catch (e) { return ''; } };
+  const gNow2 = (r) => { const m = A.raw.gmarks[r.crn] || {}; const v = r.item ? (((m.s || {})[r.tid] || {})[r.k] || {})[r.item] : ((m.g || {})[r.tid] || {})[r.k]; return v === undefined ? null : v; };
+  function ctx(r) {
+    const st = (() => { try { const sec = A.m.secBy[r.crn], row = sec.rows.find((x) => x.id === r.tid), s = H.stat(A.m, sec, row), [w, d] = H.limits(A.m, sec); return { s, w, d }; } catch (e) { return null; } })(), L = rowsS().filter((x) => x.tid === r.tid && x.id !== r.id), same = L.filter((x) => x.crn === r.crn);
+    return `<dl class="sv-dl">${st ? `<dt>الغياب في الشعبة الآن</dt><dd>${st.s.absent} من حد الحرمان ${st.d} (${(st.s.rate * 100).toFixed(1)}%)</dd><dt>الحضور والتأخير</dt><dd>${st.s.pres} حضور، ${st.s.late} تأخير، ${st.s.exc} استئذان</dd>` : ''}${r.kind === 'abs' ? `<dt>حالة اللقاء في الكشف الآن</dt><dd>${esc(codeT(nowCode(r, r.date)))}</dd>` : ''}${r.kind === 'grade' ? `<dt>الدرجة المحفوظة الآن</dt><dd>${num(gNow2(r))} من ${num(r.max)}</dd>` : ''}<dt>طلبات أخرى له</dt><dd>${L.length ? `${L.length}${same.length ? `، منها ${same.length} في هذه الشعبة` : ''}` : 'لا يوجد'}</dd></dl><div class="row"><button class="btn s" data-act="sv-att" data-crn="${esc(r.crn)}" data-id="${esc(r.tid)}">سجل حضور المتدرب</button><button class="btn s" data-act="sv-gr" data-crn="${esc(r.crn)}" data-id="${esc(r.tid)}">سجل درجاته</button></div>`;
+  }
+  function openR() {
+    const r = getR(S.cur); if (!r) { toast('الطلب غير متاح.'); return; } const k = r.kind, pend = PEND.includes(r.status), me = act(r.crn), log = (r.log || []).slice();
+    const info = `<dl class="sv-dl"><dt>${k === 'grade' ? 'نوع الاعتراض' : 'السبب'}</dt><dd>${esc(r.reason)}</dd>${r.detail ? `<dt>الشرح</dt><dd>${nl(r.detail)}</dd>` : ''}${r.again ? `<dt>مبرر إعادة النظر</dt><dd>${nl(r.again)} <small>(بعد ${esc(r.prev)})</small></dd>` : ''}${k === 'abs' ? `<dt>الغياب المعترَض عليه</dt><dd>${esc(r.day || '')} <b class="n">${esc(r.date)}</b>، ${esc(r.week || '')}، مسجل «${esc(codeT(r.code))}»</dd>` : ''}${k === 'grade' ? `<dt>الاختبار أو الواجب</dt><dd>${esc(r.title)}${r.part ? `، ${esc(r.part)}` : ''}</dd><dt>الدرجة عند التقديم</dt><dd>${r.cur === null || r.cur === undefined ? 'لم تُرصد' : num(r.cur)} من ${num(r.max)}</dd><dt>تاريخ الرصد</dt><dd>${r.gradeAt ? at(r.gradeAt) : 'غير مسجل'}</dd>` : ''}${k === 'leave' ? `<dt>نوع الطلب</dt><dd>${r.count === 1 ? 'لقاء واحد' : `عدة لقاءات (${r.count})، من ${esc(r.from)} إلى ${esc(r.to)}`}</dd>` : ''}<dt>قُدّم</dt><dd>${at(r.at)}</dd></dl>`;
+    const D = r.decision, acts = me ? (pend ? `<button class="btn p" data-act="sv-sub" data-k="accept">${k === 'leave' ? 'الموافقة على كل اللقاءات أو بعضها' : 'قبول الاعتراض'}</button><button class="btn" data-act="sv-sub" data-k="docs">${k === 'leave' ? 'طلب استكمال البيانات' : 'طلب مستندات إضافية'}</button>${k === 'leave' ? '' : '<button class="btn" data-act="sv-sub" data-k="check">مراجعة السجل</button>'}<button class="btn bad" data-act="sv-sub" data-k="reject">رفض الطلب</button>` : `${D && D.dec === 'accept' && !r.apply && r.status !== 'closed' ? `<button class="btn p" data-act="sv-sub" data-k="apply">${k === 'leave' ? 'تسجيل الاستئذان في الكشف' : k === 'abs' ? 'تصحيح سجل الحضور' : 'تعديل الدرجة'}</button>` : ''}${['accepted', 'rejected'].includes(r.status) ? '<button class="btn" data-act="sv-close">إغلاق الطلب</button>' : ''}`) : '';
+    modal(`<div class="sv-m"><div class="row between"><div><h2 style="border:0;padding:0;margin:0">${KD[k][0]} <span dir="ltr" class="n">${esc(r.id)}</span></h2><div class="sub">${esc(r.name)}، <span class="n">${esc(r.tid)}</span>، ${esc(r.course)}، الشعبة ${esc(r.crn)}، المدرب: ${esc(r.trainerName || '')}</div></div>${chip(r)}</div>
+      ${!me && pend ? `<div class="gnote info">${W ? 'القرار في هذا الطلب لمدرب المقرر وحده.' : 'القرار من الرابط الرسمي للمنصة.'}</div>` : ''}
+      <div class="sv-g2"><section><h3>بيانات الطلب</h3>${info}${k === 'leave' && S.sub !== 'accept' ? itemsHtml(r) : ''}<h3>المرفقات</h3><div id="svFiles" data-id="${esc(r.id)}">${filesOf(r.id)}</div></section><section><h3>من سجل المتدرب</h3>${ctx(r)}</section></div>
+      ${r.docsReq ? `<div class="gnote ${r.status === 'docs' ? 'warn' : 'info'}"><b>طلب الاستكمال</b> ${at(r.docsReq.at)}: ${nl(r.docsReq.text || '')}${r.docsReq.doneAt ? `<br>استكمل المتدرب ${at(r.docsReq.doneAt)}${r.docsReq.note ? ': ' + nl(r.docsReq.note) : ''}` : ''}</div>` : ''}
+      ${D ? `<div class="gnote ${D.dec === 'reject' ? 'bad' : 'ok'}"><b>${D.dec === 'reject' ? 'رُفض الطلب' : D.part ? 'موافقة على بعض اللقاءات' : 'تمت الموافقة'}</b>، ${esc(D.byName)}، ${at(D.at)}${D.text ? `<br>${nl(D.text)}` : ''}</div>` : ''}
+      ${r.apply ? `<div class="gnote ok"><b>${k === 'grade' ? 'عُدّلت الدرجة' : 'عُدّل الكشف'}</b>، ${esc(r.apply.byName)}، ${at(r.apply.at)}<br>${k === 'grade' ? `من ${num(r.apply.old)} إلى ${num(r.apply.new)}` : r.apply.changes.map((c) => `<span class="n">${esc(c.d)}</span>: من «${esc(codeT(c.old))}» إلى «${esc(codeT(c.new))}»`).join('، ')}${r.apply.why ? `. السبب: ${nl(r.apply.why)}` : ''}</div>` : D && D.dec === 'accept' && me ? `<div class="gnote warn">الموافقة مسجلة، و${k === 'grade' ? 'الدرجة' : 'الكشف'} لم يتغير بعد.</div>` : ''}
+      ${notesHtml(r)}<div id="svSub">${S.sub ? subForm(r) : ''}</div><details><summary>السجل الزمني (${log.length})</summary>${timeline(r)}</details><div class="row sv-acts">${S.sub ? '' : acts}<button class="btn" data-act="modal-close">إغلاق النافذة</button></div></div>`);
+    const b = document.querySelector('#modal .box'); if (b) b.classList.add('wide');
+  }
+  function subForm(r) {
+    const k = r.kind, s = S.sub, end = (t, bad) => `<div class="err" id="svE" role="alert" hidden></div><div class="row"><button class="btn ${bad ? 'bad' : 'p'}" data-act="sv-do">${t}</button><button class="btn" data-act="sv-sub" data-k="">رجوع</button></div>`;
+    const fx = k === 'abs' ? `<fieldset class="sv-fs"><legend>الحالة الصحيحة للقاء ${esc(r.date)}</legend><label class="ck"><input type="radio" name="svC" value="ح" checked><span>حاضر</span></label><label class="ck"><input type="radio" name="svC" value="س"><span>مستأذن</span></label><label class="ck"><input type="radio" name="svC" value="م"><span>متأخر، بالدقائق <input type="number" id="svLm" min="1" max="200" value="10"></span></label></fieldset>` : k === 'grade' ? `<label>الدرجة الجديدة من ${num(r.max)}<input type="text" inputmode="decimal" id="svV" dir="ltr"></label><p class="sub">الدرجة المحفوظة الآن ${num(gNow2(r))}. تُحفظ القديمة والجديدة والسبب في الطلب وسجل الدرجات.</p>` : '';
+    const why = k === 'leave' ? '' : `<label>سبب التعديل${k === 'grade' ? ' (إلزامي)' : ''}<textarea id="svY" rows="2" maxlength="500"></textarea></label>`;
+    if (s === 'reject') return `<div class="gnote bad stack"><b>رفض الطلب</b><label>سبب الرفض (إلزامي، ويظهر للمتدرب)<textarea id="svX" rows="3" maxlength="1000"></textarea></label>${end('تأكيد الرفض', true)}</div>`;
+    if (s === 'docs') return `<div class="gnote warn stack"><b>طلب استكمال</b><label>المطلوب من المتدرب (إلزامي)<textarea id="svX" rows="3" maxlength="1000"></textarea></label>${end('إرسال إلى المتدرب')}</div>`;
+    if (s === 'check') return `<div class="gnote info stack"><b>مراجعة السجل</b><p>يبقى الطلب قيد المراجعة، ويُشعَر المتدرب بأنك تراجع السجل والأدلة.</p><label>توضيح (اختياري، يظهر للمتدرب)<textarea id="svX" rows="2" maxlength="500"></textarea></label>${end('تسجيل المراجعة')}</div>`;
+    if (s === 'apply') return `<div class="gnote ok stack"><b>${k === 'leave' ? 'تسجيل الاستئذان في الكشف' : k === 'abs' ? 'تصحيح سجل الحضور' : 'تعديل الدرجة'}</b>${k === 'leave' ? '<p>تُسجَّل اللقاءات الموافق عليها «مستأذن» ما لم تكن مسجلة بحضور أو تأخير.</p>' : fx + why}${end('تنفيذ')}</div>`;
+    if (k === 'leave') return `<div class="gnote ok stack"><b>القرار في كل لقاء</b><ul class="sv-dc">${r.items.map((i) => { const c = nowCode(r, i.d); return `<li><span>${esc(i.day || '')} <b class="n">${esc(i.d)}</b>${c ? ` <small>مسجل: ${esc(codeT(c))}</small>` : ''}</span><span class="sv-sw" role="radiogroup" aria-label="قرار ${esc(i.d)}"><label><input type="radio" name="i-${esc(i.d)}" value="ok" checked><span>موافقة</span></label><label><input type="radio" name="i-${esc(i.d)}" value="no"><span>رفض</span></label></span></li>`; }).join('')}</ul><label>توضيح للمتدرب (إلزامي عند رفض بعض اللقاءات)<textarea id="svX" rows="2" maxlength="1000"></textarea></label><label class="ck"><input type="checkbox" id="svAp" checked><span>تسجيل اللقاءات الموافق عليها «مستأذن» في الكشف الآن. لا تُحتسب حضوراً ولا غياباً، ولا يُمس ما سُجّل فيه حضور.</span></label>${end('اعتماد القرار')}</div>`;
+    return `<div class="gnote ok stack"><b>قبول الاعتراض</b><label>توضيح للمتدرب (اختياري)<textarea id="svX" rows="2" maxlength="1000"></textarea></label><label class="ck"><input type="checkbox" id="svAp" checked><span>${k === 'abs' ? 'تصحيح سجل الحضور الآن' : 'تعديل الدرجة الآن'}</span></label><div id="svFx">${fx}${why}</div>${end('اعتماد القبول')}</div>`;
+  }
+  ACT['sv-sub'] = (e) => { S.sub = e.dataset.k; openR(); const b = document.getElementById('svSub'); if (S.sub && b) { b.scrollIntoView({ block: 'nearest' }); const i = b.querySelector('textarea,input'); if (i) i.focus({ preventScroll: true }); } };
+  document.addEventListener('change', (ev) => { if (ev.target && ev.target.id === 'svAp') { const f = document.getElementById('svFx'); if (f) f.hidden = !ev.target.checked; } });
+  const effect = (r) => { const v = (i) => ((document.getElementById(i) || {}).value || '').trim(); if (r.kind === 'abs') { const c = (document.querySelector('[name="svC"]:checked') || {}).value; return { code: c === 'م' ? 'م' + (+v('svLm') || 0) : c, why: v('svY') }; } if (r.kind === 'grade') return { value: v('svV').replace(/[٠-٩]/g, (c) => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace('٫', '.'), why: v('svY') }; return {}; };
+  ACT['sv-do'] = async (b) => {
+    const r = getR(S.cur), s = S.sub, e = document.getElementById('svE'), fail = (t) => { e.hidden = false; e.textContent = t; b.disabled = false; }, tx = ((document.getElementById('svX') || {}).value || '').trim(); b.disabled = true;
+    if (['reject', 'docs'].includes(s) && tx.length < 3) return fail(s === 'reject' ? 'اكتب سبب الرفض.' : 'اكتب المطلوب من المتدرب.'); const ap = (document.getElementById('svAp') || {}).checked;
+    if (r.kind === 'grade' && (s === 'apply' || (s === 'accept' && ap))) { const x = effect(r); if (x.value === '' || isNaN(+x.value) || +x.value < 0 || +x.value > r.max) return fail(`اكتب درجة بين 0 و${num(r.max)}.`); if (x.why.length < 3) return fail('اكتب سبب تعديل الدرجة.'); }
+    try {
+      let d; if (s === 'apply') d = await RPC('svc_apply', { p_id: r.id, p: effect(r) });
+      else { const p = { dec: s, text: tx }; if (s === 'accept') { if (r.kind === 'leave') { p.items = Object.fromEntries(r.items.map((i) => [i.d, (document.querySelector(`[name="i-${i.d}"]:checked`) || {}).value])); if (!Object.values(p.items).includes('ok')) return fail('لم توافق على أي لقاء. ارجع واختر «رفض الطلب».'); if (Object.values(p.items).includes('no') && tx.length < 3) return fail('اكتب سبب رفض بعض اللقاءات.'); } if (ap) p.apply = effect(r); } d = await RPC('svc_decide', { p_id: r.id, p }); }
+      A.raw.sreq[r.id] = d; S.sub = ''; S.log = null; if (W.bump) ['sreq'].concat(d.apply ? ['marks', 'notes', 'meta', 'gmarks'] : []).forEach((c) => W.bump(c));
+      toast({ accept: d.apply ? 'اعتُمد القرار ونُفّذ أثره.' : 'اعتُمد القرار.', reject: 'رُفض الطلب، ووصل السبب إلى المتدرب.', docs: 'أُرسل طلب الاستكمال.', check: 'سُجّلت المراجعة، وأُشعر المتدرب.', apply: 'نُفّذ التعديل وحُفظت القيمة السابقة.' }[s]); render(true); openR();
+    } catch (x) { fail(errMsg(x, 'تعذر الحفظ. لم يتغير شيء.')); }
+  };
+  ACT['sv-close'] = async (b) => { b.disabled = true; try { A.raw.sreq[S.cur] = await RPC('svc_close', { p_id: S.cur }); toast('أُغلق الطلب.'); S.log = null; if (W.bump) W.bump('sreq'); render(true); openR(); } catch (e) { toast(errMsg(e, 'تعذر الإغلاق.')); b.disabled = false; } };
+  ACT['sv-note'] = async (b) => { const t = document.getElementById('svNt'), id = b.dataset.id, dq = /^R/.test(id); if (!t.value.trim()) { toast('اكتب النص أولاً.'); return; } b.disabled = true; try { const d = await RPC('svc_note', { p_id: id, p_kind: b.dataset.k, p_text: t.value }); A.raw[dq ? 'dreq' : 'sreq'][id] = d; toast(b.dataset.k === 'in' ? 'حُفظت الملاحظة الداخلية.' : 'أُرسل الرد إلى المتدرب.'); S.log = null; if (dq) window.HAADER_DREQ.openReq(id, true); else openR(); } catch (e) { toast(errMsg(e, 'تعذر الحفظ.')); b.disabled = false; } };
+  ACT['sv-att'] = (e) => { const { crn, id } = e.dataset; closeModal(); if (typeof t360 === 'function') t360(id); else { A.crn = crn; go2('roll'); } };
+  ACT['sv-gr'] = (e) => { closeModal(); if (!A.raw.gsec[e.dataset.crn]) { toast('لا توجد شعبة رصد لهذا المقرر.'); return; } A.gCrn = e.dataset.crn; GX.f.q = ''; const B = window.HAADER_GB && window.HAADER_GB.B; if (B) { B.code = A.raw.gsec[A.gCrn].code; B.crn = A.gCrn; B.q = e.dataset.id; B.scope = 'total'; B.open.add(A.gCrn + e.dataset.id); } go2('gresults'); };
+  const go2 = (v) => window.go(v);
+
+  /* ---------- رسائل القادة والإيقاف والتكليف ---------- */
+  function convModal() { const c = S.conv; modal(`<div class="sv-m"><h2 style="margin:0">${esc(c.side === 'x' ? `محادثة ${c.name} مع قائد الشعبة` : c.name)}</h2><div class="sub">${c.side === 'x' ? `للمراجعة فقط، وسُجّل اطلاعك في سجل العمليات. الشعبة ${esc(c.crn)}` : `قائد الشعبة ${esc(c.crn)}، ${esc(c.course || '')}`}</div>${bubbles(c)}${c.side === 'r' ? composer(300, false) : ''}<div class="row">${c.side === 'r' ? `<button class="btn s" data-act="sv-cst" data-s="${c.status === 'closed' ? 'open' : 'closed'}">${c.status === 'closed' ? 'إعادة فتح المحادثة' : 'إغلاق المحادثة'}</button>` : ''}<button class="btn" data-act="modal-close">إغلاق النافذة</button></div></div>`); bottom(); count(); }
+  ACT['sv-conv'] = async (e) => { try { readRef(e.dataset.id); S.conv = await RPC('svc_conv_get', { p_conv: e.dataset.id }); convModal(); await loadS(true); } catch (x) { toast(errMsg(x, 'تعذر فتح المحادثة.')); } };
+  ACT['sv-cst'] = async (e) => { try { const c = await RPC('svc_conv_set', { p_conv: S.conv.id, p_tag: null, p_status: e.dataset.s }); S.conv.status = c.status; convModal(); loadS(true); } catch (x) { toast(errMsg(x, 'تعذر الحفظ.')); } };
+  ACT['sv-unb'] = (e) => { const id = e.dataset.id; ask('إعادة التواصل', '<p>يستطيع المتدرب مراسلة قائد الشعبة من جديد، ويصل إشعار للطرفين.</p><label>السبب<input type="text" id="svW" maxlength="200"></label>', 'إعادة التواصل', async (w) => { await RPC('svc_block_end', { p_id: id, p_why: w.querySelector('#svW').value }); toast('عاد التواصل، وسُجّل في سجل العمليات.'); S.log = null; await loadS(true); render(true); }); };
+  ACT['sv-lead'] = (e) => {
+    const s = A.raw.sections[e.dataset.crn], cur = ((A.raw.lead || {})[s.crn] || {}).tid, p = s.pair && A.raw.sections[s.pair], L = (s.rows || []).filter((r) => r.id !== cur && r.name && !/تم سحبه/.test(r.name)).sort((a, b) => a.name.localeCompare(b.name, 'ar'));
+    ask(cur ? 'تغيير قائد الشعبة' : 'تعيين قائد الشعبة', `<p>${esc(s.course || '')}، الشعبة ${esc(s.crn)}. يظهر اسم القائد ورقمه التدريبي لزملائه في الشعبة، ويصله إشعار بالتكليف.</p><label>المتدرب<select id="svL"><option value="">اختر من متدربي الشعبة</option>${L.map((r) => `<option value="${esc(r.id)}">${esc(r.name)} (${esc(r.id)})</option>`).join('')}</select></label>${p ? `<label class="ck"><input type="checkbox" id="svP" checked><span>تكليفه أيضاً بالشعبة القرينة ${esc(s.pair)} (${esc(p.kind || '')})</span></label>` : ''}${cur ? '<label>سبب التغيير<input type="text" id="svW" maxlength="200"></label>' : ''}`, 'حفظ التكليف', async (w) => {
+      const t = w.querySelector('#svL').value, why = (w.querySelector('#svW') || {}).value || ''; if (!t) throw Object.assign(new Error('اختر المتدرب أولاً.'), { own: 1 }); await RPC('svc_leader_set', { p_crn: s.crn, p_tid: t, p_why: why }); let x = '';
+      if (p && w.querySelector('#svP').checked && ((A.raw.lead || {})[s.pair] || {}).tid !== t) { try { await RPC('svc_leader_set', { p_crn: s.pair, p_tid: t, p_why: why }); } catch (z) { x = ` ولم يُكلَّف في ${s.pair}: ${errMsg(z, 'تعذر الحفظ')}`; } } toast('حُفظ التكليف.' + x); S.log = null; if (W.bump) W.bump('lead'); setTimeout(() => render(true), 700);
+    });
+  };
+  ACT['sv-lead0'] = (e) => { const crn = e.dataset.crn; ask('إنهاء تكليف القائد', '<p>تبقى الشعبة بلا قائد حتى تعيّن غيره. الرسائل السابقة لا تُحذف.</p><label>السبب<input type="text" id="svW" maxlength="200"></label>', 'إنهاء التكليف', async (w) => { await RPC('svc_leader_set', { p_crn: crn, p_tid: null, p_why: w.querySelector('#svW').value }); toast('انتهى التكليف.'); S.log = null; if (W.bump) W.bump('lead'); setTimeout(() => render(true), 700); }, true); };
+  const setTab = (k) => { S.tab = k; S.n = 60; if (k === 'log') S.log = null; render(true); };
+  ACT['sv-tab'] = (e) => { setTab(e.dataset.k); const n = document.querySelector(`[data-act="sv-tab"][data-k="${S.tab}"]`); if (n) n.focus({ preventScroll: true }); };
+  ACT['sv-f'] = (e) => { const v = e.dataset.v; if (v === 'msg') { setTab('msg'); return; } S.f.st = v; setTab('all'); };
+  ACT['sv-no'] = () => { S.no = !S.no; }; ACT['sv-more'] = () => { S.n += 100; render(true); }; ACT['sv-re'] = () => { S.err = ''; loadS(true); };
+  ACT['sv-read'] = async () => { try { await RPC('svc_notif_read', { p_ids: null }); await loadS(true); render(true); } catch (e) { toast(errMsg(e, 'تعذر الحفظ.')); } };
+  ACT['sv-nt'] = (e) => { const { ref, t, id } = e.dataset; RPC('svc_notif_read', { p_ids: [+id] }).then(() => loadS(true)).catch(() => { /* */ }); if (t === 'msg') { setTab('msg'); ACT['sv-conv']({ dataset: { id: ref } }); } else if (t === 'block' || t === 'unblock') setTab('blk'); else if (getR(ref)) ACT['sv-open']({ dataset: { id: ref } }); else { setTab('all'); toast('الطلب في الطريق. أعد المحاولة بعد لحظات.'); } };
+  CHG['sv-f'] = (el) => { S.f[el.dataset.k] = el.value; if (el.dataset.k === 'code') S.f.crn = ''; el.blur(); A.dirty = false; render(true); }; CHG['sv-sort'] = (el) => { S.sort = el.value; el.blur(); A.dirty = false; render(true); };
+  let qt = null; document.addEventListener('input', (ev) => { if (!ev.target || ev.target.id !== 'svQ') return; S.f.q = ev.target.value; clearTimeout(qt); qt = setTimeout(() => { const p = (document.getElementById('svQ') || {}).selectionStart; A.dirty = false; render(true); const n = document.getElementById('svQ'); if (n) { n.focus({ preventScroll: true }); try { n.setSelectionRange(p, p); } catch (e) { /* */ } } }, 250); });
+  ['sv-no', 'sv-open', 'sv-tab', 'sv-f', 'sv-more', 'sv-att', 'sv-gr', 'sv-re'].forEach((k) => VIEW_ACTS.add(k)); ['sv-f', 'sv-sort'].forEach((k) => VIEW_CHG.add(k));
+
+  /* ---------- القائمة ومركز الإشعارات والصلاحيات ---------- */
+  NAV.forEach(([, L]) => { const i = L.findIndex((x) => x[0] === 'dreq'); if (i >= 0 && !L.some((x) => x[0] === 'svc')) L.splice(i, 0, ['svc', 'إدارة طلبات المتدربين']); });
+  HICON.svc = 'M4 5h16v11H9l-5 4zM8 9h8M8 12h5';
+  NAV_BADGE.svc = () => (A.me && !isViewer() && !PAST ? newN() + msgN() + xN('notifs', (n) => !n.read_at && n.type === 'block') : 0);
+  const inbox0 = hInbox;
+  hInbox = function () { const out = inbox0.apply(this, arguments); try { if (A.me && !isViewer() && !PAST) { const R = rowsS().filter((r) => own(r.crn) && kindOf(r) !== 'dreq'), n = R.filter((r) => r.status === 'new').length, w = R.filter((r) => r.status === 'review').length, m = msgN(); if (n) out.unshift({ p: 1, kind: 'طلبات', text: `${cnt(n, 'طلب أو اعتراض جديد', 'طلبان جديدان', 'طلبات واعتراضات جديدة', 'طلباً واعتراضاً جديداً')} من متدربي شعبك`, view: 'svc' }); if (w) out.push({ p: 2, kind: 'طلبات', text: `${cnt(w, 'طلب واحد', 'طلبان', 'طلبات', 'طلباً')} قيد المراجعة ${w === 1 ? 'ينتظر' : 'تنتظر'} قرارك`, view: 'svc' }); if (m) out.push({ p: 2, kind: 'رسائل', text: `${cnt(m, 'رسالة غير مقروءة', 'رسالتان غير مقروءتين', 'رسائل غير مقروءة', 'رسالة غير مقروءة')} من قادة الشعب`, view: 'svc' }); } } catch (e) { /* لا يمنع بقية الإشعارات */ } return out; };
+  try { PCAP.push(['خدمات المتدرب الإلكترونية', [['مراجعة الطلبات والاعتراضات', 'للمتابعة، وفي شعبه بالقرار', 'شعبه وحده', 'للمتابعة دون قرار', '—', 'تقديمها ومتابعة طلباته'], ['القرار وتعديل الحضور أو الدرجة بموجبه', 'شعبه وحده', 'شعبه وحده', '—', '—', '—'], ['تعيين قائد الشعبة', 'كل الشعب', 'شعبه وحده', '—', '—', '—'], ['مراسلة قائد الشعبة', '—', 'رسائل القادة إليه', '—', '—', 'قائد شعبته وحده'], ['إيقاف التواصل وإعادته', 'الإعادة', 'الإعادة في شعبه', '—', '—', 'القائد في شعبته'], ['إعدادات الخدمات', 'نعم', '—', '—', '—', '—']].map((r) => r.slice(0, PROLE.length + 1))]); } catch (e) { /* المصفوفة تبقى كما هي */ }
+  if (W) setInterval(() => { if (live() && !document.hidden && A.fresh) loadS(); }, 60000);
+  { const b0 = render; render = function () { const r = b0.apply(this, arguments); if (live() && A.fresh && !S.x && !S.busy && !S.err) loadS(); return r; }; }
+
+  window.HAADER_SVC = { home, page, bell, V, S, notesHtml, draftFiles, view: () => V.view, load, closeForm, reset() { V.d = null; V.err = ''; V.view = ''; V.conv = null; V.busy = false; },
+    objBtn: (crn, d, code) => { const s = V.d && secOf(crn), a = s && s.abs.find((x) => x.d === d); return a && !ro() ? actFor(a.req, 'abs', crn, `data-d="${esc(d)}"`) : ''; } };
 })();
 
 /* ====================================================================
@@ -12255,7 +12706,7 @@ if (document.getElementById('shell')) (() => {
   const GROUPS = [
     ['', ['home', 'inbox', 'find']],
     ['الحضور والغياب', ['roll', 'attdue', 'qr', 'excuses', 'alerts', 'insights', 'dash', 'sync']],
-    ['طلبات رفع الحرمان والاستثناء', ['dreq', 'exc']],
+    ['طلبات المتدربين', ['svc', 'dreq', 'exc']],
     ['المتدربون والشعب', ['roster', 'secadmin', 'taccs', 'advq']],
     ['الاختبارات والدرجات', ['gdash', 'gresults', 'gsecs', 'gexams', 'gentry', 'gvis', 'greview', 'msync', 'gsched', 'gsync', 'greports', 'glog', 'gcfg']],
     ['الإرشاد والسلوك', ['bdash', 'binbox', 'bviol', 'bcases', 'bpeople', 'bforms', 'breports']],

@@ -127,7 +127,7 @@ if (document.getElementById('shell')) (() => {
     const G0 = P.data && P.data.grades; if (!G0) return '';
     const list = Object.values(G0).sort((a, b) => String(a.name).localeCompare(String(b.name), 'ar') || String(a.crn).localeCompare(String(b.crn)));
     if (!list.length) return '<section class="tp-card tp-grades"><h2>درجاتي</h2><p class="sub">لا توجد لك شعبة رصد درجات في المنصة بعد.</p></section>';
-    return list.map(gradeCard).join('');
+    return list.map(gradeCard).join('') + (window.HAADER_SVC && window.HAADER_SVC.V.d && window.HAADER_SVC.V.d.targets.length ? '<section class="tp-card sv-go"><p class="sub">لديك ملاحظة على درجة اختبار أو واجب؟</p><button class="btn" data-sv="go" data-k="grade">الاعتراض على درجة</button></section>' : '');
   }
   function gradeCard(gr) {
     {
@@ -156,14 +156,14 @@ if (document.getElementById('shell')) (() => {
     ((P.data && P.data.warn) || []).forEach((w) => alerts.push(['info', `أُرسل إليك ${w.type === 'dep' ? 'إشعار حرمان' : w.type === 'warn' ? 'إنذار' : 'تنبيه'} في «${w.course || w.crn}» بتاريخ ${String(w.at || '').slice(0, 10)}.`]));
     const dept = ((P.m && P.m.sections.find((x) => x.dept)) || {}).dept || DEPT;
     const pv = P.pv ? `<div class="tp-pv" role="status"><span>معاينة كما يراها المتدرب — للاطلاع فقط، ولا يُسجَّل أي إجراء باسمه.</span><span class="row"><button class="btn s" data-tp="pv-other">متدرب آخر</button><button class="btn s" data-tp="pv-end">العودة إلى المنصة</button></span></div>` : '';
-    root.innerHTML = `${pv}<header class="tp-head"><div class="tp-org"><div class="lgplate"><img src="${LOGO}" alt="${LOGO_ALT}"></div><div class="lgdept">${esc(dept)}</div></div><div class="tp-who"><b>${esc(name)}</b><small>الرقم التدريبي ${esc((P.data && P.data.id) || (P.me && P.me.id) || '')}</small></div><div class="tp-act">${P.pv ? '' : '<button class="btn" data-tp="pw">كلمة المرور</button><button class="btn" data-tp="out">خروج</button>'}</div></header>
+    root.innerHTML = `${pv}<header class="tp-head"><div class="tp-org"><div class="lgplate"><img src="${LOGO}" alt="${LOGO_ALT}"></div><div class="lgdept">${esc(dept)}</div></div><div class="tp-who"><b>${esc(name)}</b><small>الرقم التدريبي ${esc((P.data && P.data.id) || (P.me && P.me.id) || '')}</small></div><div class="tp-act">${window.HAADER_SVC ? window.HAADER_SVC.bell() : ''}${P.pv ? '' : '<button class="btn" data-tp="pw">كلمة المرور</button><button class="btn" data-tp="out">خروج</button>'}</div></header>
     <main class="tp-main">
       ${qrCard()}
       ${P.busy ? '<section class="tp-card"><h2>جارٍ تحميل بياناتك…</h2><div class="gspin"></div></section>' : ''}
       ${P.err ? `<section class="tp-card bad"><h2>تعذر تحميل بياناتك</h2><p>${esc(P.err)}</p><button class="btn p" data-tp="reload">إعادة المحاولة</button></section>` : ''}
-      ${!P.busy && P.data ? `
+      ${!P.busy && P.data && window.HAADER_SVC && window.HAADER_SVC.view() ? window.HAADER_SVC.page() : !P.busy && P.data ? `
       <section class="tp-card"><h2>التنبيهات</h2>${alerts.length ? `<ul class="tp-alerts">${alerts.map((a) => `<li class="${a[0]}">${esc(a[1])}</li>`).join('')}</ul>` : '<p class="sub">لا تنبيهات. استمر على انتظامك.</p>'}</section>
-      ${window.HAADER_DREQ ? window.HAADER_DREQ.portalCard() : ''}
+      ${window.HAADER_SVC ? window.HAADER_SVC.home() : ''}
       ${window.HAADER_TL ? window.HAADER_TL.bar((P.data.meta || {}).timeline, 'tp') : ''}
       ${gradesCards()}
       ${window.HAADER_ADV ? window.HAADER_ADV.portalCard(P.data.id) : ''}
@@ -171,7 +171,7 @@ if (document.getElementById('shell')) (() => {
         <div class="tp-kpi"><div><b>${r.st.pres + r.st.late}</b><span>حضور</span></div><div><b>${r.st.absent}</b><span>غياب محتسب</span></div><div><b>${hrs(r.absMin)}</b><span>ساعات الغياب</span></div><div><b>${pct(r.st.rate)}</b><span>نسبة الغياب</span></div><div><b>${r.st.late}</b><span>تأخير${r.st.lateMins ? ` (${r.st.lateMins} د)` : ''}</span></div></div>
         <div class="tp-bar" role="img" aria-label="الغياب ${r.st.absent} من حد الحرمان ${r.dep}"><i style="width:${Math.min(100, (r.st.absent / Math.max(1, r.dep)) * 100)}%" class="${r.status[1]}"></i><em style="inset-inline-start:${(r.warn / Math.max(1, r.dep)) * 100}%"></em></div>
         <p class="sub">حد الإنذار ${r.warn} وحد الحرمان ${r.dep} محاضرات غياب. ${r.st.withdrawn ? '' : `يبقى ${typeof r.st.leftWarn === 'number' ? r.st.leftWarn + ' قبل الإنذار و' : ''}${typeof r.st.leftDep === 'number' ? r.st.leftDep + ' قبل الحرمان' : 'بلغت حد الحرمان'}.`}${r.st.lateAbs ? ` التأخير أكثر من ${P.m.s.lateLimit} دقيقة يُحتسب غياباً (${r.st.lateAbs}).` : ''}</p>
-        <details><summary>سجل الحضور (${r.log.length} محاضرة)</summary>${r.log.length ? `<div class="tw"><table><thead><tr><th>التاريخ</th><th>اليوم</th><th>الحالة</th></tr></thead><tbody>${r.log.slice().reverse().map((x) => `<tr><td class="n">${esc(x.d)}</td><td>${esc((x.cal && x.cal.day) || '')}</td><td><span class="chip ${codeTone(x.c)}">${esc(codeText(x.c))}</span></td></tr>`).join('')}</tbody></table></div>` : '<p class="sub">لم يُسجَّل شيء بعد.</p>'}</details></section>`).join('') : '<section class="tp-card"><h2>لا مقررات</h2><p class="sub">لا تظهر لك شعب في المنصة بعد. راجع مدرب المقرر.</p></section>'}
+        <details><summary>سجل الحضور (${r.log.length} محاضرة)</summary>${r.log.length ? `<div class="tw"><table><thead><tr><th>التاريخ</th><th>اليوم</th><th>الحالة</th>${window.HAADER_SVC ? '<th><span class="sv-sr">إجراء</span></th>' : ''}</tr></thead><tbody>${r.log.slice().reverse().map((x) => `<tr><td class="n">${esc(x.d)}</td><td>${esc((x.cal && x.cal.day) || '')}</td><td><span class="chip ${codeTone(x.c)}">${esc(codeText(x.c))}</span></td>${window.HAADER_SVC ? `<td>${window.HAADER_SVC.objBtn(r.sec.crn, x.d, x.c)}</td>` : ''}</tr>`).join('')}</tbody></table></div>` : '<p class="sub">لم يُسجَّل شيء بعد.</p>'}</details></section>`).join('') : '<section class="tp-card"><h2>لا مقررات</h2><p class="sub">لا تظهر لك شعب في المنصة بعد. راجع مدرب المقرر.</p></section>'}
       <section class="tp-card"><h2>تسجيل الحضور بـQR</h2><p class="sub">امسح الرمز المعروض في القاعة بكاميرا الجوال، فيفتح هذه الصفحة ويُسجَّل حضورك مباشرة. الرمز يتجدد كل نصف دقيقة، فلا تنفع صورته خارج القاعة.</p></section>` : ''}
     </main>
     <footer class="tp-foot">${ORG} — ${COLLEGE}</footer>`;
@@ -233,6 +233,7 @@ if (document.getElementById('shell')) (() => {
   async function preview(id) {
     if (!mayPreview()) return;
     closeModal();
+    if (window.HAADER_SVC) window.HAADER_SVC.reset();
     P.pv = id; P.data = null; P.m = null; P.qr = null; P.err = '';
     let root = $('#tportal');
     if (!root) { root = document.createElement('div'); root.id = 'tportal'; root.dir = 'rtl'; root.lang = 'ar'; document.body.appendChild(root); }
@@ -241,7 +242,7 @@ if (document.getElementById('shell')) (() => {
     try { audit([[new Date().toISOString(), '—', id, 'معاينة بوابة المتدرب', '', '', 'معاينة البوابة كما يراها المتدرب', 'معاينة', A.me ? A.me.name : '']]); } catch (e) { /* السجل لا يمنع العرض */ }
   }
   function endPreview(keep) {
-    P.pv = null; P.data = null; P.m = null;
+    P.pv = null; P.data = null; P.m = null; if (window.HAADER_SVC) window.HAADER_SVC.reset();
     const root = $('#tportal'); if (root) root.remove();
     $('#shell').hidden = false; if (!keep) { render(true); window.scrollTo(0, 0); }
   }
@@ -258,5 +259,5 @@ if (document.getElementById('shell')) (() => {
     const b = document.createElement('button'); b.className = 'wbtn swtr tpv'; b.dataset.act = 'tp-preview'; b.textContent = 'معاينة بوابة المتدرب';
     const row = c.querySelector('.row'); (row || c).insertAdjacentElement(row ? 'beforebegin' : 'beforeend', b);
   };
-  window.HAADER_PORTAL = { start, load, P, preview, endPreview, localData, paint };
+  window.HAADER_PORTAL = { rowsOf, start, load, P, preview, endPreview, localData, paint };
 })();

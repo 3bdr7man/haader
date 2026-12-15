@@ -9,7 +9,7 @@ if (document.getElementById('shell')) (() => {
   /* المجموعات بالترتيب المعروض. المجموعة الأولى بلا عنوان (الرئيسية) */
   const GROUPS = [
     ['', ['home', 'inbox', 'find']],
-    ['الحضور والغياب', ['roll', 'qr', 'excuses', 'alerts', 'insights', 'dash', 'sync']],
+    ['الحضور والغياب', ['roll', 'attdue', 'qr', 'excuses', 'alerts', 'insights', 'dash', 'sync']],
     ['طلبات رفع الحرمان والاستثناء', ['dreq', 'exc']],
     ['المتدربون والشعب', ['roster', 'secadmin', 'taccs', 'advq']],
     ['الاختبارات والدرجات', ['gdash', 'gsecs', 'gexams', 'gentry', 'gvis', 'greview', 'msync', 'gsched', 'gsync', 'greports', 'glog', 'gcfg']],

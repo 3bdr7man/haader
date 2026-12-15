@@ -155,7 +155,7 @@ if (document.getElementById('shell')) (() => {
 
   /* ---------- الإشعارات: تمييز رسائل الخطأ ---------- */
   const baseToast = toast;
-  const BAD = /تعذر|خطأ|لا يمكن|فشل|رُفض|مرفوض|غير صحيح|لا يُقبل|لا تُقبل|انتهت/;
+  const BAD = /تعذر|لم يُحفظ|لم يكتمل|أكّد|خطأ|لا يمكن|فشل|رُفض|مرفوض|غير صحيح|لا يُقبل|لا تُقبل|انتهت/;
   toast = function (t) { baseToast(t); const e = document.getElementById('toast'); if (e) { e.classList.toggle('v2-bad', BAD.test(String(t || ''))); e.style.animation = 'none'; void e.offsetWidth; e.style.animation = ''; } };
   window.toast = toast;
 

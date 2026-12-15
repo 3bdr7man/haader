@@ -12,7 +12,7 @@ const OUT = __dirname + '/out'; fs.mkdirSync(OUT, { recursive: true });
   const docs = L.seed();
   { const rs = docs['gsec/63854'].rows, k = rs.findIndex((r) => !r.el); if (k > 0) rs.unshift(rs.splice(k, 1)[0]); }   // غير قابل للرصد أول الكشف في المصدر
   const p = await L.open(b, 't1', docs);
-  ok(await p.evaluate(() => document.documentElement.dataset.look === 'v2' && !!document.getElementById('topbar')), 'المظهر المطوّر والشريط العلوي في نسخة Claude');
+  ok(await p.evaluate(() => document.documentElement.dataset.look === 'v3' && !!document.getElementById('topbar')), 'المظهر المطوّر والشريط العلوي في نسخة Claude');
   await p.evaluate(() => { A.gCrn = '63854'; go('gentry'); }); await p.waitForTimeout(150);
   ok(await p.evaluate(() => !!document.querySelector('[data-act="gx-tpl"]') && !!document.querySelector('[data-act="gx-imp"]')), 'زرا «تحميل نموذج إدخال الدرجات Excel» و«استيراد درجات Excel»');
   ok(await p.evaluate(() => /سجل استيراد الدرجات/.test(document.querySelector('#gxHist') ? document.querySelector('#gxHist').innerText : '')), 'لوحة سجل الاستيراد');

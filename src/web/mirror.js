@@ -257,7 +257,12 @@ if (document.getElementById('shell') && !window.HAADER_WEB) (() => {
     msync_exec: "msync_exec(a->>'p_id', a->>'p_exam', a->>'p_crn', coalesce(a->>'p_over', 'none'), case when jsonb_typeof(a->'p_only') = 'array' then array(select jsonb_array_elements_text(a->'p_only')) end, a->>'p_batch', a->>'p_parent')",
     msync_verify: "msync_verify(a->>'p_id')",
     msync_log: "msync_log(coalesce(a->'p', '{}'::jsonb))",
-    msync_run_get: "msync_run_get(a->>'p_id')"
+    msync_run_get: "msync_run_get(a->>'p_id')",
+    att_alerts: "att_alerts(a->>'p_term')",
+    att_seen: "att_seen(array(select jsonb_array_elements_text(a->'p_keys')))",
+    att_save: "att_save(a->>'p_id', a->>'p_crn', a->>'p_date', a->'p_set', a->>'p_kind', coalesce((a->>'p_over')::boolean, false), coalesce(a->'p_seen', '{}'::jsonb))",
+    att_verify: "att_verify(a->>'p_id')",
+    att_log_list: "att_log_list(coalesce(a->'p', '{}'::jsonb))"
   };
   async function rpc(fn, args) {
     if (!RPC[fn]) throw new Error('عملية غير معروفة.');

@@ -34,7 +34,7 @@ const URL0 = 'http://127.0.0.1:8080/haader/?sb=' + encodeURIComponent(L.BASE);
   p.on('pageerror', (e) => errs.push(String(e).slice(0, 200)));
   await p.goto(URL0); await p.waitForSelector('#liU'); await p.fill('#liU', 'aalkhathami'); await p.fill('#liP', 'Admin#2026x'); await p.click('#liB');
   await p.waitForFunction(() => typeof A !== 'undefined' && A.me && A.fresh, null, { timeout: 30000 });
-  const tlv = async (pg) => pg.evaluate(() => { const b = document.getElementById('tlBar'); const exp = HAADER_TL.picks(A.raw.meta.timeline); return b ? { first: document.getElementById('main').firstElementChild === b, n: b.querySelectorAll('.tll li').length, want: exp.now.length + exp.soon.length, title: /الفصل التدريبي الثاني/.test(b.innerText) } : null; });
+  const tlv = async (pg) => pg.evaluate(() => { const b = document.getElementById('tlBar'); const exp = HAADER_TL.picks(A.raw.meta.timeline); return b ? { first: document.querySelector('#main > :not(.tpk)') === b, n: b.querySelectorAll('.tll li').length, want: exp.now.length + exp.soon.length, title: /الفصل التدريبي الثاني/.test(b.innerText) } : null; });
   let tv = await tlv(p);
   check('الخط الزمني: تنبيه أعلى الرئيسية في حساب المسؤول بما يجري وما يقترب', tv && tv.first && tv.title && tv.n === tv.want && tv.n >= 1, tv);
   const crn1 = await p.evaluate(() => A.m.sections[0].crn);

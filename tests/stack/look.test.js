@@ -81,6 +81,8 @@ const URL0 = 'http://127.0.0.1:8080/haader/?sb=' + encodeURIComponent(L.BASE);
   check('الرئيسية: محاضرات اليوم وما يحتاج متابعة قبل لوحة القيادة', hv.n === 1 && hv.again === 1 && hv.v3.indexOf('محاضرات اليوم') >= 0 && hv.v3.indexOf('محاضرات اليوم') < hv.v3.indexOf('لوحة القيادة') && hv.v3.indexOf('يحتاج متابعتك') < hv.v3.indexOf('لوحة القيادة'), hv);
   check('الرئيسية: أسابيع الفصل بعدد أسابيع التقويم', hv.wk === hv.want && hv.wk === 5 && hv.now === 1, hv);
   check('الرئيسية: لا قسم محذوف، والمظهر السابق بترتيبه', hv.gone === 0 && hv.v2.every((x) => hv.v3.includes(x)), hv);
+  const cnt = await p.evaluate(() => { const me0 = A.me, own = A.raw.sections; A.raw.sections = Object.fromEntries(Object.entries(own).map(([k, v]) => [k, Object.assign({}, v, { trainer: me0.id })])); try { return A.m.sections.map((s) => { const x = secStatusToday(s); if (!x || x.i === undefined || !mayEdit(s.crn)) return null; const noted = H.dateState(A.m, s, x.i, today()).noted, has = hInbox().some((r) => r.kind === 'تحضير' && r.crn === s.crn); return has === (x.emp > 0 && !noted); }); } finally { A.raw.sections = own; } });
+  check('الإشعارات تطابق «محاضرات اليوم» في اكتمال الكشف', cnt.some((x) => x === true) && cnt.every((x) => x !== false), cnt);
   check('تقليل الحركة يُحترم', await p.evaluate(() => getComputedStyle(document.querySelector('#main > *')).animationName) === 'none');
   await c.close();
   check('لا أخطاء JavaScript', !errs.length, errs.slice(0, 5));

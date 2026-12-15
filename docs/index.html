@@ -1448,7 +1448,7 @@ tr.dim td{opacity:.55}
 </div>
 <div id="toast" role="status" dir="rtl" hidden></div>
 <div id="tip" dir="rtl" hidden></div>
-<script>window.HAADER_CFG={"url": "https://urtdulwbpabslicxtsoa.supabase.co", "key": "sb_publishable_6VS8qehDCUIjjOOgB6hchg_w9J-4ubi"};window.HAADER_BUILD="aa247cfeffb5";</script>
+<script>window.HAADER_CFG={"url": "https://urtdulwbpabslicxtsoa.supabase.co", "key": "sb_publishable_6VS8qehDCUIjjOOgB6hchg_w9J-4ubi"};window.HAADER_BUILD="a8b3cee0133d";</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" crossorigin="anonymous"></script>
 <script>
 /* ====================================================================
@@ -6558,9 +6558,12 @@ function hInbox() {
   const d = hToday();
   if (d && m) m.sections.forEach((s) => {
     if (!mayEdit(s.crn) || !s.dates.includes(d)) return;
-    const n = s.rows.filter((r) => H.code(m, s.crn, r.id, d)).length;
+    /* المنسحبون لا يُحضَّرون، فلا يُعدّون هنا كما لا يُعدّون في الكشف. ولا إشعار في يوم غير تدريبي */
+    const st = H.dateState(m, s, s.dates.indexOf(d), today()); if (st.noted) return;
+    const act = s.rows.filter((r) => H.isActive(m, s, r)).length, n = act - st.emp;
+    if (!act) return;
     if (!n) out.push({ p: 1, kind: 'تحضير', text: `لم تُحضَّر الشعبة ${s.crn} (${s.course}) اليوم`, view: 'roll', crn: s.crn });
-    else if (n < s.rows.length) out.push({ p: 2, kind: 'تحضير', text: `تحضير الشعبة ${s.crn} غير مكتمل: ${n} من ${s.rows.length}`, view: 'roll', crn: s.crn });
+    else if (st.emp) out.push({ p: 2, kind: 'تحضير', text: `تحضير الشعبة ${s.crn} غير مكتمل: ${n} من ${act}`, view: 'roll', crn: s.crn });
   });
   /* ب) المقتربون من الإنذار والحرمان */
   try {

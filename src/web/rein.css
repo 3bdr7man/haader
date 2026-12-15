@@ -1,0 +1,10 @@
+/* ---------- إدارة المعادين من الحرمان ---------- */
+.chip.rn-exc{background:#EFE7FA;color:#5B2E91}.gnote.rn-e{border-color:#7A4BB5;background:color-mix(in srgb,#7A4BB5 9%,var(--surface,#fff))}
+[data-theme="dark"] .chip.rn-exc{background:#352650;color:#D3BCF5}
+.rn-t th,.rn-t td{padding-inline:6px!important}.rn-t th{white-space:normal;font-size:12.500px;vertical-align:bottom}.rn-t .nm{min-width:150px}.rn-t .st .chip{white-space:normal;line-height:1.600;border-radius:10px}.rn-t .ac .btn{white-space:normal;line-height:1.500;font-size:12.500px;width:100%}.rn-t .st .chip{margin:2px 0}.rn-t .ac{white-space:normal;width:140px}.rn-t .ac .btn{margin:2px 0!important}.rn-b{border-color:#7A4BB5!important;color:#5B2E91!important}[data-theme="dark"] .rn-b{color:#D3BCF5!important}
+.rn-s{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}.rn-s>div{display:grid;gap:2px;padding:12px 14px;border-radius:12px;background:var(--surface2,#F3F6FA)}.rn-s b{font-size:26px;font-variant-numeric:tabular-nums;line-height:1.300}.rn-s span{font-size:13.500px;color:var(--ink2)}.rn-s .exc b{color:#7A4BB5}
+.rn-by{list-style:none;margin:0;padding:0}.rn-by li{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line)}.rn-by li:first-child{border:0}.rn-m ul{margin:4px 0 0;padding-inline-start:20px}.rn-m dd small{display:block;color:var(--ink2);font-size:12.500px}.rn-m select{min-height:42px;width:100%}.rn-go{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.rn-i input{width:20px;height:20px}
+@media (max-width:900px){.rn-s{grid-template-columns:repeat(2,minmax(0,1fr))}.sv-t td.rn-i.n{display:none!important}.rn-t .ac .btn{flex:1 1 140px}}
+#main .panel{min-width:0}@media (min-width:901px) and (max-width:1240px){.rn-t td[data-l="المقرر"]{max-width:110px}}
+#main:has(.rn-t) .tw{overflow-x:auto;max-width:100%}#main div[role=tabpanel]{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.rn-l .ac{width:80px}.rn-l{font-size:13.500px}

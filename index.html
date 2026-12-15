@@ -701,6 +701,7 @@ const H = (function () {
   const hasW = (m, sec, id) => rowCodes(m, sec, id).includes('سحب');
 
   function withdrawn(m, sec, id) {
+    if (m.reinstated.some((r) => r.rein && r.crn === sec.crn && r.id === id)) return false;   /* قرار إعادة موثق: الكشف محفوظ كما هو */
     if (hasW(m, sec, id)) return true;
     if (sec.kind === 'عملي' && sec.pair && m.secBy[sec.pair]) {
       const p = m.secBy[sec.pair];
@@ -732,7 +733,8 @@ const H = (function () {
     const recorded = pres + abs + exc + late;
     const reinst = m.reinstated.some((r) => r.crn === sec.crn && r.id === row.id);
     const excR = m.reinstated.some((r) => r.crn === sec.crn && r.id === row.id && r.kind === 'exc'), excN = codes.filter((c) => c === 'ث').length;
-    return { id: row.id, name: row.name, codes, pres, abs, late, exc, absent, lateMins, lateAbs, rate, withdrawn: w, cat, recorded, denom, excR, excN,
+    const reinK = (m.reinstated.find((r) => r.rein && r.crn === sec.crn && r.id === row.id) || {}).kind || '';
+    return { reinK, id: row.id, name: row.name, codes, pres, abs, late, exc, absent, lateMins, lateAbs, rate, withdrawn: w, cat, recorded, denom, excR, excN,
       leftWarn: w ? '' : (absent >= warn ? 'بلغ الحد' : warn - absent), leftDep: w ? '' : (absent >= dep ? 'بلغ الحد' : dep - absent), reinst };
   }
   /* ترتيب الكشف: ≤15% ← أكثر من 15% ← 20% فأكثر ← المعادون من الحرمان ← المنسحبون، ويبقى الترتيب الأصلي داخل كل فئة */
@@ -1184,7 +1186,7 @@ const dayTotals = (sec, d) => {
 const noteSep = (n) => `<div class="drsep"><b>عليهم ملاحظات — ${n}</b><small>تجاوز 15%، حرمان، إعادة من الحرمان، انسحاب</small></div>`;
 const noteTag = (x) => {
   if (x.withdrawn) return '';
-  const a = []; if (x.reinst) a.push('مُعاد من الحرمان');
+  const a = []; if (x.reinst) a.push(x.reinK === 'trainer' ? 'مُعاد باستثناء من المدرب' : 'مُعاد من الحرمان');
   if (x.cat) a.push(x.cat === 2 ? 'حرمان' : 'إنذار'); else if (x.rate >= 0.2) a.push('20% فأكثر'); else if (x.rate > 0.15) a.push('تجاوز 15%'); else if (x.leftWarn === 1) a.push('يوم واحد للإنذار');
   return a.map((t) => '• ' + t).join(' ');
 };

@@ -1300,6 +1300,17 @@ tr.dim td{opacity:.55}
   .sv-t,.sv-t tbody{display:block}.sv-t thead{display:none}#main .sv-t tr{display:grid;gap:4px;padding:12px 0;border-bottom:1px solid var(--line)}#main .sv-t td{display:flex;justify-content:space-between;gap:12px;border:0;padding:1px 0;text-align:start;background:none}.sv-t td[data-l]::before{content:attr(data-l);color:var(--ink2);font-size:13px;flex:none}#main .sv-t td.nm{display:block;order:-2}#main .sv-t td.st{order:-1;justify-content:flex-start;flex-wrap:wrap}#main .sv-t td.ac{flex-wrap:wrap;justify-content:flex-start;margin-top:6px}.sv-t td.ac .btn{min-height:42px}.sv-t .nm b{font-size:16px}}
 @media (max-width:720px){.sv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sv-card{grid-template-columns:minmax(0,1fr);padding:12px;gap:4px}.sv-ic{grid-row:auto;width:40px;height:40px}.sv-card .chip{grid-column:1}.sv-lead li{grid-template-columns:auto minmax(0,1fr)}.sv-la{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center}.sv-la .btn{flex:1 1 200px}.sv-bell span{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)}.tp-modal.sv-fm{padding:0;place-items:end stretch}.sv-fm .tp-card{width:100%!important;max-height:94vh;border-radius:18px 18px 0 0;box-sizing:border-box}}
 
+/* ---------- إدارة المعادين من الحرمان ---------- */
+.chip.rn-exc{background:#EFE7FA;color:#5B2E91}.gnote.rn-e{border-color:#7A4BB5;background:color-mix(in srgb,#7A4BB5 9%,var(--surface,#fff))}
+[data-theme="dark"] .chip.rn-exc{background:#352650;color:#D3BCF5}
+.rn-t th,.rn-t td{padding-inline:6px!important}.rn-t th{white-space:normal;font-size:12.500px;vertical-align:bottom}.rn-t .nm{min-width:150px}.rn-t .st .chip{white-space:normal;line-height:1.600;border-radius:10px}.rn-t .ac .btn{white-space:normal;line-height:1.500;font-size:12.500px;width:100%}.rn-t .st .chip{margin:2px 0}.rn-t .ac{white-space:normal;width:140px}.rn-t .ac .btn{margin:2px 0!important}.rn-b{border-color:#7A4BB5!important;color:#5B2E91!important}[data-theme="dark"] .rn-b{color:#D3BCF5!important}
+.rn-s{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}.rn-s>div{display:grid;gap:2px;padding:12px 14px;border-radius:12px;background:var(--surface2,#F3F6FA)}.rn-s b{font-size:26px;font-variant-numeric:tabular-nums;line-height:1.300}.rn-s span{font-size:13.500px;color:var(--ink2)}.rn-s .exc b{color:#7A4BB5}
+.rn-by{list-style:none;margin:0;padding:0}.rn-by li{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line)}.rn-by li:first-child{border:0}.rn-m ul{margin:4px 0 0;padding-inline-start:20px}.rn-m dd small{display:block;color:var(--ink2);font-size:12.500px}.rn-m select{min-height:42px;width:100%}.rn-go{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.rn-i input{width:20px;height:20px}
+@media (max-width:900px){.rn-s{grid-template-columns:repeat(2,minmax(0,1fr))}.sv-t td.rn-i.n{display:none!important}.rn-t .ac .btn{flex:1 1 140px}}
+#main .panel{min-width:0}@media (min-width:901px) and (max-width:1240px){.rn-t td[data-l="المقرر"]{max-width:110px}}
+#main:has(.rn-t) .tw{overflow-x:auto;max-width:100%}#main div[role=tabpanel]{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.rn-l .ac{width:80px}.rn-l{font-size:13.500px}
+
 
 /* =====================================================================
    منصة حاضر — الهوية الجديدة (v3)، من النموذج المعتمد «مسار وحاضر» (2026/12/15)
@@ -1583,7 +1594,7 @@ tr.dim td{opacity:.55}
 </div>
 <div id="toast" role="status" dir="rtl" hidden></div>
 <div id="tip" dir="rtl" hidden></div>
-<script>window.HAADER_CFG={"url": "https://urtdulwbpabslicxtsoa.supabase.co", "key": "sb_publishable_6VS8qehDCUIjjOOgB6hchg_w9J-4ubi"};window.HAADER_BUILD="7af14f9abe8d";</script>
+<script>window.HAADER_CFG={"url": "https://urtdulwbpabslicxtsoa.supabase.co", "key": "sb_publishable_6VS8qehDCUIjjOOgB6hchg_w9J-4ubi"};window.HAADER_BUILD="efc4a4801755";</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" crossorigin="anonymous"></script>
 <script>
 /* ====================================================================
@@ -1681,7 +1692,7 @@ tr.dim td{opacity:.55}
      إلا سجل الدخول، فلا يُعدَّل فصل سابق ولا تختلط بياناته بالفصل الحالي. */
   const TV = (() => { const v = sstore.get('haader.termview'); return v && /^\d{4}-[123]$/.test(v) ? v : null; })();
   const TMETA = new Set(['calendar', 'excuses', 'reinstated', 'lectures', 'timeline', 'audit', 'rayat']);
-  const TCOLS = new Set(['sections', 'marks', 'notes', 'qrs', 'gsec', 'gmarks', 'gsnap', 'gops', 'gvis', 'gsrc', 'dlist', 'dreq', 'sreq', 'lead', 'exc', 'warnlog', 'glog', 'glogs']);
+  const TCOLS = new Set(['sections', 'marks', 'notes', 'qrs', 'gsec', 'gmarks', 'gsnap', 'gops', 'gvis', 'gsrc', 'dlist', 'dreq', 'sreq', 'lead', 'rein', 'rstat', 'exc', 'warnlog', 'glog', 'glogs']);
   const termCol = (col, id) => (col === 'meta' ? TMETA.has(id) : TCOLS.has(col) || /^glogs?\//.test(col));
   const RO_RPC = new Set(['login_salt', 'whoami', 'term_state', 'term_compare', 'term_log_list', 'term_compare2', 'term_dash', 'term_sections', 'term_search', 'term_fix', 'term_section_save', 'term_section_state', 'term_managers', 'grades_imports', 'msync_log', 'msync_run_get', 'att_alerts', 'att_log_list', 'ctl_config', 'email_check', 'advisor_lookup', 'pw_change_log']);
   const roErr = () => new HErr('أنت تستعرض فصلاً تدريبياً سابقاً للقراءة فقط. ارجع إلى الفصل الحالي لأي تعديل.', 403, 'read_only');
@@ -1954,6 +1965,7 @@ const H = (function () {
   const hasW = (m, sec, id) => rowCodes(m, sec, id).includes('سحب');
 
   function withdrawn(m, sec, id) {
+    if (m.reinstated.some((r) => r.rein && r.crn === sec.crn && r.id === id)) return false;   /* قرار إعادة موثق: الكشف محفوظ كما هو */
     if (hasW(m, sec, id)) return true;
     if (sec.kind === 'عملي' && sec.pair && m.secBy[sec.pair]) {
       const p = m.secBy[sec.pair];
@@ -1985,7 +1997,8 @@ const H = (function () {
     const recorded = pres + abs + exc + late;
     const reinst = m.reinstated.some((r) => r.crn === sec.crn && r.id === row.id);
     const excR = m.reinstated.some((r) => r.crn === sec.crn && r.id === row.id && r.kind === 'exc'), excN = codes.filter((c) => c === 'ث').length;
-    return { id: row.id, name: row.name, codes, pres, abs, late, exc, absent, lateMins, lateAbs, rate, withdrawn: w, cat, recorded, denom, excR, excN,
+    const reinK = (m.reinstated.find((r) => r.rein && r.crn === sec.crn && r.id === row.id) || {}).kind || '';
+    return { reinK, id: row.id, name: row.name, codes, pres, abs, late, exc, absent, lateMins, lateAbs, rate, withdrawn: w, cat, recorded, denom, excR, excN,
       leftWarn: w ? '' : (absent >= warn ? 'بلغ الحد' : warn - absent), leftDep: w ? '' : (absent >= dep ? 'بلغ الحد' : dep - absent), reinst };
   }
   /* ترتيب الكشف: ≤15% ← أكثر من 15% ← 20% فأكثر ← المعادون من الحرمان ← المنسحبون، ويبقى الترتيب الأصلي داخل كل فئة */
@@ -2437,7 +2450,7 @@ const dayTotals = (sec, d) => {
 const noteSep = (n) => `<div class="drsep"><b>عليهم ملاحظات — ${n}</b><small>تجاوز 15%، حرمان، إعادة من الحرمان، انسحاب</small></div>`;
 const noteTag = (x) => {
   if (x.withdrawn) return '';
-  const a = []; if (x.reinst) a.push('مُعاد من الحرمان');
+  const a = []; if (x.reinst) a.push(x.reinK === 'trainer' ? 'مُعاد باستثناء من المدرب' : 'مُعاد من الحرمان');
   if (x.cat) a.push(x.cat === 2 ? 'حرمان' : 'إنذار'); else if (x.rate >= 0.2) a.push('20% فأكثر'); else if (x.rate > 0.15) a.push('تجاوز 15%'); else if (x.leftWarn === 1) a.push('يوم واحد للإنذار');
   return a.map((t) => '• ' + t).join(' ');
 };
@@ -11155,6 +11168,129 @@ if (document.getElementById('shell')) (() => {
 })();
 
 /* ====================================================================
+   إدارة المعادين من الحرمان
+   تصنيفان لا يختلطان: «مستوفٍ للشروط» يحسبه الخادم، و«باستثناء من المدرب» بقرار مدرب الشعبة وسببه المسجل.
+   القرار لا يغيّر الكشف ولا الدرجات، ولا يكتب شيئاً في رايات. حالة المزامنة من قراءة رايات اللاحقة للقرار.
+   كل الفحص والصلاحيات على الخادم (supabase/28_rein.sql). ونسخة Claude تعرض القرارات المحفوظة للاطلاع.
+   ==================================================================== */
+if (document.getElementById('shell')) (() => {
+  const W = window.HAADER_WEB || null, PAST = !!(W && W.termView), RPC = (fn, a) => (W ? W.rpc(fn, a || {}) : Promise.reject(new Error('الإجراءات من الرابط الرسمي للمنصة.')));
+  const errMsg = (e, d) => (e && e.message && /[؀-ۿ]/.test(e.message) ? e.message : d), nl = (t) => esc(t || '').replace(/\n/g, '<br>');
+  const at = (iso) => { if (!iso) return '—'; try { return new Date(iso).toLocaleString('ar-SA-u-nu-latn', { timeZone: 'Asia/Riyadh', dateStyle: 'medium', timeStyle: 'short' }); } catch (e) { return iso; } };
+  ['rein', 'rstat'].forEach((c) => { A.raw[c] = A.raw[c] || {}; try { if (Array.isArray(HCOLS) && !HCOLS.includes(c)) HCOLS.push(c); } catch (e) { /* */ } });
+  { const o = boot; boot = async function () { await o(); if (typeof db !== 'undefined' && db) { try { gWatch('rein'); } catch (e) { /* */ } } }; }
+  const S = { d: null, err: '', busy: false, at: 0, tab: 'rev', f: { q: '', course: '', crn: '', kind: '', st: '', sync: '' }, x: null, sent: {} };
+  const live = () => !!(W && !PAST && A.me && !isViewer()), own = (crn) => !!(A.me && !isViewer() && secOwner(crn) === A.me.id), may = (crn) => own(crn) && live();
+  /* تصنيف نتيجة الفحص: النص، اللون، الترتيب */
+  const CLS = { ok: ['مستوفٍ لشروط الإعادة', 'ok', 0], manual: ['يحتاج إلى مراجعة يدوية', 'warn', 1], unknown: ['تعذر التحقق من البيانات', 'warn', 2], rayat: ['حالة رايات ليست حاضراً', 'warn', 3], over: ['تجاوز الحد المسموح للغياب', 'bad', 4], nofinal: ['لم يؤدِّ الاختبار النهائي', 'bad', 5], done: ['معاد من الحرمان', 'ok', 6], off: ['منسحب من الشعبة', 'mute', 7], none: ['غير محروم', 'mute', 8] };
+  const stateOf = (r) => (r.dec ? (r.dec.kind === 'trainer' ? ['معاد من الحرمان – باستثناء من المدرب', 'exc'] : ['معاد من الحرمان – مستوفٍ للشروط', 'ok']) : r.cls === 'done' ? ['معاد من الحرمان – قبل هذا التصنيف', 'info'] : r.cls === 'over' ? ['محروم – تجاوز الحد المسموح', 'bad'] : ['nofinal', 'rayat'].includes(r.cls) ? ['محروم – لم يستوفِ الشروط', 'bad'] : r.cls === 'none' ? ['غير محروم', 'mute'] : r.cls === 'off' ? ['منسحب من الشعبة', 'mute'] : r.cls === 'ok' ? ['مستوفٍ لشروط الإعادة', 'ok'] : ['قيد المراجعة', 'warn']);
+  const SY = { wait: ['بانتظار المزامنة مع رايات', 'warn'], done: ['تمت المزامنة مع رايات', 'ok'], fail: ['تعذرت المزامنة', 'bad'] };
+  const chip = (c) => `<span class="chip sv-c ${c[1] === 'exc' ? 'rn-exc' : c[1]}">${esc(c[0])}</span>`, syOf = (d) => SY[(d.sync || {}).st] || SY.wait;
+  const fin = (f) => (f.st === 'done' ? `أدّاه: ${f.score} من ${f.max}` : f.st === 'open' ? 'محاولة غير مكتملة' : f.st === 'no' ? 'لم يؤدِّه' : 'تعذر التحقق'), ray = (r) => r.rayat.t || 'لم تُقرأ', rayS = (r) => { const t = r.rayat.t || ''; return !t ? 'لم تُقرأ' : /معاد/.test(t) ? 'معاد قيده' : /حرمان/.test(t) ? 'حرمان بسبب غياب' : /مطوي/.test(t) ? 'مطوي قيده' : /مسجل/.test(t) ? 'مسجل' : t; }, part = (k) => k || 'نظري';
+  /* الشرط الناقص يُعدّ لكل من لم يُعَد بعد، ولو كان سبب تصنيفه الأول غيره */
+  const lacks = (r, k) => !['none', 'off', 'done', 'ok'].includes(r.cls) && r.unmet.some((u) => u.k === k);
+
+  async function load(force) {
+    if (!live() || S.busy || (!force && S.d && Date.now() - S.at < 60000)) return; S.busy = true;
+    try { S.d = await RPC('rein_list'); S.err = ''; } catch (e) { S.err = errMsg(e, 'تعذر تحميل الفحص.'); }
+    S.busy = false; S.at = Date.now(); if (A.view === 'rein' && !document.querySelector('#modal:not([hidden]) .rn-m')) { const a = document.activeElement; if (!(a && a.id === 'rnQ')) render(true); } harvest();
+  }
+  /* قراءات رايات: من نتائج جسر الدرجات المحفوظة (قائمة المسجلين وقيدهم). لا يُرسل شيء إلى رايات */
+  const reads = () => { const out = {}; Object.values(A.raw.gops || {}).forEach((o) => { const r = o && o.res, all = r && r.all; if (!all || !all.length || !r.at || !own(o.crn)) return; if (!out[o.crn] || out[o.crn].at < r.at) out[o.crn] = { at: r.at, rows: all.map((x) => ({ id: x.id, st: x.st })) }; }); return out; };
+  async function harvest() {
+    if (!live() || !S.d) return; let n = 0;
+    for (const [crn, r] of Object.entries(reads())) { const have = S.d.rows.filter((x) => x.crn === crn).map((x) => x.rayat.at)[0]; if (S.sent[crn] === r.at || (have && have >= r.at)) continue; S.sent[crn] = r.at; try { const x = await RPC('rein_rstat_set', { p_crn: crn, p_rows: r.rows, p_at: r.at }); n += x.sections; } catch (e) { /* تبقى القراءة السابقة */ } }
+    if (n) { toast('حُدّثت حالات القيد من آخر قراءة لرايات.'); load(true); }
+  }
+  const pick = (R) => { const F = S.f, q = G.normName(String(F.q).replace(/[٠-٩]/g, (c) => '٠١٢٣٤٥٦٧٨٩'.indexOf(c))); return R.filter((r) => (!F.course || r.course === F.course) && (!F.crn || r.crn === F.crn) && (!F.kind || part(r.kind || r.secKind) === F.kind) && (!q || G.normName(r.name).includes(q) || r.tid.includes(q))); };
+  const opt = (v, t, c) => `<option value="${esc(v)}" ${c === v ? 'selected' : ''}>${esc(t)}</option>`, sel = (k, t, L) => `<label>${t}<select data-change="rn-f" data-k="${k}">${L.map(([v, x]) => opt(v, x, S.f[k])).join('')}</select></label>`;
+  function filters(R, rev) {
+    const cs = [...new Set(R.map((r) => r.course))].sort(), sc = [...new Set(R.filter((r) => !S.f.course || r.course === S.f.course).map((r) => r.crn))].sort();
+    return `<div class="sv-fl"><label class="q">بحث<input type="search" id="rnQ" value="${esc(S.f.q)}" placeholder="الاسم أو الرقم التدريبي"></label>${sel('course', 'المقرر', [['', 'كل المقررات']].concat(cs.map((x) => [x, x])))}${sel('crn', 'الشعبة', [['', 'كل الشعب']].concat(sc.map((x) => [x, x])))}${sel('kind', 'الجانب', [['', 'النظري والعملي'], ['نظري', 'نظري'], ['عملي', 'عملي']])}${rev ? sel('st', 'حالة المتدرب', [['', 'من يحتاج إجراءً أو أُعيد'], ['need', 'لم يُعَد بعد'], ['xabs', 'كل من تجاوز حد الغياب'], ['xfinal', 'كل من لم يؤدِّ النهائي'], ['review', 'كل ما يحتاج مراجعة']].concat(Object.keys(CLS).filter((k) => k !== 'off').map((k) => [k, CLS[k][0]]), [['rule', 'معاد – مستوفٍ للشروط'], ['trainer', 'معاد – باستثناء من المدرب'], ['all', 'كل متدربي الشعب']])) : ''}${sel('sync', 'حالة المزامنة', [['', 'الكل']].concat(Object.keys(SY).map((k) => [k, SY[k][0]])))}</div>`;
+  }
+  const TABS = [['rev', 'مراجعة الحالات'], ['exc', 'الاستثناءات المعتمدة من المدرب'], ['log', 'سجل القرارات'], ['ray', 'حالات رايات']];
+  VIEWS.rein = () => {
+    const head = (x) => gHead('إدارة المعادين من الحرمان', 'إعادة مستوفية للشروط، أو إعادة باستثناء من المدرب بسبب موثق. القرار لا يغيّر الحضور ولا الدرجات.', x || '');
+    if (isViewer()) return `${head()}<section class="panel empty"><h2>غير متاح لحساب الاطلاع</h2></section>`;
+    if (!live()) { const D = Object.values(A.raw.rein || {}).filter((d) => isAdmin() || own(d.crn)).sort((a, b) => String(b.at).localeCompare(String(a.at))); return `${head()}<div class="gnote info">للاطلاع على القرارات المحفوظة. الفحص والقرارات من الرابط الرسمي للمنصة.</div>${logHtml(D)}`; }
+    setTimeout(() => load(), 0);
+    if (!S.d) return `${head()}<section class="panel">${S.err ? `<div class="gnote warn">${esc(S.err)}</div><button class="btn" data-act="rn-re">إعادة المحاولة</button>` : '<div class="gspin"></div>'}</section>`;
+    const R = S.d.rows, D = S.d.decs, act = D.filter((d) => d.status === 'active'), c = (f) => R.filter(f).length, old = c((r) => r.cls === 'done' && !r.dec), ok = R.filter((r) => r.cls === 'ok' && may(r.crn)), sy = (k) => act.filter((d) => (d.sync || {}).st === k).length;
+    const tile = (k, v, t, s, f) => `<button class="sv-k ${k}" data-act="rn-k" data-v="${f}"><span>${t}</span><b>${v}</b><small>${s}</small></button>`;
+    const K = `<div class="sv-ks">${tile('', R.length, 'إجمالي من تمت مراجعتهم', `سجل متدرب في ${new Set(R.map((r) => r.crn)).size} شعب`, 'all')}${tile('ok', c((r) => r.cls === 'ok'), 'مستوفون لشروط الإعادة', 'بانتظار اعتمادك', 'ok')}${tile('ok', act.length + old, 'تمت إعادتهم', old ? `منهم ${old} قبل هذا التصنيف` : 'بقرارات موثقة', 'done')}${tile('bad', c((r) => lacks(r, 'abs')), 'تجاوزوا حد الغياب', 'وقد ينقصهم شرط آخر', 'xabs')}${tile('bad', c((r) => lacks(r, 'final')), 'لم يؤدوا الاختبار النهائي', 'لا درجة ولا محاولة مسلَّمة', 'xfinal')}${tile('warn', c((r) => ['manual', 'unknown', 'rayat'].includes(r.cls)), 'تحتاج إلى مراجعة', 'رايات أو بيانات ناقصة', 'review')}${tile('ok', sy('done'), 'تمت مزامنتهم مع رايات', 'بقراءة لاحقة للقرار', 'sdone')}${tile('bad', sy('fail'), 'تعذرت مزامنتهم', `وبانتظار المزامنة ${sy('wait')}`, 'sfail')}</div>`;
+    const tabs = `<div class="tabs sv-tabs" role="tablist">${TABS.map(([k, t]) => `<button class="tab ${S.tab === k ? 'on' : ''}" role="tab" aria-selected="${S.tab === k}" data-act="rn-tab" data-k="${k}">${t}</button>`).join('')}</div>`;
+    return `${head(`<button class="btn" data-act="rn-xl">تصدير Excel</button>${ok.length ? `<button class="btn p" data-act="rn-ok">إعادة المستوفين (${ok.length})</button>` : ''}`)}${K}${tabs}<div role="tabpanel">${S.tab === 'rev' ? revHtml(R) : S.tab === 'exc' ? excHtml(act, old) : S.tab === 'ray' ? rayHtml(R) : logHtml(D, true)}</div>`;
+  };
+  function listR(R) {
+    const s = S.f.st, f = (r) => (!s ? r.cls !== 'none' && r.cls !== 'off' : s === 'all' ? true : s === 'need' ? !['none', 'off', 'done'].includes(r.cls) : s === 'xabs' ? lacks(r, 'abs') : s === 'xfinal' ? lacks(r, 'final') : s === 'review' ? ['manual', 'unknown', 'rayat'].includes(r.cls) : s === 'rule' || s === 'trainer' ? r.dec && r.dec.kind === s : r.cls === s);
+    return pick(R).filter((r) => f(r) && (!S.f.sync || (r.dec && (r.dec.sync || {}).st === S.f.sync))).sort((a, b) => CLS[a.cls][2] - CLS[b.cls][2] || a.crn.localeCompare(b.crn) || a.name.localeCompare(b.name, 'ar'));
+  }
+  function revHtml(R) {
+    const L = listR(R), noread = R.length && R.every((r) => !r.rayat.at);
+    return `<section class="panel">${noread ? '<div class="gnote warn">لم تُحفظ قراءة لحالات القيد من رايات بعد. افتح «حالات رايات» لمعرفة الطريقة.</div>' : ''}${filters(R, true)}${L.length ? `<div class="tw"><table class="sv-t rn-t"><thead><tr><th class="n">م</th><th>اسم المتدرب</th><th class="n">الرقم التدريبي</th><th>المقرر</th><th class="n">الشعبة</th><th>نوع التدريب</th><th>الاختبار النهائي</th><th>حالة رايات</th><th class="n">عدد الغيابات</th><th class="n">الحد المسموح</th><th>القرار</th><th>الإجراء</th></tr></thead><tbody>${L.map((r, i) => `<tr><td class="n rn-i">${i + 1}</td><td class="nm"><b>${esc(r.name)}</b>${r.unmet.length && r.cls !== 'done' && r.cls !== 'none' ? `<small>${r.unmet.map((u) => esc(u.t)).join('، ')}</small>` : ''}</td><td class="n" data-l="الرقم التدريبي">${esc(r.tid)}</td><td data-l="المقرر">${esc(r.course)}</td><td class="n" data-l="الشعبة">${esc(r.crn)}</td><td data-l="نوع التدريب">${esc(part(r.kind))}</td><td data-l="الاختبار النهائي">${esc(fin(r.final))}</td><td data-l="حالة رايات" title="${esc(ray(r))}">${esc(rayS(r))}</td><td class="n" data-l="عدد الغيابات">${r.absent}</td><td class="n" data-l="الحد المسموح">${r.limit}</td><td class="st">${chip(r.cls === 'done' || r.dec ? stateOf(r) : CLS[r.cls])}${r.dec ? chip(syOf(r.dec)) : ''}</td><td class="ac">${btns(r)}</td></tr>`).join('')}</tbody></table></div>` : '<div class="gemp"><b>لا حالات بهذه التصفية</b></div>'}</section>`;
+  }
+  const btns = (r) => `${!r.dec && !['none', 'off', 'done', 'ok'].includes(r.cls) && r.rayat.c !== 'off' && may(r.crn) ? `<button class="btn s rn-b" data-act="rn-exc" data-crn="${esc(r.crn)}" data-id="${esc(r.tid)}">إعادة من الحرمان باستثناء من المدرب</button>` : ''}<button class="btn s" data-act="rn-open" data-crn="${esc(r.crn)}" data-id="${esc(r.tid)}">التفاصيل</button>`;
+  const by = (L, f) => { const o = {}; L.forEach((d) => { const k = f(d); o[k] = (o[k] || 0) + 1; }); return Object.entries(o).sort((a, b) => b[1] - a[1]); };
+  function excHtml(act, old) {
+    const E = act.filter((d) => d.kind === 'trainer'), L = pick(E).filter((d) => !S.f.sync || (d.sync || {}).st === S.f.sync), n = (f) => act.filter(f).length, li = (A0, t) => `<div><h3>${t}</h3>${A0.length ? `<ul class="rn-by">${A0.map(([k, v]) => `<li><span>${esc(k)}</span><b class="n">${v}</b></li>`).join('')}</ul>` : '<p class="sub">لا يوجد</p>'}</div>`;
+    return `<section class="panel"><h2>الاستثناءات المعتمدة من المدرب</h2><div class="rn-s"><div><b>${n((d) => d.kind === 'rule')}</b><span>معادون وفق الشروط الاعتيادية</span></div><div class="exc"><b>${E.length}</b><span>معادون باستثناء من المدرب</span></div><div><b>${n((d) => (d.sync || {}).st === 'wait')}</b><span>بانتظار المزامنة</span></div><div><b>${n((d) => (d.sync || {}).st === 'done')}</b><span>تمت مزامنتهم</span></div></div>${old ? `<p class="sub">و${old} إعادة سابقة لهذا التصنيف، محفوظة بملاحظاتها كما هي ولا تُحتسب في النوعين.</p>` : ''}<div class="sv-g2">${li(by(E, (d) => d.course), 'حسب المقرر')}${li(by(E, (d) => `${d.crn}، ${part(d.secKind)}`), 'حسب الشعبة')}</div></section>
+      <section class="panel">${filters(E.length ? E : act, false)}${L.length ? `<div class="tw"><table class="sv-t rn-t"><thead><tr><th>المتدرب</th><th class="n">الرقم التدريبي</th><th>المقرر</th><th class="n">الشعبة</th><th>سبب الاستثناء</th><th>المدرب المعتمد</th><th>تاريخ القرار</th><th>حالة المزامنة</th><th>الإجراء</th></tr></thead><tbody>${L.map((d) => `<tr><td class="nm"><b>${esc(d.name)}</b><small>${d.unmet.map((u) => esc(u.t)).join('، ')}</small></td><td class="n" data-l="الرقم التدريبي">${esc(d.tid)}</td><td data-l="المقرر">${esc(d.course)}</td><td class="n" data-l="الشعبة">${esc(d.crn)}</td><td data-l="سبب الاستثناء">${esc(d.reason)}${d.detail ? `<small>${nl(d.detail)}</small>` : ''}</td><td data-l="المدرب المعتمد">${esc(d.trainerName)}</td><td data-l="تاريخ القرار">${at(d.at)}</td><td class="st">${chip(syOf(d))}</td><td class="ac"><button class="btn s" data-act="rn-open" data-crn="${esc(d.crn)}" data-id="${esc(d.tid)}">التفاصيل</button></td></tr>`).join('')}</tbody></table></div>` : '<div class="gemp"><b>لا استثناءات معتمدة</b><p>تظهر هنا كل إعادة بقرار استثنائي، بسببها ومن اعتمدها.</p></div>'}</section>`;
+  }
+  const kindT = (d) => (d.status === 'undone' ? ['ملغى', 'mute'] : d.kind === 'trainer' ? ['باستثناء من المدرب', 'exc'] : ['مستوفٍ للشروط', 'ok']);
+  function logHtml(D, f) {
+    const L = f ? pick(D) : D;
+    return `<section class="panel">${f ? filters(D, false) : ''}<p class="sub">كل قرار بحالته السابقة والجديدة ودليله ومنفذه ووقته. لا يُحذف، وما أُلغي يبقى ظاهراً.</p>${L.length ? `<div class="tw"><table class="sv-t rn-t rn-l"><thead><tr><th>المتدرب</th><th>المقرر والشعبة</th><th>النوع</th><th>الحالة السابقة</th><th>الحالة الجديدة</th><th class="n">الغياب والحد</th><th>النهائي</th><th>رايات وقت القرار</th><th>المنفذ والوقت</th><th>المزامنة</th><th></th></tr></thead><tbody>${L.map((d) => `<tr><td class="nm"><b>${esc(d.name)}</b><small class="n">${esc(d.tid)}</small></td><td data-l="المقرر والشعبة">${esc(d.course)}، ${esc(part(d.secKind))}، <span class="n">${esc(d.crn)}</span></td><td data-l="النوع">${chip(kindT(d))}</td><td data-l="الحالة السابقة">${esc(d.prev)}</td><td data-l="الحالة الجديدة">${esc(d.status === 'undone' ? d.prev : d.state)}</td><td class="n" data-l="الغياب والحد">${d.absent} / ${d.limit}</td><td data-l="النهائي">${esc(fin(d.final))}</td><td data-l="رايات وقت القرار" title="${esc(d.rayat.t || '')}">${esc(rayS(d))}</td><td data-l="المنفذ والوقت">${esc(d.trainerName)}<small>${at(d.at)}</small></td><td data-l="المزامنة">${d.status === 'undone' ? '—' : chip(syOf(d))}</td><td class="ac"><button class="btn s" data-act="rn-dec" data-id="${esc(d.id)}">السجل</button></td></tr>`).join('')}</tbody></table></div>` : '<div class="gemp"><b>لا قرارات بعد</b></div>'}</section>`;
+  }
+  function rayHtml(R) {
+    const C = [...new Set(R.map((r) => r.crn))].sort(), gs = Object.keys(A.raw.gsec || {}).filter((c) => own(c)).sort();
+    return `<section class="panel"><h2>حالات القيد من رايات</h2><p class="sub">«حاضر» في هذه الصفحة تعني أن قيد المتدرب في رايات نشط: مسجل، أو معاد قيده لتعديل الحرمان. رايات لا تتيح لحاضر تغيير القيد، فالمنصة تقرؤه فقط. رفع الحرمان نفسه إجراء لصاحب الصلاحية في رايات، ثم تُقرأ الحالة هنا فتُعتمد المزامنة.</p><div class="tw"><table class="sv-t"><thead><tr><th>الشعبة</th><th>آخر قراءة</th><th class="n">نشط</th><th class="n">حرمان</th><th class="n">مطوي</th><th class="n">لم يُقرأ</th></tr></thead><tbody>${C.map((c) => { const L = R.filter((r) => r.crn === c), n = (k) => L.filter((r) => r.rayat.c === k).length; return `<tr><td class="nm"><b>${esc(L[0].course)}</b><small>${esc(part(L[0].kind))}، الشعبة ${esc(c)}</small></td><td data-l="آخر قراءة">${at(L[0].rayat.at)}</td><td class="n" data-l="نشط">${n('ok')}</td><td class="n" data-l="حرمان">${n('dep')}</td><td class="n" data-l="مطوي">${n('off')}</td><td class="n" data-l="لم يُقرأ">${n('unknown')}</td></tr>`; }).join('')}</tbody></table></div>
+      <h3>تحديث القراءة</h3><p class="sub">اختر الشعبة، ثم شغّل جسر رايات في تبويبك وألصق نتيجته في «المزامنة مع رايات». القراءة لا تكتب شيئاً، وتشمل الشعبة القرينة.</p><div class="row">${gs.map((c) => `<button class="btn s" data-act="g-read" data-crn="${esc(c)}">قراءة ${esc(c)}</button>`).join('') || '<span class="sub">لا شعب رصد لك.</span>'}</div></section>`;
+  }
+  const rowOf = (crn, id) => S.d && S.d.rows.find((r) => r.crn === crn && r.tid === id), wide = () => { const b = document.querySelector('#modal .box'); if (b) b.classList.add('wide'); };
+  const facts = (r) => `<dl class="sv-dl"><dt>اسم المتدرب</dt><dd><b>${esc(r.name)}</b></dd><dt>الرقم التدريبي</dt><dd class="n">${esc(r.tid)}</dd><dt>المقرر</dt><dd>${esc(r.course)}، ${esc(part(r.kind))}</dd><dt>الشعبة</dt><dd class="n">${esc(r.crn)}</dd><dt>الحالة الحالية</dt><dd>${chip(stateOf(r))}</dd><dt>اللقاءات المسجلة غياباً</dt><dd><b class="n">${r.absent}</b></dd><dt>الحد الاعتيادي</dt><dd class="n">${r.limit}</dd><dt>الاختبار النهائي</dt><dd>${esc(fin(r.final))}<small>${esc(r.final.src || r.final.why || '')}</small></dd><dt>حالة رايات</dt><dd>${esc(ray(r))}<small>${r.rayat.at ? `قُرئت ${at(r.rayat.at)}` : ''}</small></dd></dl>`;
+  ACT['rn-open'] = (e) => { const r = rowOf(e.dataset.crn, e.dataset.id); if (!r) return; const d = r.dec && S.d.decs.find((x) => x.id === r.dec.id); modal(`<div class="sv-m rn-m"><h2 style="margin:0">${esc(r.name)}</h2>${facts(r)}${r.unmet.length && r.cls !== 'none' ? `<div class="gnote ${r.cls === 'done' ? 'info' : 'warn'}"><b>الشروط غير المستوفاة الآن</b><ul>${r.unmet.map((u) => `<li>${esc(u.t)}</li>`).join('')}</ul></div>` : ''}${r.old ? `<div class="gnote info"><b>أُعيد من الحرمان سابقاً</b> بتاريخ ${esc(r.old.date || '—')}<br>${esc(r.old.note || '')}</div>` : ''}${d ? decHtml(d) : ''}<div class="row">${btns(r).replace(/<button class="btn s" data-act="rn-open"[^]*$/, '')}<button class="btn" data-act="sv-att" data-crn="${esc(r.crn)}" data-id="${esc(r.tid)}">سجل الحضور</button><button class="btn" data-act="modal-close">إغلاق النافذة</button></div></div>`); wide(); };
+  const decHtml = (d) => `<div class="gnote ${d.status === 'undone' ? '' : d.kind === 'trainer' ? 'rn-e' : 'ok'}"><b>${d.status === 'undone' ? 'قرار ملغى' : d.kind === 'trainer' ? 'معاد من الحرمان باستثناء من المدرب' : 'معاد من الحرمان، مستوفٍ للشروط'}</b> <span dir="ltr" class="n">${esc(d.id)}</span><br>${esc(d.trainerName)}، ${at(d.at)}${d.reason ? `<br>السبب: ${esc(d.reason)}${d.detail ? `. ${nl(d.detail)}` : ''}` : ''}${d.extra ? `<br>ملاحظة: ${nl(d.extra)}` : ''}${d.kind === 'trainer' ? `<br>الشروط المستثناة: ${d.unmet.map((u) => esc(u.t)).join('، ')}` : ''}<br>الملاحظة المسجلة: ${esc(d.note)}</div>${d.status === 'undone' ? `<div class="gnote warn">أُلغي ${at(d.undo.at)}، ${esc(d.undo.by)}: ${nl(d.undo.why)}</div>` : `<div class="gnote ${syOf(d)[1]}"><b>${syOf(d)[0]}</b><br>${esc((d.sync || {}).why || '')}</div>`}<ol class="sv-tl">${(d.log || []).map((x) => `<li><b>${esc(x[1])}</b>${x[3] ? `<span>${esc(x[3])}</span>` : ''}<small>${at(x[0])}، ${esc(x[2])}</small></li>`).join('')}</ol>${d.status === 'active' && may(d.crn) ? `<div><button class="btn s" data-act="rn-undo" data-id="${esc(d.id)}">إلغاء القرار</button></div>` : ''}`;
+  ACT['rn-dec'] = (e) => { const d = (S.d ? S.d.decs : Object.values(A.raw.rein)).find((x) => x.id === e.dataset.id); if (!d) return; modal(`<div class="sv-m rn-m"><h2 style="margin:0">${esc(d.name)}</h2><div class="sub">${esc(d.tid)}، ${esc(d.course)}، ${esc(part(d.secKind))}، الشعبة ${esc(d.crn)}</div>${decHtml(d)}<div class="row"><button class="btn" data-act="modal-close">إغلاق النافذة</button></div></div>`); wide(); };
+  /* ---------- الاستثناء: متدرب واحد، بسبب وتأكيد ---------- */
+  ACT['rn-exc'] = (e) => { const r = rowOf(e.dataset.crn, e.dataset.id); if (!r || !may(r.crn)) return; S.x = { crn: r.crn, tid: r.tid };
+    modal(`<div class="sv-m rn-m"><h2 style="margin:0">إعادة من الحرمان باستثناء من المدرب</h2><div class="sv-g2"><section>${facts(r)}</section><section><div class="gnote warn"><b>الشروط التي لم يستوفها، ويشملها الاستثناء</b><ul>${r.unmet.map((u) => `<li>${esc(u.t)}</li>`).join('') || '<li>يحتاج إلى مراجعة يدوية</li>'}</ul></div>
+      <label>سبب الاستثناء (إلزامي)<select id="rnR"><option value="">اختر السبب</option>${S.d.reasons.map((x) => `<option>${esc(x)}</option>`).join('')}</select></label><label>التفاصيل<textarea id="rnD" rows="2" maxlength="1000" placeholder="إلزامية عند اختيار «سبب آخر»"></textarea></label><label>ملاحظة إضافية (اختيارية)<textarea id="rnN" rows="2" maxlength="500"></textarea></label></section></div>
+      <div class="gnote info">تصير حالته «معاد من الحرمان» في حاضر. لا يتغير الحضور ولا الدرجات، ولا تتغير حالته في رايات: تبقى «بانتظار المزامنة» حتى تُقرأ حالته الجديدة منها.</div>
+      <label class="ck"><input type="checkbox" id="rnK"><span>أؤكد بصفتي مدرب المقرر قراري بإعادة ${esc(r.name)} من الحرمان استثناءً من الشروط المذكورة.</span></label><div class="err" id="rnE" role="alert" hidden></div><div class="row"><button class="btn p" data-act="rn-exc-ok">اعتماد الاستثناء</button><button class="btn" data-act="modal-close">رجوع</button></div></div>`); wide(); };
+  document.addEventListener('change', (ev) => { const m = ev.target && ev.target.closest && ev.target.closest('.rn-m'), e = m && m.querySelector('#rnE'); if (e) e.hidden = true; });
+  const fail = (b, t) => { const e = document.getElementById('rnE'); e.hidden = false; e.textContent = t; b.disabled = false; };
+  const after = async (t) => { closeModal(); toast(t); ['rein', 'meta'].forEach((c) => { if (W.bump) W.bump(c); }); S.at = 0; await load(true); };
+  ACT['rn-exc-ok'] = async (b) => { const v = (i) => document.getElementById(i).value.trim(); b.disabled = true; if (!v('rnR')) return fail(b, 'اختر سبب الاستثناء.'); if (v('rnR') === 'سبب آخر' && v('rnD').length < 5) return fail(b, 'اكتب تفاصيل السبب.'); if (!document.getElementById('rnK').checked) return fail(b, 'أكّد قرارك قبل الاعتماد.');
+    try { const x = await RPC('rein_except', { p: { crn: S.x.crn, tid: S.x.tid, reason: v('rnR'), detail: v('rnD'), note: v('rnN'), ok: true } }); await after(`اعتُمد الاستثناء برقم ${x.id}.`); } catch (e) { fail(b, errMsg(e, 'تعذر الحفظ. لم يتغير شيء.')); } };
+  /* ---------- إعادة المستوفين: معاينة بالأسماء، ثم تأكيد ---------- */
+  ACT['rn-ok'] = () => { const L = pick(S.d.rows).filter((r) => r.cls === 'ok' && may(r.crn)); if (!L.length) { toast('لا مستوفين في التصفية الحالية.'); return; }
+    modal(`<div class="sv-m rn-m"><h2 style="margin:0">معاينة إعادة المستوفين</h2><div class="sub">أزل التحديد عمّن لا تريد إعادته الآن. يعيد الخادم فحص كل متدرب، وإن تغيّر استحقاق أحدهم لا يُنفَّذ شيء.</div><div class="tw"><table class="sv-t"><thead><tr><th></th><th>المتدرب</th><th>المقرر والشعبة</th><th>النهائي</th><th>رايات</th><th class="n">الغياب</th></tr></thead><tbody>${L.map((r) => `<tr><td class="rn-i"><input type="checkbox" class="rnP" checked data-crn="${esc(r.crn)}" data-id="${esc(r.tid)}" aria-label="${esc(r.name)}"></td><td class="nm"><b>${esc(r.name)}</b><small class="n">${esc(r.tid)}</small></td><td data-l="المقرر والشعبة">${esc(r.course)}، ${esc(part(r.kind))}، ${esc(r.crn)}</td><td data-l="النهائي">${esc(fin(r.final))}</td><td data-l="رايات">${esc(ray(r))}</td><td class="n" data-l="الغياب">${r.absent} من ${r.limit}</td></tr>`).join('')}</tbody></table></div><div class="err" id="rnE" role="alert" hidden></div><div class="row"><button class="btn p" data-act="rn-ok-go">تنفيذ الإعادة</button><button class="btn" data-act="modal-close">رجوع</button></div></div>`); wide(); };
+  ACT['rn-ok-go'] = async (b) => { const L = [...document.querySelectorAll('.rnP:checked')].map((x) => ({ crn: x.dataset.crn, tid: x.dataset.id })); b.disabled = true; if (!L.length) return fail(b, 'حدد متدرباً واحداً على الأقل.'); try { const x = await RPC('rein_rule', { p_rows: L }); await after(`أُعيد ${x.ids.length} من الحرمان، وسُجّلت الملاحظة.`); } catch (e) { fail(b, errMsg(e, 'تعذر التنفيذ. لم يتغير شيء.')); } };
+  ACT['rn-undo'] = (e) => { S.x = { id: e.dataset.id }; modal(`<div class="sv-m rn-m"><h2 style="margin:0">إلغاء قرار الإعادة</h2><p>يعود المتدرب إلى حالته السابقة، ويبقى القرار في السجل «ملغى».</p><label>سبب الإلغاء (إلزامي)<textarea id="rnW" rows="2" maxlength="500"></textarea></label><div class="err" id="rnE" role="alert" hidden></div><div class="row"><button class="btn bad" data-act="rn-undo-ok">تأكيد الإلغاء</button><button class="btn" data-act="modal-close">رجوع</button></div></div>`); };
+  ACT['rn-undo-ok'] = async (b) => { b.disabled = true; try { await RPC('rein_undo', { p_id: S.x.id, p_why: document.getElementById('rnW').value }); await after('أُلغي القرار.'); } catch (e) { fail(b, errMsg(e, 'تعذر الإلغاء.')); } };
+  ACT['rn-tab'] = (e) => { S.tab = e.dataset.k; render(true); }; ACT['rn-re'] = () => { S.err = ''; load(true); render(true); };
+  ACT['rn-k'] = (e) => { const v = e.dataset.v; S.f.sync = v === 'sdone' ? 'done' : v === 'sfail' ? 'fail' : ''; S.f.st = v === 'sdone' || v === 'sfail' ? '' : v; S.tab = 'rev'; render(true); };
+  CHG['rn-f'] = (el) => { S.f[el.dataset.k] = el.value; if (el.dataset.k === 'course') S.f.crn = ''; el.blur(); A.dirty = false; render(true); };
+  let qt = null; document.addEventListener('input', (ev) => { if (!ev.target || ev.target.id !== 'rnQ') return; S.f.q = ev.target.value; clearTimeout(qt); qt = setTimeout(() => { const p = (document.getElementById('rnQ') || {}).selectionStart; A.dirty = false; render(true); const n = document.getElementById('rnQ'); if (n) { n.focus({ preventScroll: true }); try { n.setSelectionRange(p, p); } catch (e) { /* */ } } }, 250); });
+  ACT['rn-xl'] = async () => {
+    try {
+      await loadXL(); const wb = new window.ExcelJS.Workbook(), add = (t, H0, L, w) => { const s = wb.addWorksheet(t, { views: [{ rightToLeft: true, state: 'frozen', ySplit: 1 }] }); s.addRow(H0); L.forEach((r) => s.addRow(r)); s.columns.forEach((c, i) => { c.width = w[i] || 14; }); const h = s.getRow(1); h.font = { bold: true, color: { argb: 'FFFFFFFF' } }; h.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0B3C6F' } }; s.autoFilter = { from: { row: 1, column: 1 }, to: { row: 1, column: H0.length } }; };
+      add('مراجعة الحالات', ['م', 'اسم المتدرب', 'الرقم التدريبي', 'المقرر', 'الشعبة', 'نوع التدريب', 'الاختبار النهائي', 'حالة رايات', 'عدد الغيابات', 'الحد المسموح', 'القرار', 'الشروط غير المستوفاة'], listR(S.d.rows).map((r, i) => [i + 1, r.name, r.tid, r.course, r.crn, part(r.kind), fin(r.final), ray(r), r.absent, r.limit, (r.cls === 'done' ? stateOf(r) : CLS[r.cls])[0], r.unmet.map((u) => u.t).join('، ')]), [5, 34, 14, 26, 10, 11, 20, 30, 12, 12, 32, 44]);
+      add('القرارات', ['رقم القرار', 'المتدرب', 'الرقم التدريبي', 'المقرر', 'الشعبة', 'النوع', 'الحالة السابقة', 'الحالة الجديدة', 'الغياب', 'الحد', 'رايات وقت القرار', 'النهائي', 'الملاحظة', 'السبب', 'التفاصيل', 'المدرب', 'الوقت', 'المزامنة'], S.d.decs.map((d) => [d.id, d.name, d.tid, d.course, d.crn, kindT(d)[0], d.prev, d.status === 'undone' ? d.prev : d.state, d.absent, d.limit, d.rayat.t || '', fin(d.final), d.note, d.reason, d.detail, d.trainerName, at(d.at), syOf(d)[0]]), [22, 32, 14, 24, 10, 20, 16, 18, 9, 9, 28, 20, 18, 34, 34, 24, 20, 24]);
+      await save(`إدارة المعادين من الحرمان - ${todayISO()}.xlsx`, new Blob([await wb.xlsx.writeBuffer()], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+    } catch (x) { toast(errMsg(x, 'تعذر التصدير.')); }
+  };
+  ['rn-open', 'rn-dec', 'rn-tab', 'rn-k', 'rn-re', 'rn-xl'].forEach((k) => VIEW_ACTS.add(k)); VIEW_CHG.add('rn-f');
+  NAV.forEach(([, L]) => { const i = L.findIndex((x) => x[0] === 'dreq'); if (i >= 0 && !L.some((x) => x[0] === 'rein')) L.splice(i + 1, 0, ['rein', 'إدارة المعادين من الحرمان']); });
+  HICON.rein = 'M4.500 12a7.500 7.500 0 117.500 7.500M4.500 12L2.500 9.500M4.500 12l2.500-2M9.500 12l2 2 3.500-4';
+  /* وصول مباشر من صفحة حالات الحرمان القائمة */
+  { const o = VIEWS.dreq; if (o) VIEWS.dreq = () => { const h = o(); return isViewer() || !live() ? h : h.replace(/(<div class="tiles">)/, '<div class="gnote info rn-go"><span>لإعادة متدرب من الحرمان وفق الشروط أو باستثناء منك، دون طلب منه:</span><button class="btn s" data-go="rein">إدارة المعادين من الحرمان</button></div>$1'); }; }
+  document.addEventListener('click', (ev) => { const b = ev.target.closest && ev.target.closest('[data-go="rein"]'); if (b) window.go('rein'); });
+  try { PCAP.push(['إدارة المعادين من الحرمان', [['إعادة المستوفين للشروط', 'شعبه وحده', 'شعبه وحده', '—', '—', '—'], ['الاستثناء من المدرب', 'شعبه وحده', 'شعبه وحده', '—', '—', '—'], ['مراجعة القرارات والاستثناءات وسجلها', 'كل الشعب', 'شعبه وحده', 'كل الشعب', '—', '—']].map((r) => r.slice(0, PROLE.length + 1))]); } catch (e) { /* */ }
+  window.HAADER_REIN = { S, load, stateOf, harvest };
+})();
+
+/* ====================================================================
    استثناء قبل الاختبار النهائي (الرمز «ث»)
    - المعيار والتطبيق على الخادم (supabase/19_exc.sql): المحروم بالغياب ونسبة غيابه 35% فأقل.
    - الأثر: «غ» → «ث» (حاضر في رايات عبر الجسر)، «سحب» → «أعيد من الحرمان»، والمتدرب بالأخضر الغامق.
@@ -12706,7 +12842,7 @@ if (document.getElementById('shell')) (() => {
   const GROUPS = [
     ['', ['home', 'inbox', 'find']],
     ['الحضور والغياب', ['roll', 'attdue', 'qr', 'excuses', 'alerts', 'insights', 'dash', 'sync']],
-    ['طلبات المتدربين', ['svc', 'dreq', 'exc']],
+    ['طلبات المتدربين', ['svc', 'dreq', 'rein', 'exc']],
     ['المتدربون والشعب', ['roster', 'secadmin', 'taccs', 'advq']],
     ['الاختبارات والدرجات', ['gdash', 'gresults', 'gsecs', 'gexams', 'gentry', 'gvis', 'greview', 'msync', 'gsched', 'gsync', 'greports', 'glog', 'gcfg']],
     ['الإرشاد والسلوك', ['bdash', 'binbox', 'bviol', 'bcases', 'bpeople', 'bforms', 'breports']],

@@ -1,4 +1,4 @@
-// اختبار المظهر المطوّر (v2): كل الواجهات تعمل بلا أخطاء ولا تمرير أفقي على الحاسب والآيباد والهاتف،
+// اختبار الهوية الجديدة (v3) والمظهرين السابقين: كل الواجهات تعمل بلا أخطاء ولا تمرير أفقي على الحاسب والآيباد والهاتف،
 // والشريط العلوي ونافذة الملف الشخصي تعمل، والرجوع إلى المظهر الكلاسيكي يعيد المظهر السابق ويُحفظ.
 const { chromium, devices } = require('playwright');
 const L = require('./lib');
@@ -16,7 +16,7 @@ const URL0 = 'http://127.0.0.1:8080/haader/?sb=' + encodeURIComponent(L.BASE);
   };
   for (const [name, o] of [['الحاسب', { viewport: { width: 1440, height: 900 } }], ['الآيباد', devices['iPad Pro 11']], ['الهاتف', devices['iPhone 13']]]) {
     const [c, p] = await open(o);
-    check(`${name}: المظهر المطوّر مفعّل افتراضياً`, await p.evaluate(() => document.documentElement.dataset.look) === 'v2');
+    check(`${name}: الهوية الجديدة مفعّلة افتراضياً`, await p.evaluate(() => document.documentElement.dataset.look) === 'v3');
     const views = await p.evaluate(() => [...document.querySelectorAll('#nav a[data-v]')].map((a) => a.dataset.v));
     const bad = [], wide = [];
     for (const v of views) {
@@ -42,14 +42,30 @@ const URL0 = 'http://127.0.0.1:8080/haader/?sb=' + encodeURIComponent(L.BASE);
       check('أزرار الملف الشخصي تنفّذ وظائفها الأصلية (كلمة المرور)', await p.evaluate(() => !document.getElementById('modal').hidden && document.getElementById('v2prof').hidden));
       await p.evaluate(() => closeModal());
       // الرجوع إلى المظهر الكلاسيكي
-      await p.click('#topbar [data-v2prof]'); await p.click('#v2prof [data-v2look]');
+      await p.click('#topbar [data-v2prof]'); await p.click('#v2prof [data-v3look="classic"]');
       const cl = await p.evaluate(() => ({ look: document.documentElement.dataset.look, top: getComputedStyle(document.getElementById('topbar')).display, ic: getComputedStyle(document.querySelector('.v2-ic') || document.body).display, rad: getComputedStyle(document.querySelector('.panel')).borderRadius }));
       check('المظهر الكلاسيكي: يختفي الشريط العلوي والأيقونات وتعود اللوحات كما كانت', cl.look === 'classic' && cl.top === 'none' && cl.ic === 'none' && cl.rad === '18px', cl);
       await p.reload(); await p.waitForFunction(() => typeof A !== 'undefined' && A.me && A.fresh, null, { timeout: 30000 });
       check('اختيار المظهر يُحفظ بعد إعادة التحميل', await p.evaluate(() => document.documentElement.dataset.look) === 'classic');
       check('زر الملف الشخصي متاح في المظهر الكلاسيكي لإعادة التفعيل', await p.evaluate(() => getComputedStyle(document.querySelector('#who .v2-av')).display !== 'none'));
-      await p.click('#who [data-v2prof]'); await p.click('#v2prof [data-v2look]');
+      await p.click('#who [data-v2prof]'); await p.click('#v2prof [data-v3look="v2"]');
       check('إعادة تفعيل المظهر المطوّر', await p.evaluate(() => document.documentElement.dataset.look) === 'v2');
+      check('المظهر السابق: الشريط العلوي ظاهر', await p.evaluate(() => getComputedStyle(document.getElementById('topbar')).display !== 'none' && getComputedStyle(document.querySelector('#topbar .v3-ib')).display === 'none'));
+      await p.keyboard.press('Escape'); await p.click('#topbar [data-v2prof]'); await p.click('#v2prof [data-v3look="v3"]'); check('العودة إلى الهوية الجديدة', await p.evaluate(() => document.documentElement.dataset.look) === 'v3');
+      await p.click('#v2prof [data-v3light="dark"]'); const dk = await p.evaluate(() => [document.documentElement.dataset.theme, getComputedStyle(document.body).backgroundColor]);
+      check('الوضع الليلي من الملف الشخصي', dk[0] === 'dark' && dk[1] === 'rgb(12, 18, 25)', dk);
+      await p.keyboard.press('Escape'); await p.click('#topbar [data-v3mode]'); check('زر الوضع في الشريط العلوي يعيد النهاري', await p.evaluate(() => document.documentElement.dataset.theme) === 'light');
+      check('قائمة اختيار الفصل تبقى بعد تبديل الوضع والمظهر', await p.evaluate(() => { const has = () => document.querySelectorAll('#topbar .tpk').length; const r = [has()]; HAADER_V2.setLook('v2'); document.querySelector('#topbar [data-v3mode]').click(); r.push(has()); document.querySelector('#topbar [data-v3mode]').click(); HAADER_V2.setLook('v3'); r.push(has()); return r.join(); }) === '1,1,1');
+      await p.evaluate(() => HAADER_V2.setMode('')); check('حسب الجهاز: تُزال السمة', await p.evaluate(() => !document.documentElement.hasAttribute('data-theme')));
+      await p.click('#topbar [data-v3go="find"]'); await p.waitForTimeout(200); check('زر البحث يفتح البحث الموحد', await p.evaluate(() => A.view) === 'find');
+      await p.click('#v3mini'); await p.waitForTimeout(350); check('طي القائمة الجانبية', await p.evaluate(() => Math.round(document.getElementById('side').getBoundingClientRect().width)) === 68); await p.evaluate(() => go('roll')); await p.waitForTimeout(200);
+      check('القائمة المطوية: أسماء الصفحات في التلميح', await p.evaluate(() => /التحضير/.test(document.querySelector('#nav a[data-v="roll"]').title))); await p.click('#v3mini'); await p.waitForTimeout(350); check('فتح القائمة', await p.evaluate(() => Math.round(document.getElementById('side').getBoundingClientRect().width)) === 248);
+    }
+    if (name !== 'الحاسب') {
+      const tb = await p.evaluate(() => [...document.querySelectorAll('#v3tabs button')].map((x) => x.textContent.trim())); check(`${name}: الشريط السفلي`, tb.length === 5 && /القائمة/.test(tb[4]), tb);
+      await p.click('#v3tabs [data-v3menu]'); await p.waitForTimeout(150); check(`${name}: القائمة الكاملة تفتح`, await p.evaluate(() => { const n = document.getElementById('nav'); return getComputedStyle(n).display === 'grid' && n.querySelectorAll('a').length > 20; }));
+      await p.click('#nav a[data-v="reports"]'); await p.waitForTimeout(250); check(`${name}: اختيار صفحة يغلق القائمة`, await p.evaluate(() => A.view === 'reports' && getComputedStyle(document.getElementById('nav')).display === 'none'));
+      await p.click('#v3tabs [data-v3go="roll"]'); await p.waitForTimeout(250); check(`${name}: الشريط السفلي ينقل`, await p.evaluate(() => A.view === 'roll' && document.querySelector('#v3tabs [aria-current]').dataset.v3go === 'roll'));
     }
     if (name === 'الهاتف') {
       await p.click('#who [data-v2prof]');

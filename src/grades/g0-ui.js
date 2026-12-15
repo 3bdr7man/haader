@@ -52,7 +52,7 @@ modal = function (html, opts) {
   /* النماذج الطويلة تُوزَّع على عمودين في النوافذ الواسعة */
   if (size !== 'sm' && !o.oneCol) w.querySelectorAll('.mbody form, .mbody>.stack').forEach((fm) => { const k = [...fm.children], lb = k.filter((c) => c.tagName === 'LABEL').length, fs = k.filter((c) => c.tagName === 'FIELDSET').length; if (lb >= 3 && lb + fs >= 4) fm.classList.add('grid2'); });
   const f = w.querySelector('.mbody input:not([type=hidden]):not([disabled]),.mbody textarea,.mbody select,.mbody button:not([disabled])') || w.querySelector('.mx');
-  if (f) setTimeout(() => { try { f.focus({ preventScroll: true }); if (f.select && f.tagName === 'INPUT' && f.type === 'text') f.select(); } catch (e) { /* لا يمنع الفتح */ } }, 20);
+  if (f) setTimeout(() => { try { if (w.contains(document.activeElement)) return; /* بدأ المستخدم بخانة أخرى */ f.focus({ preventScroll: true }); if (f.select && f.tagName === 'INPUT' && f.type === 'text') f.select(); } catch (e) { /* لا يمنع الفتح */ } }, 20);
   return w;
 };
 closeModal = function (quiet) {

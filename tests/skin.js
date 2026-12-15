@@ -11,7 +11,7 @@ const ok = (c, m) => { if (c) { pass++; console.log('  ✓ ' + m); } else { fail
   ok(/هوية المؤسسة العامة للتدريب/.test(await L.text(p)), 'شرح سبب اختيار الأزرق للهوية والأخضر للإنجاز');
   await p.evaluate(() => ACT.skin({ dataset: { v: 'haader' } }));
   await L.flush(p);
-  const v = await p.evaluate(() => ({ attr: document.documentElement.getAttribute('data-skin'), saved: A.raw.meta.settings.skin, pri: getComputedStyle(document.documentElement).getPropertyValue('--pri').trim(), teal: getComputedStyle(document.documentElement).getPropertyValue('--teal').trim(), nav: getComputedStyle(document.documentElement).getPropertyValue('--nav').trim() }));
+  const v = await p.evaluate(() => ({ attr: document.documentElement.getAttribute('data-skin'), saved: A.raw.meta.settings.skin3, old: A.raw.meta.settings.skin || '', pri: getComputedStyle(document.documentElement).getPropertyValue('--pri').trim(), teal: getComputedStyle(document.documentElement).getPropertyValue('--teal').trim(), nav: getComputedStyle(document.documentElement).getPropertyValue('--nav').trim() }));
   ok(v.attr === 'haader' && v.saved === 'haader', 'التبديل يُطبَّق ويُحفظ');
   ok(v.pri.toUpperCase() === '#0066CC', 'اللون الرئيسي أزرق الهوية: ' + v.pri);
   ok(v.teal.toUpperCase() === '#1B9E63', 'اللون المميّز أخضر الإنجاز: ' + v.teal);
@@ -20,7 +20,9 @@ const ok = (c, m) => { if (c) { pass++; console.log('  ✓ ' + m); } else { fail
   ok((await p.evaluate(() => document.querySelectorAll('#main .hcmd .tile.act').length)) === 10, 'لوحة القيادة تعمل بعد التبديل');
   await p.evaluate(() => ACT.skin({ dataset: { v: 'navy' } }));
   await L.flush(p);
-  ok((await p.evaluate(() => A.raw.meta.settings.skin)) === 'navy', 'الرجوع إلى أي سمة أخرى يعمل');
+  ok((await p.evaluate(() => A.raw.meta.settings.skin3)) === 'navy', 'الرجوع إلى أي سمة أخرى يعمل');
+  const k = await p.evaluate(() => { const S = A.raw.meta.settings, at = () => document.documentElement.getAttribute('data-skin'), r = []; S.skin = 'tvtc'; applySkin(); r.push(at()); HAADER_V2.setLook('v2'); r.push(at()); HAADER_V2.setLook('v3'); r.push(at()); r.push(S.skin); return r.join(); });
+  ok(k === 'navy,tvtc,navy,tvtc', 'السمة المختارة قبل الهوية الجديدة تبقى محفوظة للمظهر السابق ولا تغيّر ألوان الجديدة: ' + k);
   const errs = p.errs.filter((e) => !/ResizeObserver/.test(e));
   ok(!errs.length, 'لا أخطاء: ' + (errs[0] || '—'));
   await b.close();

@@ -5696,7 +5696,7 @@ function hCommand() {
   <div class="tiles kpi">
     ${hTile(k.urgent, 'يحتاج تدخلاً عاجلاً', 'مركز الإشعارات', 'inbox', k.urgent ? 'bad' : 'ok')}
     ${hTile(k.trainees, 'المتدربون', 'في شعبك', 'roll')}
-    ${hTile(k.rate === null ? null : k.rate + '%', 'حضور اليوم', `غياب ${k.abs} • تأخر ${k.late} • عذر ${k.exc}`, 'roll', k.rate !== null && k.rate < 85 ? 'warn' : 'ok')}
+    ${hTile(k.rate === null ? null : k.rate + '%', 'حضور الفصل', `غياب ${k.abs} • تأخر ${k.late} • عذر ${k.exc}`, 'roll', k.rate !== null && k.rate < 85 ? 'warn' : 'ok')}
     ${hTile(k.near, 'يفصلهم غياب واحد', 'عن الإنذار أو الحرمان', 'alerts', k.near ? 'warn' : '')}
     ${hTile(k.reached, 'بلغوا الحد', 'إنذار أو حرمان', 'alerts', k.reached ? 'bad' : '')}
     ${hTile(k.viol, 'مخالفات قيد المتابعة', 'الإرشاد والسلوك', 'bviol', k.viol ? 'warn' : '')}

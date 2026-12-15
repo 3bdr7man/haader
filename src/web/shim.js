@@ -93,7 +93,7 @@
      إلا سجل الدخول، فلا يُعدَّل فصل سابق ولا تختلط بياناته بالفصل الحالي. */
   const TV = (() => { const v = sstore.get('haader.termview'); return v && /^\d{4}-[123]$/.test(v) ? v : null; })();
   const TMETA = new Set(['calendar', 'excuses', 'reinstated', 'lectures', 'timeline', 'audit', 'rayat']);
-  const TCOLS = new Set(['sections', 'marks', 'notes', 'qrs', 'gsec', 'gmarks', 'gsnap', 'gops', 'gvis', 'dlist', 'dreq', 'exc', 'warnlog', 'glog', 'glogs']);
+  const TCOLS = new Set(['sections', 'marks', 'notes', 'qrs', 'gsec', 'gmarks', 'gsnap', 'gops', 'gvis', 'gsrc', 'dlist', 'dreq', 'exc', 'warnlog', 'glog', 'glogs']);
   const termCol = (col, id) => (col === 'meta' ? TMETA.has(id) : TCOLS.has(col) || /^glogs?\//.test(col));
   const RO_RPC = new Set(['login_salt', 'whoami', 'term_state', 'term_compare', 'term_log_list', 'term_compare2', 'term_dash', 'term_sections', 'term_search', 'term_fix', 'term_section_save', 'term_section_state', 'term_managers', 'grades_imports', 'msync_log', 'msync_run_get', 'att_alerts', 'att_log_list', 'ctl_config', 'email_check', 'advisor_lookup', 'pw_change_log']);
   const roErr = () => new HErr('أنت تستعرض فصلاً تدريبياً سابقاً للقراءة فقط. ارجع إلى الفصل الحالي لأي تعديل.', 403, 'read_only');

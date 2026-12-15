@@ -4566,7 +4566,7 @@ VIEWS.gsec = () => {
 /* مستويات الأداء: حدودها من إعدادات المنصة (gcfg/main ← set.lv)، عامة أو لمقرر بعينه. القيم أدناه للبدء حتى يحددها المسؤول */
 const LV0 = { a: 90, b: 75, c: 60, p: null };
 const LVN = [['متميز', '★'], ['مرتفع', '▲'], ['متوسط', '●'], ['يحتاج إلى تحسين', '▼']];
-const gLvSet = (code) => { const L = gSet().lv || {}, own = code ? L[code] : null, s = own || L['*'] || null; return Object.assign({}, LV0, s || {}, { own: !!own, set: !!s }); };
+const gLvSet = (code) => { const L = gSet().lv || {}, all = L['*'] || null, own = code ? L[code] : null, s = own || all; return Object.assign({}, LV0, s || {}, { p: own && own.p != null ? own.p : all && all.p != null ? all.p : null, own: !!own, set: !!s && s.a != null }); };
 const gLevel = (v, max, code) => { const s = gLvSet(code), r = Math.round((v / max) * 10000) / 100; return r >= s.a ? 0 : r >= s.b ? 1 : r >= s.c ? 2 : 3; };
 /* عرض الدرجة في الجداول: الخلية محايدة، وتحت الرقم شريط صغير بطول نسبته من الحد الأعلى ولون مستواه. لبوابة المتدرب لون واحد بلا تصنيف */
 const LVC = ['var(--lv1m,#2E9E6B)', 'var(--lv2m,#1C9AA6)', 'var(--lv3m,#E08A2E)', 'var(--lv4m,#D0655E)'];

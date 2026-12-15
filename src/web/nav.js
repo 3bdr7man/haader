@@ -12,7 +12,7 @@ if (document.getElementById('shell')) (() => {
     ['الحضور والغياب', ['roll', 'attdue', 'qr', 'excuses', 'alerts', 'insights', 'dash', 'sync']],
     ['طلبات رفع الحرمان والاستثناء', ['dreq', 'exc']],
     ['المتدربون والشعب', ['roster', 'secadmin', 'taccs', 'advq']],
-    ['الاختبارات والدرجات', ['gdash', 'gsecs', 'gexams', 'gentry', 'gvis', 'greview', 'msync', 'gsched', 'gsync', 'greports', 'glog', 'gcfg']],
+    ['الاختبارات والدرجات', ['gdash', 'gresults', 'gsecs', 'gexams', 'gentry', 'gvis', 'greview', 'msync', 'gsched', 'gsync', 'greports', 'glog', 'gcfg']],
     ['الإرشاد والسلوك', ['bdash', 'binbox', 'bviol', 'bcases', 'bpeople', 'bforms', 'breports']],
     ['التقارير والإحصائيات', ['rephub', 'reports', 'notice', 'tcompare']],
     ['إدارة الفصول التدريبية', ['terms', 'termdash', 'termsecs', 'calendar', 'termfind', 'termadmin']],

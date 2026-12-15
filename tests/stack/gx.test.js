@@ -259,8 +259,8 @@ wb.save(sys.argv[2])`, T2, F4b, el54[0], String(new54));
   // 8ج) تلوين الدرجات
   await entry(p, '63854');
   const tone = await p.evaluate(() => ({ lo: gTone(1, 10), hi: gTone(9, 10), mid: gTone(5, 10), none: gTone(null, 10), cells: [...document.querySelectorAll('#gBody td.gitc[style], #gBody .gin[style], #gBody td.gtot[style], #gBody td.gsumc[style]')].length, items: document.querySelectorAll('#gBody td.gitc').length, key: !!document.querySelector('.gtkey') }));
-  check('تلوين الدرجات: المنخفضة بالأحمر والمرتفعة بالأزرق، ومفتاح الألوان', /220,38,38/.test(tone.lo) && /37,99,235/.test(tone.hi) && tone.none === '' && tone.key, tone);
-  check('جدول الإدخال يعرض البنود التفصيلية ملوّنة', tone.items > 0 && tone.cells > 0, tone);
+  check('عرض الدرجات: شريط بطول النسبة ولون المستوى، ومفتاح الألوان', /--lv4m.* 10%/.test(tone.lo) && /--lv1m.* 90%/.test(tone.hi) && tone.none === '' && tone.key, tone);
+  check('جدول الإدخال يعرض البنود التفصيلية بأشرطتها', tone.items > 0 && tone.cells > 0, tone);
   const cf = JSON.parse(py(`
 import openpyxl, sys, json
 wb = openpyxl.load_workbook(sys.argv[1]); s = wb['63854']

@@ -485,9 +485,9 @@ if (document.getElementById('shell')) (() => {
     let h = baseEntry(), crn = '';
     h = h.replace(/<label class="btn s">استيراد الدرجات من Excel<input type="file" accept="\.xlsx" hidden data-change="g-xin" data-crn="(\d+)"><\/label>/, (m0, c) => { crn = c; return `<button class="btn s p" data-act="gx-tpl">تحميل نموذج إدخال الدرجات Excel</button>${allBtn()}<button class="btn s" data-act="gx-imp" data-crn="${c}">استيراد درجات Excel (خيارات)</button>`; });
     if (!crn) { const sec = A.gCrn && A.raw.gsec[A.gCrn]; if (sec && gList(sec.crn)) crn = sec.crn; }
-    /* توزيع درجات المقرر (المعتمد وبنود أعمال السنة) فوق جدول المتدربين */
+    /* توزيع درجات المقرر (المعتمد وبنود أعمال السنة) بعد جدول المتدربين: الجدول أولاً */
     const dsec = crn && A.raw.gsec[crn];
-    if (dsec) h = h.replace('<section class="panel"><div class="row between"><h2 style="margin:0">جدول المتدربين', (m0) => distPanel(dsec) + m0);
+    if (dsec) h += distPanel(dsec);
     if (crn && (gMay(crn) || isAdmin() || isHead())) { h += `<section class="panel" id="gxHist" data-crn="${crn}"><div class="row between"><h2 style="margin:0">سجل استيراد الدرجات — الشعبة ${crn}</h2><span class="sub">كل عملية بقيمها القديمة والجديدة، ويمكن التراجع عنها ما لم تُعدَّل الدرجات بعدها.</span></div><div class="gxh-body">${histHtml(crn)}</div></section>`; setTimeout(() => loadHist(crn), 0); }
     return h;
   };

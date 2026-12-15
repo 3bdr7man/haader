@@ -233,7 +233,31 @@ if (document.getElementById('shell') && !window.HAADER_WEB) (() => {
     sync_end: "sync_end(a->>'p_id', a->>'p_status', (a->>'p_n')::int, a->>'p_detail')",
     taqni_links: "taqni_links()",
     taqni_link_set: "taqni_link_set(a->>'p_crn', coalesce(a->'p_patch', '{}'::jsonb), a->>'p_reason')",
-    claude_tool: "claude_tool(a->>'p_tool', coalesce(a->'p_args', '{}'::jsonb))"
+    claude_tool: "claude_tool(a->>'p_tool', coalesce(a->'p_args', '{}'::jsonb))",
+    term_state: "term_state()",
+    term_dash: "term_dash(a->>'p_term')",
+    term_sections: "term_sections(a->>'p_term')",
+    term_search: "term_search(a->>'p_q', a->>'p_term')",
+    term_compare2: "term_compare2(coalesce(case when jsonb_typeof(a->'p_terms') = 'array' then array(select jsonb_array_elements_text(a->'p_terms')) end, '{}'), coalesce((case when jsonb_typeof(a->'p_years') = 'array' then array(select jsonb_array_elements_text(a->'p_years')) end)::int[], '{}'))",
+    term_log_list: "coalesce((select jsonb_agg(to_jsonb(l)) from term_log_list(coalesce((a->>'p_limit')::int, 200)) l), '[]'::jsonb)",
+    term_year_add: "term_year_add((a->>'p_year')::int)",
+    term_summer_add: "term_summer_add((a->>'p_year')::int)",
+    term_save: "term_save(a->>'p_term', coalesce(a->'p', '{}'::jsonb))",
+    term_section_save: "term_section_save(a->>'p_term', coalesce(a->'p', '{}'::jsonb))",
+    term_section_state: "term_section_state(a->>'p_term', a->>'p_crn', a->>'p_state')",
+    term_managers: "term_managers()",
+    term_manager_set: "term_manager_set(a->>'p_legacy', (a->>'p_on')::boolean)",
+    backup_list: "backup_list(60)",
+    backup_now: "backup_now(a->>'p_note')",
+    backup_verify: "backup_verify((a->>'p_id')::bigint)",
+    msync_overview: "msync_overview()",
+    msync_load: "msync_load(a->'p_pkg')",
+    msync_target: "msync_target(a->>'p_exam', a->>'p_comp', a->>'p_item', coalesce((a->>'p_step')::numeric, 0.01))",
+    msync_plan: "msync_plan(a->>'p_exam', a->>'p_crn')",
+    msync_exec: "msync_exec(a->>'p_id', a->>'p_exam', a->>'p_crn', coalesce(a->>'p_over', 'none'), case when jsonb_typeof(a->'p_only') = 'array' then array(select jsonb_array_elements_text(a->'p_only')) end, a->>'p_batch', a->>'p_parent')",
+    msync_verify: "msync_verify(a->>'p_id')",
+    msync_log: "msync_log(coalesce(a->'p', '{}'::jsonb))",
+    msync_run_get: "msync_run_get(a->>'p_id')"
   };
   async function rpc(fn, args) {
     if (!RPC[fn]) throw new Error('عملية غير معروفة.');

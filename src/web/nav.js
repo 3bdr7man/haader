@@ -12,10 +12,10 @@ if (document.getElementById('shell')) (() => {
     ['الحضور والغياب', ['roll', 'qr', 'excuses', 'alerts', 'insights', 'dash', 'sync']],
     ['طلبات رفع الحرمان والاستثناء', ['dreq', 'exc']],
     ['المتدربون والشعب', ['roster', 'secadmin', 'taccs', 'advq']],
-    ['الاختبارات والدرجات', ['gdash', 'gsecs', 'gexams', 'gentry', 'gvis', 'greview', 'gsched', 'gsync', 'greports', 'glog', 'gcfg']],
+    ['الاختبارات والدرجات', ['gdash', 'gsecs', 'gexams', 'gentry', 'gvis', 'greview', 'msync', 'gsched', 'gsync', 'greports', 'glog', 'gcfg']],
     ['الإرشاد والسلوك', ['bdash', 'binbox', 'bviol', 'bcases', 'bpeople', 'bforms', 'breports']],
     ['التقارير والإحصائيات', ['rephub', 'reports', 'notice', 'tcompare']],
-    ['الفصول والأعوام التدريبية', ['terms', 'calendar', 'termadmin']],
+    ['إدارة الفصول التدريبية', ['terms', 'termdash', 'termsecs', 'calendar', 'termfind', 'termadmin']],
     ['الإعدادات وإدارة المنصة', ['users', 'pwreq', 'logins', 'org', 'prefs', 'theme', 'ctlops', 'ctlsync', 'taqni', 'log', 'devcenter']],
     ['المساعدة', ['guide', 'perms']],
   ];
@@ -46,6 +46,10 @@ if (document.getElementById('shell')) (() => {
     gvis: 'M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12zm9.5 2.8a2.8 2.8 0 100-5.6 2.8 2.8 0 000 5.6z',
     terms: 'M4 6.5h16v13H4zM4 11h16M8.5 3.5v4M15.5 3.5v4M8 14.5h3M13 14.5h3M8 17h3',
     termadmin: 'M4 6.5h16v6M4 6.5v13h8M4 11h16M8.5 3.5v4M15.5 3.5v4M17.5 20.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM17.5 14v1.5m0 5V22m-3.5-4h1.5m4 0H21',
+    termdash: 'M4 20V12m5 8V6m5 14v-9m5 9V4M3 20.5h18',
+    termsecs: 'M4 5h16v5H4zM4 14h7v5H4zM14.5 14H20v5h-5.5z',
+    termfind: 'M4 5h16v4H4zM5 9v10h7M9.5 12.5h3M16.5 19a3 3 0 100-6 3 3 0 000 6zm2.2-.8L21 20.5',
+    msync: 'M4 8h11l-3-3M20 16H9l3 3M4 12h3M17 12h3',
     tcompare: 'M4 20V10m4 10V6m4 14v-6m4 6V8m4 12v-9',
   }).filter(([k]) => !HICON[k])));
 

@@ -39,7 +39,7 @@ rep("const isAdmin = () => !!(A.me && A.me.role === 'admin');", "const isAdmin =
 rep("if (!A.me || A.me.role === 'admin' || A.me.role === 'viewer'", "if (!A.me || (A.me.role === 'admin' && !A.asTrainer) || A.me.role === 'viewer'")
 
 rep('</style>\n<div id="gate"', '\n' + web('shared.css') + '\n' + web('grades.css') + '\n' + web('theme-v2.css') + '\n' + web('dreq.css') + '</style>\n<div id="gate"')
-post = web('shared.js') + '\n' + web('portal.js') + '\n' + web('timeline.js') + '\n' + web('advisor.js') + '\n' + web('mirror.js') + '\n' + web('grades-web.js') + '\n' + web('grades-xl.js') + '\n' + web('gvis.js') + '\n' + web('roster.js') + '\n' + web('ctl.js') + '\n' + web('dreq.js') + '\n' + web('exc.js') + '\n' + web('theme-v2.js')
+post = web('shared.js') + '\n' + web('portal.js') + '\n' + web('timeline.js') + '\n' + web('advisor.js') + '\n' + web('mirror.js') + '\n' + web('grades-web.js') + '\n' + web('grades-xl.js') + '\n' + web('gvis.js') + '\n' + web('roster.js') + '\n' + web('ctl.js') + '\n' + web('dreq.js') + '\n' + web('exc.js') + '\n' + web('terms.js') + '\n' + web('msync.js') + '\n' + web('theme-v2.js')
 assert '</script' not in post
 rep('\nboot();\n', '\n' + post + '\nboot();\n')
 
@@ -77,4 +77,10 @@ for k, m in enumerate(re.finditer(r'<script(?![^>]*type="text/plain")[^>]*>(.*?)
         bad += 1
         print('syntax error in script', k, r.stderr[:400])
 print('artifact:', out / 'index.html', f'{len(s.encode()):,} bytes', 'syntax: ' + ('ok' if not bad else 'FAILED'))
+# نسخة النشر: الصفحة نفسها في مستند HTML كامل (يلزم عند النشر من ملف)
+_head = '<!DOCTYPE html>\n<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>\n'
+_meta = '<meta name="claude:search" content="منصة حاضر: نسخة للاطلاع من منصة تحضير المتدربين والدرجات والإرشاد بالكلية التقنية ببيشة. بعد تسجيل الدخول تعرض الشعب والتحضير والدرجات والفصول التدريبية.">'
+_t1 = '<title>منصة حاضر</title>'
+assert s.startswith(_t1)
+(out / 'publish.html').write_text(_head + s.replace(_t1, _t1 + '\n' + _meta, 1) + '\n</body></html>', encoding='utf8')
 sys.exit(1 if bad else 0)

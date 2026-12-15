@@ -17,7 +17,7 @@ if (document.getElementById('shell')) (() => {
   const DEF = { v: 0, mode: 'public', channel: 'both', claude: true, msg: '', svc: {}, taqni: false };
   const C = { cfg: Object.assign({}, DEF), at: 0, loading: null, ov: null, links: null, showAll: false, tq: null, ctx: null };
   try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.cfg) { C.cfg = Object.assign({}, DEF, s.cfg); } } catch (e) { /* */ }
-  const SYS = { rayat: 'رايات', taqni: 'تقني' };
+  const SYS = { rayat: 'رايات', taqni: 'تقني', masar: 'مسار' };
   const MODES = { public: ['ok', 'التشغيل العام'], maintenance: ['warn', 'وضع الصيانة'], closed: ['bad', 'إيقاف الوصول العام'] };
   const CHANNELS = { both: 'من القناتين (الموقع وتقني)', taqni: 'من داخل تقني فقط', web: 'من الموقع الخارجي فقط' };
 

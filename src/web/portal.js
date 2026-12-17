@@ -172,15 +172,16 @@ if (document.getElementById('shell')) (() => {
         <div class="tp-bar" role="img" aria-label="الغياب ${r.st.absent} من حد الحرمان ${r.dep}"><i style="width:${Math.min(100, (r.st.absent / Math.max(1, r.dep)) * 100)}%" class="${r.status[1]}"></i><em style="inset-inline-start:${(r.warn / Math.max(1, r.dep)) * 100}%"></em></div>
         <p class="sub">حد الإنذار ${r.warn} وحد الحرمان ${r.dep} محاضرات غياب. ${r.st.withdrawn ? '' : `يبقى ${typeof r.st.leftWarn === 'number' ? r.st.leftWarn + ' قبل الإنذار و' : ''}${typeof r.st.leftDep === 'number' ? r.st.leftDep + ' قبل الحرمان' : 'بلغت حد الحرمان'}.`}${r.st.lateAbs ? ` التأخير أكثر من ${P.m.s.lateLimit} دقيقة يُحتسب غياباً (${r.st.lateAbs}).` : ''}</p>
         <details><summary>سجل الحضور (${r.log.length} محاضرة)</summary>${r.log.length ? `<div class="tw"><table><thead><tr><th>التاريخ</th><th>اليوم</th><th>الحالة</th>${window.HAADER_SVC ? '<th><span class="sv-sr">إجراء</span></th>' : ''}</tr></thead><tbody>${r.log.slice().reverse().map((x) => `<tr><td class="n">${esc(x.d)}</td><td>${esc((x.cal && x.cal.day) || '')}</td><td><span class="chip ${codeTone(x.c)}">${esc(codeText(x.c))}</span></td>${window.HAADER_SVC ? `<td>${window.HAADER_SVC.objBtn(r.sec.crn, x.d, x.c)}</td>` : ''}</tr>`).join('')}</tbody></table></div>` : '<p class="sub">لم يُسجَّل شيء بعد.</p>'}</details></section>`).join('') : '<section class="tp-card"><h2>لا مقررات</h2><p class="sub">لا تظهر لك شعب في المنصة بعد. راجع مدرب المقرر.</p></section>'}
+      ${!P.pv && window.HAADER_PW ? window.HAADER_PW.card() : ''}
       <section class="tp-card"><h2>تسجيل الحضور بـQR</h2><p class="sub">امسح الرمز المعروض في القاعة بكاميرا الجوال، فيفتح هذه الصفحة ويُسجَّل حضورك مباشرة. الرمز يتجدد كل نصف دقيقة، فلا تنفع صورته خارج القاعة.</p></section>` : ''}
     </main>
     <footer class="tp-foot">${ORG} — ${COLLEGE}</footer>`;
   }
   function pwBox(force) {
     const w = document.createElement('div'); w.className = 'tp-modal'; w.dir = 'rtl';
-    w.innerHTML = `<form class="tp-card stack" data-tpf="pw"><h2>${force ? 'غيّر كلمة المرور المؤقتة' : 'تغيير كلمة المرور'}</h2>${force ? '<p class="sub">استلمت كلمة مرور مؤقتة من مدرب المقرر. اختر كلمة مرور خاصة بك.</p>' : ''}
+    w.innerHTML = `<form class="tp-card stack" data-tpf="pw"><h2>${force ? 'غيّر كلمة المرور المؤقتة' : 'تغيير كلمة المرور'}</h2>${force ? '<p class="sub">دخلت بكلمة مرور مؤقتة. اختر كلمة مرور خاصة بك لتكمل الدخول.</p>' : ''}
       <label>كلمة المرور الجديدة<input type="password" id="tpN" dir="ltr" minlength="8" autocomplete="new-password" required></label><label>تأكيدها<input type="password" id="tpR" dir="ltr" minlength="8" autocomplete="new-password" required></label>
-      <div class="err" id="tpE" hidden></div><div class="row"><button class="btn p" type="submit">حفظ</button><button class="btn" type="button" data-tp="close">${force ? 'لاحقاً' : 'إلغاء'}</button></div></form>`;
+      <div class="err" id="tpE" hidden></div><div class="row"><button class="btn p" type="submit">حفظ</button><button class="btn" type="button" data-tp="${force ? 'out' : 'close'}">${force ? 'خروج' : 'إلغاء'}</button></div></form>`;
     document.body.appendChild(w); setTimeout(() => $('#tpN').focus(), 30);
   }
   document.addEventListener('click', async (ev) => {

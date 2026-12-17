@@ -1,0 +1,11 @@
+/* ---------- استعادة الحسابات ومساعدة الدخول ---------- */
+.ac-ks .sv-k.on{border-color:var(--blue,#0066CC);box-shadow:inset 0 0 0 1px var(--blue,#0066CC)}.ac-ks .sv-k small{font-size:12.500px;color:var(--ink2)}
+.ac-c input{width:20px;height:20px}
+.ac-t small,.ac-b small{display:block;font-size:12.500px;color:var(--ink2)}.ac-id{text-align:right}.ac-t th,.ac-t td{padding-inline:8px}.ac-t .nm{min-width:150px}.ac-t .nm .chip{margin-top:4px}.ac-a{white-space:nowrap;text-align:end}.ac-c{width:34px}.ac-c input{width:20px;height:20px}.ac-ok{color:var(--ok,#14532D);font-weight:700}
+.ac-r small{display:block;font-size:13px;color:var(--ink2)}.ac-r{padding:6px 0}.ac-pw{display:inline-block;margin-inline-start:8px;font-family:ui-monospace,Consolas,monospace;font-size:16px}
+#modal .sv-dl dd small{display:block;font-size:12.500px;color:var(--ink2)}#modal .sv-m select,#modal .sv-m input[type=text]{width:100%;min-height:42px;box-sizing:border-box}#modal [hidden]{display:none!important}
+.pwcode{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;padding:12px;margin:10px 0;border:1px dashed var(--line,#B9C7D8);border-radius:12px}.pwcode b{font-family:ui-monospace,Consolas,monospace;font-size:21px;letter-spacing:1px;user-select:all}.pwcode.big b{font-size:clamp(17px,5vw,25px);overflow-wrap:anywhere;text-align:center}
+.pwl{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}.pwl .linkbtn{min-height:32px;font-size:14px}
+.pwh{display:grid;gap:8px;margin:10px 0}.pwh button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:1px;padding:11px 14px;min-height:48px;align-content:center;border:1px solid var(--line,#C9D4E0);border-radius:12px}.pwh button:hover{border-color:var(--blue,#0066CC)}.pwh button:focus-visible{outline:3px solid var(--blue,#0066CC);outline-offset:2px}.pwh b{font-size:15px}.pwh small{font-size:13px;opacity:.85}
+.pwhl{margin:8px 0 14px;padding-inline-start:20px;display:grid;gap:6px;font-size:15px;line-height:1.700}
+@media (max-width:900px){.ac-t td.ac-c:empty{display:none!important}#main .ac-t td.ac-a{justify-content:stretch}.ac-t .ac-a .btn{flex:1;min-height:42px}.ac-t td>div,.ac-b td>div{text-align:end;min-width:0}.ac-t td.nm>div,.ac-b td.nm>div{text-align:start}}

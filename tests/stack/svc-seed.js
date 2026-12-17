@@ -8,7 +8,7 @@ const NM = ['', 'خالد محمد التجريبي', 'سعد علي التجر�
 const DAYS = ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];   // الرقم التسلسلي % 7
 const ITEMS = [{ n: 'الواجبات', max: 6 }, { n: 'المشاركة', max: 4 }, { n: 'الشهري 1', max: 10 }, { n: 'الشهري 2', max: 10 }];
 function seed() {
-  sql(`truncate doc, doc_term, credential, trainee_account, trainee, audit, dreq_file, svc_msg, svc_conv, svc_block, svc_notif, grade_import cascade; delete from app_user; delete from auth.users; update term set status = 'future', starts = null, ends = null, starts_h = null, ends_h = null, open_early = false; update term set status = 'active' where id = '1448-1'`);
+  sql(`truncate pw_reset, trainee_recovery, doc, doc_term, credential, trainee_account, trainee, audit, dreq_file, svc_msg, svc_conv, svc_block, svc_notif, grade_import cascade; delete from app_user; delete from auth.users; update term set status = 'future', starts = null, ends = null, starts_h = null, ends_h = null, open_early = false; update term set status = 'active' where id = '1448-1'`);
   const T = +sql(`select dreq_today_serial()`), CAL = [], H = {};
   for (let i = 0; i < 75; i++) { const s = T - 50 + i, h = `${String((i % 30) + 1).padStart(2, '0')}/${String(5 + Math.floor(i / 30)).padStart(2, '0')}/1448`, off = s % 7 === 6 || s % 7 === 0; CAL.push([s, h, DAYS[s % 7], `الأسبوع ${Math.floor(i / 7) + 1}`, off ? 'عطلة نهاية الأسبوع' : '', off ? 'لا' : 'نعم']); H[s] = h; }
   const tr = CAL.filter((r) => r[5] === 'نعم'), past = tr.filter((r) => r[0] < T).slice(-9), fut = tr.filter((r) => r[0] > T).slice(0, 5), off = CAL.filter((r) => r[0] > T && r[5] === 'لا')[0];

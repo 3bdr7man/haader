@@ -262,7 +262,15 @@ if (document.getElementById('shell') && !window.HAADER_WEB) (() => {
     att_seen: "att_seen(array(select jsonb_array_elements_text(a->'p_keys')))",
     att_save: "att_save(a->>'p_id', a->>'p_crn', a->>'p_date', a->'p_set', a->>'p_kind', coalesce((a->>'p_over')::boolean, false), coalesce(a->'p_seen', '{}'::jsonb))",
     att_verify: "att_verify(a->>'p_id')",
-    att_log_list: "att_log_list(coalesce(a->'p', '{}'::jsonb))"
+    att_log_list: "att_log_list(coalesce(a->'p', '{}'::jsonb))",
+    acct_board: "acct_board(coalesce((a->>'p_mine')::boolean, false))",
+    acct_find: "acct_find(a->>'p_q', a->>'p_f', coalesce((a->>'p_mine')::boolean, false))",
+    acct_cards: "acct_cards(array(select jsonb_array_elements_text(a->'p_ids')))",
+    acct_open: "to_jsonb(acct_open(a->>'p_id', a->>'p_issue', a->>'p_note'))",
+    acct_link: "acct_link((a->>'p_req')::bigint, a->>'p_how', (a->>'p_hours')::int)",
+    acct_temp: "acct_temp((a->>'p_req')::bigint, a->>'p_how', a->>'p_salt', (a->>'p_iter')::int, a->>'p_hash', (a->>'p_hours')::int)",
+    acct_close: "acct_close((a->>'p_req')::bigint, a->>'p_action')",
+    acct_log: "acct_log(coalesce((a->>'p_limit')::int, 300))"
   };
   async function rpc(fn, args) {
     if (!RPC[fn]) throw new Error('عملية غير معروفة.');

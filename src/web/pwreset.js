@@ -1,12 +1,12 @@
 /* ====================================================================
    «نسيت كلمة المرور؟» (نسخة الويب: الدخول وكلمات المرور فيها وحدها)
    - صفحة الدخول: طلب باسم المستخدم أو الرقم التدريبي أو البريد المرتبط بالحساب. الرد واحد دائماً
-     فلا يُكشف هل الحساب مسجل. يصل الطلب إلى مسؤول المنصة.
-   - مسؤول المنصة: نافذة «طلبات كلمة المرور» بوقت الطلب والإجراء المتخذ ومنفّذه. المعالجة برابط
-     إعادة تعيين لمرة واحدة محدود المدة يُرسل إلى بريد صاحب الحساب (لا كلمة مرور في أي رسالة)،
-     أو بإغلاق الطلب بالإجراء المتخذ.
+     فلا يُكشف هل الحساب مسجل. يصل الطلب إلى المدرب ومسؤول المنصة.
+   - «مساعدة في الدخول»: يختار المتدرب مشكلته فيُوجَّه إلى حلها، أو يستعيد حسابه برمز الاستعادة،
+     أو يرسل طلباً ويتابعه برقم المتابعة.
+   - المعالجة في «استعادة الحسابات» (src/web/acct.js).
    - صاحب الرابط: يعيّن كلمة مرور جديدة بنفسه؛ تصل إلى الخادم بصمة PBKDF2 لا الكلمة.
-   الخادم: supabase/11_pw_reset.sql
+   الخادم: supabase/11_pw_reset.sql و29_acct.sql
    ==================================================================== */
 if (document.getElementById('shell') && window.HAADER_WEB) (() => {
   const W = window.HAADER_WEB;
@@ -20,17 +20,44 @@ if (document.getElementById('shell') && window.HAADER_WEB) (() => {
   const back = '<p class="sub gatehelp"><button type="button" class="linkbtn" data-act="pw-back">العودة إلى تسجيل الدخول</button></p>';
   const tm = (iso) => { try { return new Date(iso).toLocaleString('ar-SA-u-nu-latn-ca-gregory', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Riyadh' }); } catch (e) { return String(iso || ''); } };
 
+  /* مشكلات الدخول: العنوان، الشرح المختصر، الخطوات، هل ينفع رمز الاستعادة */
+  const ISS = {
+    forgot: ['نسيت كلمة المرور', 'ولا أذكر ما اخترته', ['إن كنت أنشأت «رمز استعادة» من بوابتك فاستخدمه الآن، وعيّن كلمة جديدة فوراً دون انتظار.', 'إن لم يكن لديك رمز فأرسل طلباً، ويعالجه مدربك.'], true],
+    wrong: ['أكتب كلمة المرور ولا يقبلها', 'تظهر: اسم المستخدم أو كلمة المرور غير صحيحة', ['اسم المستخدم هو رقمك التدريبي (9 أرقام) بلا مسافات.', 'حوّل لوحة المفاتيح إلى الإنجليزية، وانتبه للأحرف الكبيرة والصغيرة.', 'كلمة مرور حاضر مستقلة عن كلمة مرور «مسار» و«تقني».', 'إن غيّرت الكلمة المؤقتة عند أول دخول فاستخدم الكلمة التي اخترتها أنت.'], true],
+    temp: ['الكلمة المؤقتة لا تعمل', 'سلّمني المدرب كلمة ولم أستطع الدخول بها', ['للكلمة المؤقتة مدة محددة، وبعدها تتوقف. اطلب كلمة جديدة.', 'إن صدرت لك أكثر من كلمة فالأخيرة وحدها تعمل.', 'انسخها كما هي مع الشرطة بين الجزأين.'], false],
+    noacct: ['لم أستلم كلمة مرور', 'لم أدخل المنصة من قبل', ['أرسل طلباً برقمك التدريبي، فيُصدر لك مدربك بيانات الدخول ويسلمها لك مباشرة.'], false],
+    link: ['رابط الاستعادة لا يعمل أو لم يصلني', 'انتهت صلاحيته أو استُخدم', ['ابحث عن الرسالة في بريدك التدريبي (الرقم التدريبي@tvtc.edu.sa)، وفي مجلد البريد غير الهام.', 'الرابط يعمل مرة واحدة ولمدة محددة، والرابط الأحدث يُلغي ما قبله.', 'إن انتهى فأرسل طلباً جديداً.'], false],
+    disabled: ['تظهر رسالة أن الحساب معطّل', '', ['تعطيل الحساب وتفعيله من مسؤول المنصة. أرسل طلباً ليراجع حالتك.'], false],
+  };
+  const codeFmt = (v) => String(v || '').toUpperCase().replace(/[٠-٩]/g, (c) => '٠١٢٣٤٥٦٧٨٩'.indexOf(c));
+  const TR = { new: ['وصل طلبك', 'لم يبدأ العمل عليه بعد. أعد المتابعة لاحقاً.'], work: ['طلبك قيد المعالجة', ''], stuck: ['انتهت المدة دون إكمال', 'انتهت صلاحية الرابط أو الكلمة المؤقتة قبل استخدامها. أرسل طلباً جديداً.'], done: ['اكتمل طلبك', 'عُيّنت كلمة مرور جديدة لحسابك. سجّل الدخول بها.'], closed: ['أُغلق الطلب', 'أغلقه المدرب أو مسؤول المنصة. إن بقيت المشكلة فراجع مدربك أو أرسل طلباً جديداً.'] };
+  function trackMsg(t) {
+    const x = TR[t.st] || TR.new; let d = x[1];
+    if (t.st === 'work') d = t.method === 'link' ? `أُنشئ لك رابط استعادة يُرسل إلى بريدك التدريبي، وهو صالح حتى ${tm(t.exp)}. تحقق من البريد غير الهام أيضاً.` : t.method === 'temp' ? `صدرت لك كلمة مرور مؤقتة صالحة حتى ${tm(t.exp)}. استلمها من مدربك مباشرة.` : 'تحقق المدرب من طلبك ويجري إكماله.';
+    return `<div class="${t.st === 'stuck' ? 'err' : 'okbox'}" role="status"><b>${x[0]}</b><br>${esc(d)}</div>`;
+  }
   function gate() {
+    if (F.mode === 'help') {
+      const it = ISS[F.iss];
+      if (!it) return { key: 'pw-help', inner: `<h2>مساعدة في الدخول</h2><p class="sub">اختر ما يواجهك.</p><div class="pwh">${Object.entries(ISS).map(([k, x]) => `<button type="button" data-act="pw-iss" data-k="${k}"><b>${x[0]}</b>${x[1] ? `<small>${x[1]}</small>` : ''}</button>`).join('')}</div><p class="sub gatehelp"><button type="button" class="linkbtn" data-act="pw-track">متابعة طلب سابق</button></p>${back}` };
+      return { key: 'pw-help-' + F.iss, inner: `<h2>${it[0]}</h2><ul class="pwhl">${it[2].map((x) => `<li>${esc(x)}</li>`).join('')}</ul><div class="stack">${it[3] ? '<button type="button" class="btn p" data-act="pw-recover">لدي رمز استعادة</button>' : ''}<button type="button" class="btn ${it[3] ? '' : 'p'}" data-act="pw-ask">إرسال طلب</button></div><p class="sub gatehelp"><button type="button" class="linkbtn" data-act="pw-help">مشكلة أخرى</button></p>${back}` };
+    }
+    if (F.mode === 'recover') return { key: 'pw-rec' + (F.busy ? 'b' : '') + (F.err ? 'e' + F.err.length : ''), inner: `<h2>الاستعادة برمزك</h2><p class="sub">الرمز الذي أنشأته من بوابتك: 20 حرفاً ورقماً.</p><form class="stack" data-pwrc novalidate><label>الرقم التدريبي<input type="text" id="rcU" dir="ltr" inputmode="numeric" autocomplete="username" maxlength="40" value="${esc(F.v || '')}"></label><label>رمز الاستعادة<input type="text" id="rcC" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX" value="${esc(F.c || '')}"></label>
+        <div id="rcE" class="err" role="alert" ${F.err ? '' : 'hidden'}>${esc(F.err)}</div><button class="btn p" type="submit" ${F.busy ? 'disabled' : ''}>${F.busy ? 'جارٍ التحقق…' : 'متابعة'}</button></form><p class="sub gatehelp"><button type="button" class="linkbtn" data-act="pw-ask">ليس لدي رمز: إرسال طلب</button></p>${back}` };
+    if (F.mode === 'track') return { key: 'pw-track' + (F.busy ? 'b' : '') + (F.err ? 'e' + F.err.length : '') + (F.tr ? F.tr.st + (F.tn || 0) : ''), inner: `<h2>متابعة الطلب</h2><form class="stack" data-pwtr novalidate><label>رقم المتابعة<input type="text" id="trC" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="XXXX-XXXX" value="${esc(F.c || '')}"></label>
+        <div id="trE" class="err" role="alert" ${F.err ? '' : 'hidden'}>${esc(F.err)}</div>${F.tr ? trackMsg(F.tr) : ''}<button class="btn p" type="submit" ${F.busy ? 'disabled' : ''}>${F.busy ? 'جارٍ البحث…' : 'عرض الحالة'}</button></form>${F.tr && (F.tr.st === 'stuck' || F.tr.st === 'closed') ? '<p class="sub gatehelp"><button type="button" class="linkbtn" data-act="pw-ask">إرسال طلب جديد</button></p>' : ''}${back}` };
     if (F.mode === 'forgot') {
       const as = F.as || 'trainee';
       const AS = { trainee: ['متدرب', 'الرقم التدريبي أو بريدك التدريبي', 'numeric', 'بريدك التدريبي (الرقم التدريبي@tvtc.edu.sa)'], trainer: ['مدرب', 'اسم المستخدم أو البريد المرتبط بحسابك', 'text', 'بريدك المسجل في المنصة'], head: ['رئيس القسم', 'اسم المستخدم أو البريد المرتبط بحسابك', 'text', 'بريدك المسجل في المنصة'] };
       const a = AS[as];
-      if (F.sent) return { key: 'pw-sent' + as, inner: `<h2>استلمنا طلبك</h2><div class="okbox" role="status">إن كان ما كتبته مرتبطاً بحساب ${a[0] === 'متدرب' ? 'متدرب' : a[0]} في المنصة فقد وصل طلبك إلى مسؤول المنصة، وسيتولى متابعة حالتك. يصلك على ${a[3]} رابط آمن لمرة واحدة تعيّن به كلمة مرور جديدة بنفسك. لن تُرسل إليك كلمة مرور في أي رسالة.</div>${back}` };
-      return { key: 'pw-forgot' + as + (F.busy ? 'b' : '') + (F.err ? 'e' + F.err.length : ''), inner: `<h2>نسيت كلمة المرور؟</h2><p class="sub">اختر نوع حسابك، واكتب ما يعرّف به، ثم أرسل الطلب إلى مسؤول المنصة.</p>
+      if (F.sent) return { key: 'pw-sent' + as, inner: `<h2>استلمنا طلبك</h2><div class="okbox" role="status">إن كان ما كتبته مرتبطاً ${as === 'trainee' ? 'بمتدرب' : 'بحساب'} في المنصة فقد وصل طلبك إلى ${as === 'trainee' ? 'مدربك و' : ''}مسؤول المنصة. يصلك على ${a[3]} رابط آمن لمرة واحدة تعيّن به كلمة مرور جديدة بنفسك${as === 'trainee' ? '، أو يسلمك مدربك كلمة مؤقتة مباشرة' : ''}. لن تُرسل إليك كلمة مرور في أي رسالة.</div>
+        <div class="pwcode"><span>رقم المتابعة</span><b dir="ltr">${esc(F.code)}</b><button type="button" class="btn s" data-act="pw-code">نسخ</button></div><p class="sub">احفظه لتعرف حالة طلبك من «مساعدة في الدخول».</p>${back}` };
+      return { key: 'pw-forgot' + as + (F.busy ? 'b' : '') + (F.err ? 'e' + F.err.length : ''), inner: `<h2>${F.iss && F.iss !== 'forgot' && ISS[F.iss] ? 'إرسال طلب' : 'نسيت كلمة المرور؟'}</h2><p class="sub">${F.iss && F.iss !== 'forgot' && ISS[F.iss] ? 'المشكلة: ' + ISS[F.iss][0] + '.' : 'اختر نوع حسابك، واكتب ما يعرّف به، ثم أرسل الطلب.'}</p>
         <form class="stack" data-pwf novalidate><div class="pwas" role="radiogroup" aria-label="نوع الحساب">${Object.keys(AS).map((k) => `<label class="pwas-o${k === as ? ' on' : ''}"><input type="radio" name="pwas" value="${k}" ${k === as ? 'checked' : ''}> ${AS[k][0]}</label>`).join('')}</div>
         <label>${a[1]}<input type="text" id="pfU" dir="ltr" inputmode="${a[2]}" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="200" value="${esc(F.v || '')}"></label>
+        <label>ملاحظة (اختيارية)<input type="text" id="pfN" maxlength="200" value="${esc(F.n || '')}"></label>
         <div id="pfE" class="err" role="alert" ${F.err ? '' : 'hidden'}>${esc(F.err)}</div>
-        <button class="btn p" id="pfB" type="submit" ${F.busy ? 'disabled' : ''}>${F.busy ? 'جارٍ الإرسال…' : 'إرسال الطلب'}</button></form>${back}` };
+        <button class="btn p" id="pfB" type="submit" ${F.busy ? 'disabled' : ''}>${F.busy ? 'جارٍ الإرسال…' : 'إرسال الطلب'}</button></form>${as === 'trainee' ? '<p class="sub gatehelp"><button type="button" class="linkbtn" data-act="pw-recover">لدي رمز استعادة</button></p>' : ''}${back}` };
     }
     if (F.mode === 'reset') {
       if (F.done) return { key: 'pw-done', inner: `<h2>تغيّرت كلمة المرور</h2><div class="okbox" role="status">عُيّنت كلمة المرور الجديدة للحساب <b dir="ltr">${esc(F.done)}</b>. سجّل الدخول بها الآن.</div><p class="sub gatehelp"><button type="button" class="btn p" data-act="pw-back">تسجيل الدخول</button></p>` };
@@ -60,20 +87,48 @@ if (document.getElementById('shell') && window.HAADER_WEB) (() => {
     refresh(); checkToken();
   });
 
-  ACT['pw-forgot'] = () => { F.mode = 'forgot'; F.sent = false; F.err = ''; F.v = ''; F.as = F.as || 'trainee'; refresh(); setTimeout(() => { const u = document.getElementById('pfU'); if (u) u.focus(); }, 30); };
-  document.addEventListener('change', (ev) => { const r = ev.target; if (r && r.name === 'pwas') { const u = document.getElementById('pfU'); F.v = u ? u.value : F.v; F.as = r.value; F.err = ''; refresh(); setTimeout(() => { const u2 = document.getElementById('pfU'); if (u2) u2.focus(); }, 20); } });
-  ACT['pw-back'] = () => { F.mode = ''; F.sent = false; F.err = ''; F.token = ''; F.check = null; F.done = ''; refresh(); };
+  /* التركيز فوراً: التأخير قد يخطف المؤشر من حقل بدأ المستخدم الكتابة فيه */
+  const foc = () => { const u = document.querySelector('#gate input:not([type=radio])'); if (u) u.focus(); };
+  const to = (o) => { Object.assign(F, { sent: false, err: '', busy: false, tr: null }, o); refresh(); foc(); };
+  ACT['pw-help'] = () => to({ mode: 'help', iss: '' });
+  ACT['pw-iss'] = (e) => to({ mode: 'help', iss: e.dataset.k });
+  ACT['pw-ask'] = () => to({ mode: 'forgot', as: 'trainee', iss: F.iss || 'forgot', n: '' });
+  ACT['pw-recover'] = () => { const u = document.getElementById('pfU'); to({ mode: 'recover', v: (u && u.value) || F.v || '', c: '' }); };
+  ACT['pw-track'] = () => to({ mode: 'track', c: F.code || '' });
+  ACT['pw-code'] = async () => { try { await navigator.clipboard.writeText(F.code || ''); toast('نُسخ رقم المتابعة.'); } catch (e) { toast('انسخ الرقم يدوياً: ' + F.code); } };
+  ACT['pw-forgot'] = () => { F.iss = 'forgot'; F.n = ''; F.mode = 'forgot'; F.sent = false; F.err = ''; F.v = ''; F.as = F.as || 'trainee'; refresh(); foc(); };
+  document.addEventListener('change', (ev) => { const r = ev.target; if (r && r.name === 'pwas') { const u = document.getElementById('pfU'), n = document.getElementById('pfN'); F.v = u ? u.value : F.v; F.n = n ? n.value : F.n; F.as = r.value; F.err = ''; refresh(); foc(); } });
+  ACT['pw-back'] = () => { F.mode = ''; F.iss = ''; F.tr = null; F.c = ''; F.n = ''; F.sent = false; F.err = ''; F.token = ''; F.check = null; F.done = ''; refresh(); };
 
   document.addEventListener('submit', async (ev) => {
     const f = ev.target;
     if (f.matches && f.matches('form[data-pwf]')) {
       ev.preventDefault(); ev.stopPropagation();
-      const v = String($('#pfU').value || '').trim(); F.v = v;
+      const v = String($('#pfU').value || '').trim(); F.v = v; F.n = String(($('#pfN') || {}).value || '').trim();
       if (!v) { F.err = (F.as || 'trainee') === 'trainee' ? 'اكتب رقمك التدريبي أو بريدك التدريبي.' : 'اكتب اسم المستخدم أو البريد المرتبط بحسابك.'; refresh(); return; }
       if ((F.as || 'trainee') === 'trainee' && v.indexOf('@') < 0 && !/^[0-9٠-٩]{9}$/.test(v)) { F.err = 'الرقم التدريبي 9 أرقام.'; refresh(); return; }
       F.busy = true; F.err = ''; refresh();
-      try { await W.rpc('pw_reset_request', { p_login: v, p_as: F.as || 'trainee' }); F.sent = true; F.v = ''; }
+      try { const r = await W.rpc('help_request', { p_login: v, p_as: F.as || 'trainee', p_issue: F.iss || 'forgot', p_note: F.n || '' }); F.code = (r && r.code) || ''; F.sent = true; F.v = ''; F.n = ''; }
       catch (e) { F.err = 'تعذر إرسال الطلب الآن. تحقق من الاتصال وأعد المحاولة.'; }
+      F.busy = false; refresh();
+      return;
+    }
+    if (f.matches && f.matches('form[data-pwrc]')) {
+      ev.preventDefault(); ev.stopPropagation();
+      F.v = $('#rcU').value.trim(); F.c = $('#rcC').value.trim();
+      const c = codeFmt(F.c).replace(/[^A-Z0-9]/g, ''), fail = (t) => { F.err = t; F.busy = false; refresh(); };
+      if (!/^[0-9٠-٩]{9}$/.test(F.v.split('@')[0])) return fail('الرقم التدريبي 9 أرقام.');
+      if (c.length !== 20) return fail('رمز الاستعادة 20 حرفاً ورقماً. راجع ما كتبته.');
+      F.busy = true; F.err = ''; refresh();
+      let r; try { r = await W.rpc('recovery_use', { p_id: F.v, p_code: c }); } catch (e) { return fail('تعذر التحقق الآن. تحقق من الاتصال وأعد المحاولة.'); }
+      if (!r || !r.ok) return fail('الرقم التدريبي أو رمز الاستعادة غير صحيح، أو أُبدل الرمز بأحدث منه.');
+      Object.assign(F, { mode: 'reset', token: r.token, check: null, done: '', err: '', busy: false, c: '' }); refresh(); checkToken();
+      return;
+    }
+    if (f.matches && f.matches('form[data-pwtr]')) {
+      ev.preventDefault(); ev.stopPropagation();
+      F.c = $('#trC').value.trim(); F.tr = null; F.tn = (F.tn || 0) + 1; F.busy = true; F.err = ''; refresh();
+      try { const r = await W.rpc('help_status', { p_code: F.c }); if (r && r.ok) F.tr = r; else F.err = 'رقم المتابعة غير صحيح. راجع ما كتبته.'; } catch (e) { F.err = 'تعذر الاتصال. أعد المحاولة.'; }
       F.busy = false; refresh();
       return;
     }
@@ -94,73 +149,6 @@ if (document.getElementById('shell') && window.HAADER_WEB) (() => {
     }
   }, true);
 
-  /* ---------- مسؤول المنصة: طلبات كلمة المرور ---------- */
-  const R = { list: null, at: 0, err: '', all: false, busy: false, told: false };
-  NAV.forEach(([g, items]) => { if (g === 'الإدارة' && !items.some((x) => x[0] === 'pwreq')) items.splice(1, 0, ['pwreq', 'طلبات كلمة المرور', 'admin']); });
-  ADMIN_VIEWS.add('pwreq');
-  NAV_BADGE.pwreq = () => (R.list || []).filter((x) => x.status === 'new').length;
-  async function load(force) {
-    if (!A.me || !isAdmin() || R.busy) return;
-    if (!force && R.list && Date.now() - R.at < 20000) return;
-    R.busy = true;
-    try { R.list = await W.rpc('pw_reset_list', {}); R.err = ''; } catch (e) { R.err = (e && e.message) || 'تعذر تحميل الطلبات.'; }
-    R.at = Date.now(); R.busy = false;
-    const n = NAV_BADGE.pwreq();
-    if (n && !R.told) { R.told = true; toast(`وصل ${n === 1 ? 'طلب' : n + ' طلبات'} لاستعادة كلمة المرور. راجعها من «طلبات كلمة المرور».`); }
-    try { badges(); if (A.view === 'pwreq') render(true); } catch (e) { /* */ }
-  }
-  setInterval(() => { if (!document.hidden) load(true); }, 120000);
-  const ROLE = { admin: 'مسؤول المنصة', head: 'رئيس القسم', trainer: 'مدرب', viewer: 'حساب اطلاع', trainee: 'متدرب' };
-  const VIA = { username: 'اسم المستخدم', trainee_id: 'الرقم التدريبي', email: 'البريد الإلكتروني' }, ASKED = { trainee: 'متدرب', trainer: 'مدرب', head: 'رئيس القسم' };
-  const STAT = { new: ['warn', 'جديد'], link: ['info', 'أُرسل رابط'], done: ['ok', 'اكتمل'], closed: ['', 'مغلق'] };
-  VIEWS.pwreq = () => {
-    if (!R.list && !R.err) { setTimeout(() => load(true), 0); }
-    else setTimeout(() => load(false), 0);
-    const L = (R.list || []).filter((x) => R.all || x.status === 'new' || x.status === 'link');
-    const row = (x) => {
-      const w = x.who || {}, s = STAT[x.status] || ['', x.status], open = x.status === 'new' || x.status === 'link';
-      return `<tr><td class="n" style="white-space:nowrap">${esc(tm(x.at))}</td><td><b>${esc(w.name || '—')}</b><br><small dir="ltr">${esc(w.login || x.ref)}</small></td><td>${esc(ROLE[w.role] || '')}${w.active === false ? ' <span class="chip bad">معطّل</span>' : ''}</td><td>${esc(VIA[x.via] || '')}${x.asked ? `<br><small>بصفته: ${esc(ASKED[x.asked] || x.asked)}</small>` : ''}</td><td dir="ltr" style="text-align:right">${esc(w.email || '—')}</td><td class="n"><span class="chip ${s[0]}">${s[1]}</span></td>
-        <td>${x.action ? `${esc(x.action)}<br><small>${esc(tm(x.action_at))}${x.action_by_name ? ' • ' + esc(x.action_by_name) : ''}</small>` : '<small>لم يُتخذ إجراء بعد</small>'}${x.status === 'link' && x.token_exp ? `<br><small>الرابط صالح حتى ${esc(tm(x.token_exp))}</small>` : ''}</td>
-        <td>${open ? `<div class="row"><button class="btn s p" data-act="pwr-link" data-id="${x.id}">${x.status === 'link' ? 'رابط جديد' : 'رابط إعادة تعيين'}</button><button class="btn s" data-act="pwr-close" data-id="${x.id}">إغلاق الطلب</button></div>` : ''}</td></tr>`;
-    };
-    return `<div class="head hero"><div><h1>طلبات استعادة كلمة المرور</h1><div class="sub">تصل من «نسيت كلمة المرور؟» في صفحة الدخول. لا تُرسل كلمة مرور في أي رسالة: أنشئ رابط إعادة تعيين لمرة واحدة وأرسله إلى بريد صاحب الحساب، فيعيّن كلمته بنفسه.</div></div><div class="row"><button class="btn" data-act="pwr-reload">تحديث</button></div></div>
-    <section class="panel"><div class="row between"><h2 style="margin:0">${R.all ? 'كل الطلبات' : 'الطلبات المفتوحة'}</h2><label class="ck"><input type="checkbox" data-change="pwr-all" ${R.all ? 'checked' : ''}> عرض المكتمل والمغلق</label></div>
-    ${R.err ? `<div class="chip bad" style="margin-top:8px">${esc(R.err)}</div>` : ''}
-    ${!R.list && !R.err ? '<p class="sub">جارٍ التحميل…</p>' : L.length ? `<div class="tw"><table><thead><tr><th class="n">وقت الطلب</th><th>الحساب</th><th>النوع</th><th>طُلب بـ</th><th>البريد المسجل</th><th class="n">الحالة</th><th>الإجراء المتخذ</th><th></th></tr></thead><tbody>${L.map(row).join('')}</tbody></table></div>` : '<p class="sub">لا توجد طلبات.</p>'}</section>`;
-  };
-  CHG['pwr-all'] = (e) => { R.all = e.checked; render(true); };
-  ACT['pwr-reload'] = () => load(true);
-  ACT['pwr-link'] = async (e) => {
-    const id = +e.dataset.id, x = (R.list || []).find((r) => r.id === id); if (!x) return;
-    let res;
-    try { res = await W.rpc('pw_reset_link', { p_id: id, p_hours: 24 }); } catch (err) { toast((err && err.message) || 'تعذر إنشاء الرابط.'); return; }
-    const w = res.who || {}, link = location.origin + location.pathname + '#reset=' + res.token;
-    const body = `السلام عليكم ${w.name || ''}،\n\nوصلنا طلب استعادة كلمة المرور لحسابك في منصة حاضر (${w.login || ''}).\nلتعيين كلمة مرور جديدة افتح الرابط التالي، وهو صالح مرة واحدة حتى ${tm(res.exp)}:\n${link}\n\nإن لم تطلب ذلك فتجاهل هذه الرسالة وأبلغ مسؤول المنصة. لا نرسل كلمات المرور في الرسائل.\n\n${A.me.name || ''}\nمسؤول منصة حاضر — ${COLLEGE}`;
-    const mail = w.email ? 'mailto:' + encodeURIComponent(w.email) + '?subject=' + encodeURIComponent('منصة حاضر: رابط إعادة تعيين كلمة المرور') + '&body=' + encodeURIComponent(body) : '';
-    A.pwrLink = link;
-    modal(`<h2>رابط إعادة تعيين كلمة المرور</h2><p class="sub">للحساب <b>${esc(w.name || '')}</b> (<span dir="ltr">${esc(w.login || '')}</span>). صالح مرة واحدة حتى ${esc(tm(res.exp))}، ويُلغي أي رابط سابق للحساب.</p>
-      <label>الرابط<input type="text" id="pwrL" dir="ltr" readonly value="${esc(link)}"></label>
-      <div class="sub">يظهر الرابط هذه المرة فقط. ${w.email ? `أرسله إلى البريد المسجل <span dir="ltr">${esc(w.email)}</span>.` : 'لا بريد مسجل لهذا الحساب: انسخ الرابط وسلّمه لصاحبه مباشرة.'}</div>
-      <div class="row">${mail ? `<a class="btn p" href="${esc(mail)}">فتح رسالة إلى بريده</a>` : ''}<button type="button" class="btn" data-act="pwr-copy">نسخ الرابط</button><button type="button" class="btn" data-act="modal-close">إغلاق</button></div>`);
-    load(true);
-  };
-  ACT['pwr-copy'] = () => { copyText(A.pwrLink || '', 'نُسخ الرابط.'); };
-  ACT['pwr-close'] = (e) => {
-    const id = +e.dataset.id, x = (R.list || []).find((r) => r.id === id); if (!x) return;
-    A.pwrId = id;
-    modal(`<h2>إغلاق طلب استعادة كلمة المرور</h2><p class="sub">${esc((x.who || {}).name || '')} (<span dir="ltr">${esc((x.who || {}).login || x.ref)}</span>)</p>
-      <form data-submit="pwrClose" class="stack"><label>الإجراء المتخذ<select id="pwrA"><option>عولج بإصدار كلمة مرور مؤقتة سُلّمت لصاحب الحساب مباشرة</option><option>تواصل صاحب الحساب وتذكّر كلمة مروره</option><option>طلب مكرر</option><option>الحساب معطل أو غير مستحق</option><option value="">أخرى (اكتبها)</option></select></label>
-      <label>ملاحظة (اختيارية)<input type="text" id="pwrN" maxlength="200"></label><div class="row"><button class="btn p">إغلاق الطلب</button><button type="button" class="btn" data-act="modal-close">إلغاء</button></div></form>`);
-  };
-  SUBMIT.pwrClose = async () => {
-    const a = [$('#pwrA').value, $('#pwrN').value.trim()].filter(Boolean).join(' — ');
-    if (!a) { toast('اكتب الإجراء المتخذ.'); return; }
-    try { await W.rpc('pw_reset_close', { p_id: A.pwrId, p_action: a }); closeModal(); toast('أُغلق الطلب وسُجّل الإجراء.'); load(true); }
-    catch (e) { toast((e && e.message) || 'لم يُغلق الطلب.'); }
-  };
-  /* عند دخول المسؤول: تحميل الطلبات للتنبيه والعدّاد */
-  const baseRender = render;
-  render = function () { const r = baseRender.apply(this, arguments); if (A.me && isAdmin() && !R.list && !R.busy && !R.err) setTimeout(() => load(true), 300); return r; };
   /* سجل تغيير كلمات المرور (من سجل الخادم) في صفحة «سجل الدخول» للمسؤول */
   const PL = { rows: null, busy: false, err: '' };
   async function loadPl() { if (PL.busy) return; PL.busy = true; try { PL.rows = await W.rpc('pw_change_log', { p_limit: 200 }); PL.err = ''; } catch (e) { PL.err = 'تعذر تحميل سجل كلمات المرور.'; } PL.busy = false; if (A.view === 'logins') render(true); }
@@ -177,5 +165,21 @@ if (document.getElementById('shell') && window.HAADER_WEB) (() => {
         : `<div class="tw"><table><thead><tr><th>الوقت</th><th>المنفّذ</th><th>العملية</th><th>التفاصيل</th></tr></thead><tbody>${PL.rows.map((x) => `<tr><td style="white-space:nowrap">${esc(fmt(x.at))}</td><td>${esc(x.by || '—')}</td><td>${esc(PACT[x.act] || x.act)}</td><td>${esc(x.det || '')}</td></tr>`).join('')}</tbody></table></div>`}</section>`;
   };
   ACT['pwlog-refresh'] = () => { PL.rows = null; loadPl(); };
-  window.HAADER_PW = { gate, F, R, load, PL };
+  /* ---------- بوابة المتدرب: رمز الاستعادة ---------- */
+  const RC = { st: null, busy: false };
+  const rcBody = () => (!RC.st ? '<p class="sub">جارٍ التحميل…</p>' : RC.st.err ? '<p class="sub">تعذر التحميل. أعد فتح الصفحة.</p>' : `<p class="sub">${RC.st.at ? `لديك رمز أُنشئ في ${esc(tm(RC.st.at))}. إنشاء رمز جديد يُلغي القديم.` : 'أنشئ رمزاً واحفظه، فإن نسيت كلمة المرور استعدت حسابك بنفسك فوراً دون انتظار المدرب.'}</p><button class="btn ${RC.st.at ? '' : 'p'}" data-rc="make">${RC.st.at ? 'رمز جديد' : 'إنشاء رمز الاستعادة'}</button>`);
+  const rcPaint = () => { const e = document.getElementById('rcCard'); if (e) e.innerHTML = rcBody(); };
+  async function rcLoad() { if (RC.busy) return; RC.busy = true; try { RC.st = await W.rpc('recovery_state', {}); } catch (e) { RC.st = { err: 1 }; } RC.busy = false; rcPaint(); }
+  function card() { if (!RC.st) setTimeout(rcLoad, 0); return `<section class="tp-card"><h2>رمز الاستعادة</h2><div id="rcCard">${rcBody()}</div></section>`; }
+  document.addEventListener('click', async (ev) => {
+    const b = ev.target.closest && ev.target.closest('[data-rc]'); if (!b) return;
+    if (b.dataset.rc === 'copy') { try { await navigator.clipboard.writeText(RC.code || ''); toast('نُسخ الرمز. احفظه في مكان خاص بك.'); } catch (e) { toast('انسخ الرمز يدوياً.'); } return; }
+    if (b.dataset.rc === 'ok') { RC.code = ''; const m = b.closest('.tp-modal'); if (m) m.remove(); rcLoad(); return; }
+    b.disabled = true; let r;
+    try { r = await W.rpc('recovery_make', {}); } catch (e) { b.disabled = false; toast((e && e.message) || 'لم يُنشأ الرمز.'); return; }
+    RC.code = r.code; const w = document.createElement('div'); w.className = 'tp-modal'; w.dir = 'rtl';
+    w.innerHTML = `<div class="tp-card stack"><h2>رمز الاستعادة</h2><p class="sub">يظهر هذه المرة فقط. احفظه في مكان خاص بك، ولا ترسله لأحد: من يملكه يستطيع تغيير كلمة مرورك.</p><div class="pwcode big"><b dir="ltr" id="rcCode">${esc(r.code)}</b></div><div class="row"><button class="btn" type="button" data-rc="copy">نسخ</button><button class="btn p" type="button" data-rc="ok">حفظته، إغلاق</button></div></div>`;
+    document.body.appendChild(w);
+  });
+  window.HAADER_PW = { gate, F, PL, card, tm, ISS };
 })();

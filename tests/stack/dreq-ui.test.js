@@ -44,9 +44,9 @@ const shellUp = (p) => p.waitForFunction(() => typeof A !== 'undefined' && A.me 
   const s = await page(browser);
   await login(s, '446000005', PW.s5);
   await s.waitForSelector('.sv-card[data-k="dreq"]', { timeout: 25000 }); await s.waitForTimeout(600);
-  { const q = await s.$('.tp-modal [data-tp="close"]'); if (q) await q.click(); } // تنبيه كلمة المرور المؤقتة
+  { await s.evaluate(() => document.querySelectorAll('.tp-modal').forEach((m) => m.remove())); } // تنبيه كلمة المرور المؤقتة
   await s.click('.sv-card[data-k="dreq"]'); await s.waitForSelector('.dq-p', { timeout: 25000 });
-  await s.waitForTimeout(800); const later = await s.$('[data-tp="close"]'); if (later) await later.click();
+  await s.waitForTimeout(800); await s.evaluate(() => document.querySelectorAll('.tp-modal').forEach((m) => m.remove()));
   const card = await s.textContent('.dq-p');
   check('بطاقة طلبات رفع الحرمان في بوابة المتدرب', /طلبات رفع الحرمان/.test(card));
   check('تنبيه «دون معالجة» لمن مضى 14 يوم تدريب على حرمانه', /مضى 14 يوم تدريب على حرمانك/.test(card), card.slice(0, 300));

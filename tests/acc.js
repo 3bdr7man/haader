@@ -59,13 +59,11 @@ const sheets = (buf) => { const wb = XLSX.read(buf); return Object.fromEntries(w
   ok((await p.evaluate(() => window.__DL[0].filename)).includes('كشف حسابات المتدربين'), 'اسم الملف واضح');
 
   console.log('\n— ملف كلمات المرور المؤقتة —');
-  await p.evaluate(() => { window.__DL.length = 0; ACT['t-pwfile'](document.createElement('button')); });
-  await p.waitForFunction(() => window.__DL.length === 1, null, { timeout: 20000 });
-  const pb = sheets(await grab(p));
-  ok(made.every((m) => Object.values(pb).join('\n').includes(m.pw)), 'ملف التوزيع يحتوي كلمات المرور');
-  ok(!!pb['بطاقات التوزيع'] && pb['بطاقات التوزيع'].includes('غيّر كلمة المرور عند أول دخول'), 'ورقة بطاقات التوزيع جاهزة للطباعة');
+  const md = await p.evaluate(() => { tShowMade([{ id: '446000001', name: 'متدرب تجريبي', pw: 'Abcd-12345', secs: '1' }], 'فحص'); const t = document.querySelector('#modal').innerText, b = [...document.querySelectorAll('#modal button')].map((x) => x.textContent.trim()); closeModal(); return { t, b }; });
+  ok(md.t.includes('Abcd-12345') && !md.b.some((x) => /تنزيل/.test(x)) && md.b.includes('نسخ القائمة'), 'تظهر الكلمات على الشاشة مرة، بلا زر تنزيل ملف', md.b);
+  ok(await p.evaluate(() => typeof ACT['t-pwfile'] === 'undefined' && typeof tPwBook === 'undefined'), 'لا وظيفة تكتب كلمات المرور في ملف');
   const lg2 = await p.evaluate(() => ['glog', 'glogs'].flatMap((c) => Object.values(A.raw[c] || {}).flatMap((d) => Object.values((d && d.e) || {}))));
-  ok(lg2.some((x) => x[3] === 'acc-pwfile') && !made.some((m) => JSON.stringify(lg2).includes(m.pw)), 'تنزيل الملف يُسجَّل دون كلمات المرور');
+  ok(!made.some((m) => JSON.stringify(lg2).includes(m.pw)), 'السجل بلا كلمات مرور');
 
   console.log('\n— التسليم وإعادة الإصدار —');
   const id1 = made[0].id, h1 = await p.evaluate((i) => A.raw.tacc[i].hash, id1);

@@ -1606,7 +1606,7 @@ tr.dim td{opacity:.55}
 </div>
 <div id="toast" role="status" dir="rtl" hidden></div>
 <div id="tip" dir="rtl" hidden></div>
-<script>window.HAADER_CFG={"url": "https://urtdulwbpabslicxtsoa.supabase.co", "key": "sb_publishable_6VS8qehDCUIjjOOgB6hchg_w9J-4ubi"};window.HAADER_BUILD="b308df2f0378";</script>
+<script>window.HAADER_CFG={"url": "https://urtdulwbpabslicxtsoa.supabase.co", "key": "sb_publishable_6VS8qehDCUIjjOOgB6hchg_w9J-4ubi"};window.HAADER_BUILD="84df5b3f3de7";</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" crossorigin="anonymous"></script>
 <script>
 /* ====================================================================
@@ -6523,28 +6523,6 @@ async function tBook(list) {
   await save(tFileName('كشف حسابات المتدربين'), new Blob([X.write(wb, { type: 'array', bookType: 'xlsx' })], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
   gLog([['acc-book', '', '', '', '', String(list.length), 'كشف حسابات المتدربين بلا كلمات مرور']]);
 }
-/* ملف كلمات المرور: يُنزَّل مرة واحدة عند الإنشاء أو إعادة الإصدار، ويُسجَّل تنزيله */
-async function tPwBook(made, label) {
-  let X; try { X = await loadXLSX(); } catch (e) { toast('تعذر تحميل مكتبة Excel.'); return false; }
-  const wb = X.utils.book_new(); wb.Workbook = { Views: [{ RTL: true }] };
-  const add = (aoa, n, cols) => { const ws = X.utils.aoa_to_sheet(aoa); ws['!views'] = [{ RTL: true }]; ws['!cols'] = cols; X.utils.book_append_sheet(wb, ws, n.slice(0, 31)); };
-  const head = (t) => [[`كلمات مرور منصة حاضر — ${t}`], ['سري — لا يُنشر ولا يُرسل في مجموعات، ويُسلَّم لكل متدرب على حدة.']];
-  const cols = [{ wch: 5 }, { wch: 10 }, { wch: 14 }, { wch: 38 }, { wch: 14 }];
-  add(head(label).concat([['م', 'الشعب', 'الرقم التدريبي', 'اسم المتدرب', 'كلمة المرور']], made.map((m, i) => [i + 1, m.secs, m.id, m.name, m.pw])), 'كل المتدربين', cols);
-  const bySec = {}; made.forEach((m) => m.secs.split('، ').forEach((c) => (bySec[c] = bySec[c] || []).push(m)));
-  Object.keys(bySec).sort().forEach((crn) => add(head('الشعبة ' + crn).concat([['م', 'الشعبة', 'الرقم التدريبي', 'اسم المتدرب', 'كلمة المرور']], bySec[crn].map((m, i) => [i + 1, crn, m.id, m.name, m.pw])), 'الشعبة ' + crn, cols));
-  const cards = [];
-  for (let i = 0; i < made.length; i += 2) {
-    const c = (m) => (m ? [`منصة حاضر — ${COLLEGE}`, `${m.name} — ${m.secs}`, `اسم المستخدم: ${m.id}`, `كلمة المرور: ${m.pw}`, 'غيّر كلمة المرور عند أول دخول.'] : ['', '', '', '', '']);
-    const a = c(made[i]), b = c(made[i + 1]);
-    for (let r = 0; r < 5; r++) cards.push([a[r], '', b[r]]);
-    cards.push(['', '', '']);
-  }
-  add(cards, 'بطاقات التوزيع', [{ wch: 46 }, { wch: 4 }, { wch: 46 }]);
-  await save(tFileName('كلمات المرور المؤقتة'), new Blob([X.write(wb, { type: 'array', bookType: 'xlsx' })], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
-  gLog([['acc-pwfile', '', '', '', '', String(made.length), `تنزيل ملف كلمات المرور المؤقتة — ${label} (بلا تسجيل الكلمات نفسها)`]]);
-  return true;
-}
 /* ---------- الواجهة ---------- */
 NAV.find((g) => g[0] === 'الأدوات')[1].unshift(['taccs', 'حسابات المتدربين']);
 const tChip = (a) => `<span class="chip ${TST[tState(a)][1]}">${TST[tState(a)][0]}</span>`;
@@ -6569,9 +6547,9 @@ VIEWS.taccs = () => {
 };
 /* ---------- الأفعال ---------- */
 function tShowMade(made, label) {
-  const html = `<h2>بيانات الدخول المؤقتة — ${esc(label)}</h2><div class="gnote warn"><b>تظهر مرة واحدة.</b> نزّل الملف أو انسخ البيانات الآن، فبعد إغلاق هذه النافذة لا يمكن عرض كلمات المرور مرة أخرى، ولا تُحفظ في المنصة إلا مشفّرة. وإن فُقدت، أعد إصدار كلمة مرور للمتدرب.</div>
+  const html = `<h2>بيانات الدخول المؤقتة — ${esc(label)}</h2><div class="gnote warn"><b>تظهر مرة واحدة.</b> سلّم كل متدرب كلمته وحده، ولا تحفظ القائمة في ملف ولا ترسلها في مجموعة. بعد إغلاق هذه النافذة لا يمكن عرض الكلمات مرة أخرى، ولا تُحفظ في المنصة إلا مشفّرة. وإن فُقدت، أعد إصدار كلمة مرور للمتدرب.</div>
   <div class="tw" style="max-height:46vh;overflow:auto"><table><thead><tr><th class="n">م</th><th>اسم المتدرب</th><th class="n">اسم المستخدم</th><th class="n">كلمة المرور المؤقتة</th><th class="n">الشعب</th></tr></thead><tbody>${made.map((m, i) => `<tr><td class="n">${i + 1}</td><td>${esc(m.name)}</td><td class="n" dir="ltr">${esc(m.id)}</td><td class="n" dir="ltr"><b>${esc(m.pw)}</b></td><td class="n">${esc(m.secs)}</td></tr>`).join('')}</tbody></table></div>
-  <div class="row">${dl && can('export') ? '<button class="btn p" data-act="t-pwfile">تنزيل ملف كلمات المرور وبطاقات التوزيع</button>' : ''}<button class="btn" data-act="t-pwcopy">نسخ القائمة</button><button class="btn" data-act="modal-close">تم، أغلق</button></div>`;
+  <div class="row"><button class="btn p" data-act="t-pwcopy">نسخ القائمة</button><button class="btn" data-act="modal-close">تم، أغلق</button></div>`;
   A.tMade = made; A.tLabel = label;
   modal(html, 'wide');
 }
@@ -6602,7 +6580,6 @@ Object.assign(ACT, {
   't-deliv-all-go': () => { const how = $('#tdH') ? $('#tdH').value : ''; (A.tAll || []).forEach((id) => tDeliver(id, how)); closeModal(); render(true); toast(`سُجّل تسليم ${(A.tAll || []).length} حساباً.`); },
   't-toggle': (e) => { if (!isAdmin()) return; const a = tAcc(e.dataset.id); if (!a) return; const off = a.st !== 'disabled'; tSet(e.dataset.id, { st: off ? 'disabled' : 'new' }, off ? 'acc-dis' : 'acc-en', ''); render(true); toast(off ? 'عُطّل الحساب.' : 'أُعيد تفعيل الحساب.'); },
   't-book': () => tBook(tRoster()),
-  't-pwfile': async (e) => { if (await tPwBook(A.tMade || [], A.tLabel || '')) { const b = e; if (b && b.tagName === 'BUTTON') b.textContent = 'نُزّل الملف ✓'; } },
   't-pwcopy': () => copyText((A.tMade || []).map((m) => `${m.name}\t${m.id}\t${m.pw}`).join('\n'), 'نُسخت القائمة. الصقها في مكان آمن.'),
 });
 Object.assign(CHG, {

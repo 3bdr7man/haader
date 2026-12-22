@@ -13,6 +13,7 @@ if (document.getElementById('shell')) (() => {
     ['طلبات المتدربين', ['svc', 'dreq', 'rein', 'exc']],
     ['المتدربون والشعب', ['roster', 'secadmin', 'taccs', 'pwreq', 'advq']],
     ['الاختبارات والدرجات', ['gdash', 'gresults', 'gsecs', 'gexams', 'gentry', 'gvis', 'greview', 'msync', 'gsched', 'gsync', 'greports', 'glog', 'gcfg']],
+    ['مركز رصد ومزامنة الدرجات', ['rgs', 'rgsync', 'rgslog']],
     ['الإرشاد والسلوك', ['bdash', 'binbox', 'bviol', 'bcases', 'bpeople', 'bforms', 'breports']],
     ['التقارير والإحصائيات', ['rephub', 'reports', 'notice', 'tcompare']],
     ['إدارة الفصول التدريبية', ['terms', 'termdash', 'termsecs', 'calendar', 'termfind', 'termadmin']],
@@ -50,6 +51,9 @@ if (document.getElementById('shell')) (() => {
     termsecs: 'M4 5h16v5H4zM4 14h7v5H4zM14.5 14H20v5h-5.5z',
     termfind: 'M4 5h16v4H4zM5 9v10h7M9.5 12.5h3M16.5 19a3 3 0 100-6 3 3 0 000 6zm2.2-.8L21 20.5',
     msync: 'M4 8h11l-3-3M20 16H9l3 3M4 12h3M17 12h3',
+    rgs: 'M4 20h16M6.5 20v-6M11 20V9M15.5 20v-4M20 20V6',
+    rgsync: 'M12 4v10m0 0-3.5-3.5M12 14l3.5-3.5M5 16v3.5h14V16',
+    rgslog: 'M12 7.5V12l3 2M4 12a8 8 0 108-8 8 8 0 00-6.500 3.300M4 4.500V8h3.500',
     tcompare: 'M4 20V10m4 10V6m4 14v-6m4 6V8m4 12v-9',
   }).filter(([k]) => !HICON[k])));
 

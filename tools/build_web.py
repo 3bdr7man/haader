@@ -26,7 +26,7 @@ def rep(old, new, count=1):
 
 
 # 1) الأنماط
-rep('</style>\n<div id="gate"', '\n' + web('web.css') + '\n' + web('shared.css') + '\n' + web('grades.css') + '\n' + web('theme-v2.css') + '\n' + web('dreq.css') + '\n' + web('att.css') + '\n' + web('gboard.css') + '\n' + web('svc.css') + '\n' + web('rein.css') + '\n' + web('acct.css') + '\n' + web('theme-v3.css') + '</style>\n<div id="gate"')
+rep('</style>\n<div id="gate"', '\n' + web('web.css') + '\n' + web('shared.css') + '\n' + web('grades.css') + '\n' + web('theme-v2.css') + '\n' + web('dreq.css') + '\n' + web('att.css') + '\n' + web('gboard.css') + '\n' + web('svc.css') + '\n' + web('rein.css') + '\n' + web('acct.css') + '\n' + web('rgs.css') + '\n' + web('theme-v3.css') + '</style>\n<div id="gate"')
 
 # 2) رابط QR وتعليماته: المتدرب يدخل برقمه التدريبي فيُسجَّل حضوره مباشرة
 rep('const qrUrl = (code) => { const f = qrCfg().form;',
@@ -43,7 +43,7 @@ rep("const isAdmin = () => !!(A.me && A.me.role === 'admin');", "const isAdmin =
 rep("if (!A.me || A.me.role === 'admin' || A.me.role === 'viewer'", "if (!A.me || (A.me.role === 'admin' && !A.asTrainer) || A.me.role === 'viewer'")
 
 # 3) ربط الدخول وبوابة المتدرب: قبل إقلاع المنصة
-post = web('post.js') + '\n' + web('shared.js') + '\n' + web('portal.js') + '\n' + web('timeline.js') + '\n' + web('advisor.js') + '\n' + web('pwreset.js') + '\n' + web('grades-web.js') + '\n' + web('grades-xl.js') + '\n' + web('gvis.js') + '\n' + web('roster.js') + '\n' + web('ctl.js') + '\n' + web('dreq.js') + '\n' + web('svc.js') + '\n' + web('rein.js') + '\n' + web('acct.js') + '\n' + web('exc.js') + '\n' + web('terms.js') + '\n' + web('msync.js') + '\n' + web('att.js') + '\n' + web('gboard.js') + '\n' + web('theme-v2.js') + '\n' + web('home-v3.js') + '\n' + web('nav.js')
+post = web('post.js') + '\n' + web('shared.js') + '\n' + web('portal.js') + '\n' + web('timeline.js') + '\n' + web('advisor.js') + '\n' + web('pwreset.js') + '\n' + web('grades-web.js') + '\n' + web('grades-xl.js') + '\n' + web('gvis.js') + '\n' + web('roster.js') + '\n' + web('ctl.js') + '\n' + web('dreq.js') + '\n' + web('svc.js') + '\n' + web('rein.js') + '\n' + web('acct.js') + '\n' + web('exc.js') + '\n' + web('terms.js') + '\n' + web('msync.js') + '\n' + web('rgs.js') + '\n' + web('att.js') + '\n' + web('gboard.js') + '\n' + web('theme-v2.js') + '\n' + web('home-v3.js') + '\n' + web('nav.js')
 assert '</script' not in post
 rep('\nboot();\n', '\n' + post + '\nboot();\n')
 

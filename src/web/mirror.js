@@ -270,7 +270,9 @@ if (document.getElementById('shell') && !window.HAADER_WEB) (() => {
     acct_link: "acct_link((a->>'p_req')::bigint, a->>'p_how', (a->>'p_hours')::int)",
     acct_temp: "acct_temp((a->>'p_req')::bigint, a->>'p_how', a->>'p_salt', (a->>'p_iter')::int, a->>'p_hash', (a->>'p_hours')::int)",
     acct_close: "acct_close((a->>'p_req')::bigint, a->>'p_action')",
-    acct_log: "acct_log(coalesce((a->>'p_limit')::int, 300))"
+    acct_log: "acct_log(coalesce((a->>'p_limit')::int, 300))",
+    grade_edit_set: "grade_edit_set(a->'p')",
+    grade_edit_log: "grade_edit_log(coalesce(a->'p', '{}'::jsonb))"
   };
   async function rpc(fn, args) {
     if (!RPC[fn]) throw new Error('عملية غير معروفة.');

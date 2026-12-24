@@ -241,7 +241,7 @@ E = [(0, 1), (0, 2), (1, 2), (1, 3), (1, 4), (2, 5), (2, 6)]
 G = {'r': '<circle r="34"/><path d="M-15-5H9M3-12l7 7-7 7M15 6H-9M-3-1l-7 7 7 7"/>', 's': '<rect x="-40" y="-22" width="80" height="44" rx="9"/><path d="M-22-6H16M10-12l7 6-7 6M22 7H-16M-10 1l-7 6 7 6"/>', 'p': '<rect x="-27" y="-24" width="54" height="36" rx="5"/><path d="M-12 24H12M0 12v12"/>', 'v': '<rect x="-19" y="-30" width="38" height="60" rx="5"/><path d="M-9-17H9M-9-7H9M-9 3H9"/>'}
 art = '<g class="lge">' + ''.join(f'<path d="M{N[a][0]} {N[a][1]}L{N[b][0]} {N[b][1]}"/>' for a, b in E) + '</g>'
 for i, p in enumerate([[3, 1, 0, 2, 5], [6, 2, 1, 4]]):
-    art += f'<circle class="lgp" r="6"><animateMotion dur="{7 if i else 9}s" begin="{i * 2}s" repeatCount="indefinite" calcMode="linear" path="M{"L".join(f"{N[k][0]} {N[k][1]}" for k in p)}"/></circle>'
+    art += f'<circle class="lgp" r="6"><animateMotion dur="{7 if i else 9}s" begin="0s" repeatCount="indefinite" calcMode="linear" path="M{"L".join(f"{N[k][0]} {N[k][1]}" for k in p)}"/></circle>'
 art += ''.join(f'<g class="lgn-{t}" transform="translate({x} {y})">{G[t]}</g>' for x, y, t in N)
 for a, b in (('CSP', CSP), ('ICON', urllib.parse.quote(mark.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ', 1))), ('MARK', mark), ('ART', art), ('CFG', json.dumps({'url': cfg['url'], 'key': cfg['publishable_key']})), ('BUILD', build), ('SHIM', '\n' + shim)):
     assert '{{' + a + '}}' in h, a

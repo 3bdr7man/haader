@@ -147,6 +147,24 @@
       catch (e) { L.forEach((x) => { if (x.err) x.err({ code: e.code || 'unavailable', message: e.message }); }); }
     }, 120);
   }
+  /* المراجعة الدورية: يُسأل الخادم عن بصمة المجموعات، فلا يُعاد إلا تنزيل ما تغيّر. وكل عشر دقائق، أو إن تغيّر ما تُبنى عليه
+     الصلاحيات (الشعب والحسابات وتوزيع المرشدين)، تُنزَّل كلها. والصفحة المخفية تنتظر حتى تُفتح. */
+  const SIG = {}, WIDE = ['sections', 'accounts', 'bosla', 'gsec']; let fullAt = Date.now(), sweeping = false, noState = false, due = false;
+  async function sweep() {
+    if (document.hidden) { due = true; return; }
+    if (sweeping) return;
+    const cols = Object.keys(SUBS).filter((c) => SUBS[c].length); due = false;
+    if (TV || noState || !cols.length || cols.length > 80) { cols.forEach(bump); return; }
+    sweeping = true;
+    try {
+      const st = await rpc('doc_state', { p_cols: Array.from(new Set(cols.concat(WIDE))) }), full = Date.now() - fullAt > 600000;
+      const ch = (c) => SIG[c] !== st[c], all = full || WIDE.some((c) => SIG[c] && ch(c));
+      if (all) fullAt = Date.now();
+      cols.forEach((c) => { if (all || ch(c)) bump(c); });
+      Object.assign(SIG, st);
+    } catch (e) { if (e.status === 404) noState = true; cols.forEach(bump); } finally { sweeping = false; }
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && due) sweep(); });
   async function startRealtime() {
     if (RT || TV || !window.supabase || !S.token) return;
     try {
@@ -205,7 +223,7 @@
         const x = { fn, err };
         (SUBS[col] = SUBS[col] || []).push(x);
         bump(col);
-        if (!poll) poll = setInterval(() => Object.keys(SUBS).forEach(bump), 45000);
+        if (!poll) poll = setInterval(sweep, 45000);
         startRealtime();
         return () => { SUBS[col] = (SUBS[col] || []).filter((f) => f !== x); };
       },

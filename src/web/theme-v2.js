@@ -176,13 +176,13 @@ if (document.getElementById('shell')) (() => {
     return r;
   };
   /* ---------- سمة الألوان: للهوية الجديدة سمتها (skin3)، ويحتفظ المظهر السابق بالسمة المختارة له قبلها (skin) ---------- */
-  const set0 = () => (A.raw && A.raw.meta && A.raw.meta.settings) || {}, skin3 = () => set0().skin3 || 'navy';
+  const set0 = () => (A.raw && A.raw.meta && A.raw.meta.settings) || {}, skin3 = () => set0().skin3 || 'leaf';
   const baseSkin = applySkin; applySkin = function () { if (look() !== 'v3') return baseSkin.apply(this, arguments); root.setAttribute('data-skin', A.skinPreview || skin3()); };
   const baseAct = ACT.skin; ACT.skin = function (e) { if (look() !== 'v3') return baseAct.apply(this, arguments); const r = saveMeta('settings', Object.assign({}, set0(), { skin3: e.dataset.v })); applySkin(); return r; };
   const baseTheme = VIEWS.theme; VIEWS.theme = function () {
     if (look() !== 'v3') return baseTheme.apply(this, arguments);
     const keep = A.raw.meta.settings; let h; try { A.raw.meta.settings = Object.assign({}, keep, { skin: skin3() }); h = baseTheme.apply(this, arguments); } finally { A.raw.meta.settings = keep; }
-    return h.replace('كحلي المؤسسة', 'الهوية الجديدة (الافتراضية)').replace('#003366,#0066CC 70%,#0BBCB2', '#062B4F,#0066CC 70%,#0E8F86').replace('وتعمل في الوضعين الفاتح والداكن.', 'وتعمل في الوضعين الفاتح والداكن. المظهر السابق يحتفظ بالسمة المختارة له.');
+    return h.replace('وتعمل في الوضعين الفاتح والداكن.', 'وتعمل في الوضعين الفاتح والداكن. المظهر السابق يحتفظ بالسمة المختارة له.');
   };
   try { applySkin(); } catch (e) { /* قبل تحميل البيانات */ }
   window.HAADER_V2 = { setLook, getLook, setMode, getMode, decorateTiles, openProf, closeProf };

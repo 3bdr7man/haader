@@ -53,7 +53,7 @@ const URL0 = 'http://127.0.0.1:8080/haader/?sb=' + encodeURIComponent(L.BASE);
       check('المظهر السابق: الشريط العلوي ظاهر', await p.evaluate(() => getComputedStyle(document.getElementById('topbar')).display !== 'none' && getComputedStyle(document.querySelector('#topbar .v3-ib')).display === 'none'));
       await p.keyboard.press('Escape'); await p.click('#topbar [data-v2prof]'); await p.click('#v2prof [data-v3look="v3"]'); check('العودة إلى الهوية الجديدة', await p.evaluate(() => document.documentElement.dataset.look) === 'v3');
       await p.click('#v2prof [data-v3light="dark"]'); const dk = await p.evaluate(() => [document.documentElement.dataset.theme, getComputedStyle(document.body).backgroundColor]);
-      check('الوضع الليلي من الملف الشخصي', dk[0] === 'dark' && dk[1] === 'rgb(12, 18, 25)', dk);
+      check('الوضع الليلي من الملف الشخصي', dk[0] === 'dark' && dk[1] === 'rgb(10, 21, 20)', dk);
       await p.keyboard.press('Escape'); await p.click('#topbar [data-v3mode]'); check('زر الوضع في الشريط العلوي يعيد النهاري', await p.evaluate(() => document.documentElement.dataset.theme) === 'light');
       check('قائمة اختيار الفصل تبقى بعد تبديل الوضع والمظهر', await p.evaluate(() => { const has = () => document.querySelectorAll('#topbar .tpk').length; const r = [has()]; HAADER_V2.setLook('v2'); document.querySelector('#topbar [data-v3mode]').click(); r.push(has()); document.querySelector('#topbar [data-v3mode]').click(); HAADER_V2.setLook('v3'); r.push(has()); return r.join(); }) === '1,1,1');
       await p.evaluate(() => HAADER_V2.setMode('')); check('حسب الجهاز: تُزال السمة', await p.evaluate(() => !document.documentElement.hasAttribute('data-theme')));

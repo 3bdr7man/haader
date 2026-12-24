@@ -1,0 +1,41 @@
+/* =====================================================================
+   سمات الألوان المبنية على الشعار الجديد (2026/12/24)
+   leaf ألوان الشعار الجديد · calm أزرق هادئ · contrast تباين عالٍ
+   قيم متغيرات فقط: لا تعريف لون داخل المكونات. تباين كل نص مع خلفيته 4.5:1 فأكثر في الوضعين.
+   الاسم والوصف وألوان المعاينة في src/web/skins.js
+   ===================================================================== */
+:root[data-skin="leaf"]{--nav:#0A3F3D;--nav2:#0A3F3D;--navact:#0F5D58;--navink:#DCEFEA;--pri:#0B7E79;--blue:#0A6C68;--teal:#4B9354}
+:root[data-look="v3"][data-skin="leaf"]{--bg:#F4F8F6;--surface:#FFFFFF;--surface2:#EAF2EF;--line:#D5E2DD;--v3-line2:#B9CBC5;--ink:#14302E;--ink2:#3B524F;--ink3:#546764;--ok:#2C7434;--okbg:#E6F4E6;--info:#376A81;--infobg:#E6EFF3;--mutebg:#EAF2EF;--today:#E3F2EF}
+@media (prefers-color-scheme:dark){:root[data-skin="leaf"]:not([data-theme="light"]){--nav:#072624;--nav2:#072624;--navact:#0F4643;--navink:#DCEFEA;--pri:#0C7F7A;--blue:#5CCBC6;--teal:#89C389}
+  :root[data-look="v3"][data-skin="leaf"]:not([data-theme="light"]){--bg:#0A1514;--surface:#11201F;--surface2:#182C2A;--line:#264240;--v3-line2:#3B5D5A;--ink:#E6F1EE;--ink2:#BDD0CB;--ink3:#94ABA6;--ok:#8FD18F;--okbg:#16321B;--info:#94C2D6;--infobg:#152E39;--mutebg:#182C2A;--today:#123230}}
+:root[data-skin="leaf"][data-theme="dark"]{--nav:#072624;--nav2:#072624;--navact:#0F4643;--navink:#DCEFEA;--pri:#0C7F7A;--blue:#5CCBC6;--teal:#89C389}
+:root[data-look="v3"][data-skin="leaf"][data-theme="dark"]{--bg:#0A1514;--surface:#11201F;--surface2:#182C2A;--line:#264240;--v3-line2:#3B5D5A;--ink:#E6F1EE;--ink2:#BDD0CB;--ink3:#94ABA6;--ok:#8FD18F;--okbg:#16321B;--info:#94C2D6;--infobg:#152E39;--mutebg:#182C2A;--today:#123230}
+:root[data-skin="calm"]{--nav:#1F3B4A;--nav2:#1F3B4A;--navact:#2F5568;--navink:#DFEAF0;--pri:#3B6B82;--blue:#325E73;--teal:#4F8F6E}
+:root[data-look="v3"][data-skin="calm"]{--bg:#F4F6F9;--surface:#FFFFFF;--surface2:#EAEFF3;--line:#D8E0E7;--v3-line2:#BDCAD5;--ink:#1B2A35;--ink2:#435462;--ink3:#566775;--ok:#1F7446;--okbg:#E3F3EA;--info:#2F6690;--infobg:#E4EEF6;--mutebg:#EAEFF3;--today:#E6EFF4}
+@media (prefers-color-scheme:dark){:root[data-skin="calm"]:not([data-theme="light"]){--nav:#12232E;--nav2:#12232E;--navact:#23404F;--navink:#DFEAF0;--pri:#3F7590;--blue:#93C3DA;--teal:#7CC09A}
+  :root[data-look="v3"][data-skin="calm"]:not([data-theme="light"]){--bg:#0D141A;--surface:#151F28;--surface2:#1E2B36;--line:#2D3E4C;--v3-line2:#465B6E;--ink:#E8EEF3;--ink2:#C1CDD7;--ink3:#9AABB9;--ok:#6FCB9A;--okbg:#133024;--info:#8FC0EA;--infobg:#162B3E;--mutebg:#1E2B36;--today:#1A303D}}
+:root[data-skin="calm"][data-theme="dark"]{--nav:#12232E;--nav2:#12232E;--navact:#23404F;--navink:#DFEAF0;--pri:#3F7590;--blue:#93C3DA;--teal:#7CC09A}
+:root[data-look="v3"][data-skin="calm"][data-theme="dark"]{--bg:#0D141A;--surface:#151F28;--surface2:#1E2B36;--line:#2D3E4C;--v3-line2:#465B6E;--ink:#E8EEF3;--ink2:#C1CDD7;--ink3:#9AABB9;--ok:#6FCB9A;--okbg:#133024;--info:#8FC0EA;--infobg:#162B3E;--mutebg:#1E2B36;--today:#1A303D}
+:root[data-skin="contrast"]{--nav:#00211F;--nav2:#00211F;--navact:#005550;--navink:#FFFFFF;--pri:#00524E;--blue:#004B47;--teal:#006B66}
+:root[data-look="v3"][data-skin="contrast"]{--bg:#FFFFFF;--surface:#FFFFFF;--surface2:#EFF2F2;--line:#87918F;--v3-line2:#566260;--ink:#000000;--ink2:#1E2827;--ink3:#33403E;--ok:#0B5A1E;--okbg:#E1F5E5;--bad:#8F1010;--badbg:#FDE7E5;--warn:#653B00;--warnbg:#FFF0D2;--org:#7A3300;--orgbg:#FFE9DA;--mute:#33403E;--info:#11455D;--infobg:#E1EFF5;--mutebg:#EFF2F2;--today:#DDF1EE}
+@media (prefers-color-scheme:dark){:root[data-skin="contrast"]:not([data-theme="light"]){--nav:#000000;--nav2:#000000;--navact:#005550;--navink:#FFFFFF;--pri:#00706B;--blue:#7FF0E6;--teal:#A8E6A8}
+  :root[data-look="v3"][data-skin="contrast"]:not([data-theme="light"]){--bg:#000000;--surface:#0A0F0F;--surface2:#171F1F;--line:#74827F;--v3-line2:#A3B0AE;--ink:#FFFFFF;--ink2:#EDF2F1;--ink3:#D3DCDA;--ok:#8FF0AC;--okbg:#06280F;--bad:#FFB3AB;--badbg:#380B0B;--warn:#FFD27A;--warnbg:#332200;--org:#FFC199;--orgbg:#371A06;--mute:#D3DCDA;--info:#A5DCF5;--infobg:#0A2836;--mutebg:#171F1F;--today:#06302D}}
+:root[data-skin="contrast"][data-theme="dark"]{--nav:#000000;--nav2:#000000;--navact:#005550;--navink:#FFFFFF;--pri:#00706B;--blue:#7FF0E6;--teal:#A8E6A8}
+:root[data-look="v3"][data-skin="contrast"][data-theme="dark"]{--bg:#000000;--surface:#0A0F0F;--surface2:#171F1F;--line:#74827F;--v3-line2:#A3B0AE;--ink:#FFFFFF;--ink2:#EDF2F1;--ink3:#D3DCDA;--ok:#8FF0AC;--okbg:#06280F;--bad:#FFB3AB;--badbg:#380B0B;--warn:#FFD27A;--warnbg:#332200;--org:#FFC199;--orgbg:#371A06;--mute:#D3DCDA;--info:#A5DCF5;--infobg:#0A2836;--mutebg:#171F1F;--today:#06302D}
+/* ---------- أماكن كانت بلون ثابت: تتبع السمة المختارة ---------- */
+:root[data-look="v3"] #gate{background-color:var(--nav)}
+.tp-head{background:linear-gradient(135deg,var(--nav,#003366),var(--pri,#0066CC))}
+:root[data-look="v3"] #qrFull .btn{color:var(--nav);border-color:var(--nav)}
+/* التباين العالي: حدود ظاهرة */
+:root[data-skin="contrast"] :is(.btn,.chip,.tab,input,select,textarea){border-color:var(--v3-line2,var(--line))}
+:root[data-skin="contrast"] .btn.p{border-color:var(--pri)}
+:root[data-skin="contrast"] :focus-visible{outline-width:3px}
+/* ---------- صفحة سمات الألوان: معاينة مصغرة ووصف ---------- */
+.skin .skp{position:relative;display:block;overflow:hidden;background:var(--pb);border:1px solid rgba(127,140,140,.35)}
+.skin .skp i{position:absolute;border-radius:4px}
+.skin .skp i:nth-child(1){inset-block:0;inset-inline-start:0;width:24%;border-radius:0;background:linear-gradient(var(--pa),var(--pa)) center 12px/60% 5px no-repeat,var(--pn)}
+.skin .skp i:nth-child(2){top:12px;inset-inline-start:31%;width:36%;height:8px;background:var(--pn)}
+.skin .skp i:nth-child(3){top:30px;inset-inline-start:31%;width:28%;height:40px;background:linear-gradient(var(--pa),var(--pa)) 0 100%/100% 4px no-repeat,var(--ps);box-shadow:0 0 0 1px rgba(127,140,140,.3)}
+.skin .skp i:nth-child(4){top:30px;inset-inline-start:64%;width:28%;height:18px;background:var(--pp)}
+.skin .skp i:nth-child(5){top:54px;inset-inline-start:64%;width:18%;height:16px;background:var(--pa)}
+.skin .skd{display:block;font-size:13px;line-height:1.6;color:var(--ink2);font-weight:400}

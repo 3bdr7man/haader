@@ -60,6 +60,7 @@ const snap = () => sql(`select md5(string_agg(col || id || data::text, '|' order
     sql(`update term set ends = '2027-01-20' where id = '1448-1'; update term_close set done_at = null, close_on = '2027-01-14' where term = '1448-1'`); check('تمديد الفصل يؤخر الإغلاق ولو كان الموعد المحفوظ أقدم', sql(`select term_close_date('1448-1')`) === '2027-01-21'); const x = tick(); check('فلا يُغلق أحد قبل ذلك', x.closed.length === 0 && st(4) === 'active|');
     sql(`update term set ends = '2027-01-07' where id = '1448-1'; update term_close set done_at = now() where term = '1448-1'`); sql(`set session_replication_role = replica; update doc_term set data = jsonb_set(data, '{rows}', (data->'rows') || '[{"id":"${id(6)}","name":"z"}]') where id = '91001'`); day('2027-01-17'); check('قبل التفعيل ما زال مغلقاً', st(6) === 'disabled|1448-1');
     r = await rpc('term_activate', { p_term: '1448-2', p_reason: null }, A); check('تفعيل الفصل الجديد يعيد المسجلين فيه', r.ok && st(6) === 'active|', [r.body && r.body.message, st(6)]);
+    const bk = sql(`select haader_backup.take('manual', 'اختبار')`); check('والاستعادة من نسخة احتياطية تعمل مع إعدادات الإغلاق', /"ok": true/.test(sql(`select haader_backup.restore(${bk}, 'استعادة ${bk}')`)));
   } finally { sql(real); }
   L.done('إغلاق الحسابات بنهاية الفصل وإعادة تفعيلها');
 })();

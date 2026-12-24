@@ -15,3 +15,5 @@
 .pwm-b.s1 i:nth-child(-n+1){background:#C0392B}.pwm-b.s2 i:nth-child(-n+2){background:#C77700}.pwm-b.s3 i:nth-child(-n+3){background:#2E7DBE}.pwm-b.s4 i{background:#1E7B4A}
 .pwm ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}.pwm li::before{content:"○";display:inline-block;inline-size:1.4em}.pwm li.ok::before{content:"✓";font-weight:700}
 .otpk{font-size:24px!important;letter-spacing:.4em;text-align:center!important;font-variant-numeric:tabular-nums}#gate .linkbtn:disabled{opacity:.6;cursor:default}
+.sc-k,.sc-k:hover{cursor:default;border-color:var(--line)}
+#main td small.sub{white-space:nowrap}.sv-ks+.panel{margin-top:14px}

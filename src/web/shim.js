@@ -271,7 +271,14 @@
     let c;
     try { c = await credentialsFor(user, pw); } catch (e) { throw new HErr(e.status === 0 ? e.message : 'تعذر الاتصال بالخادم. أعد المحاولة.', e.status); }
     try { keep(await authCall('token?grant_type=password', c)); }
-    catch (e) { throw new HErr(loginMessage(e), e.status, e.code); }
+    catch (e) {
+      let m = loginMessage(e);
+      if (/banned/i.test(e.code + e.message)) {   // مغلق بنهاية الفصل: يظهر السبب وموعد العودة بدل «معطّل»
+        const c = await rpc('login_closed', { p_user: user }).catch(() => null);
+        if (c) m = `أُغلق حسابك بنهاية ${c.term}. بياناتك محفوظة، ويعود الحساب تلقائياً عند تسجيلك في الفصل القادم${c.next ? `، وبدايته ${c.next}` : ''}.`;
+      } else if (e.status === 400) rpc('login_fail', { p_user: user }).catch(() => {});
+      throw new HErr(m, e.status, e.code);
+    }
     await afterAuth(true);
   }
   /* التحقق من كلمة المرور الحالية (لتغييرها) دون المساس بالجلسة */

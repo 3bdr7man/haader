@@ -2,7 +2,7 @@
 -- لا تاريخ مثبت هنا: كل المواعيد من جدول term ومن إعدادات term_close القابلة للتعديل، بتوقيت الرياض. لا يُحذف حساب ولا بيان.
 -- المدربون والمسؤولون والمشرفون خارج النطاق: العمل على trainee_account وحده.
 create table if not exists term_close (
-  term text primary key references term(id), work_end date, close_on date, days int[] not null default '{7,3,1}', auto boolean not null default true,
+  term text primary key, work_end date, close_on date, days int[] not null default '{7,3,1}', auto boolean not null default true,
   done_at timestamptz, updated_at timestamptz not null default now(), updated_by uuid);
 create table if not exists term_close_run (
   id bigint generated always as identity primary key, term text not null, kind text not null check (kind in ('close', 'undo', 'reopen', 'one')), src text not null default 'auto',
@@ -203,6 +203,23 @@ begin
   if p_run is null then return (select coalesce(jsonb_agg(jsonb_build_object('id', a.trainee_id, 'name', acct_name(a.trainee_id), 'term', a.closed_term, 'at', a.closed_at) order by a.trainee_id), '[]'::jsonb) from trainee_account a where a.closed_term is not null); end if;
   return (select coalesce(jsonb_agg(x || jsonb_build_object('name', acct_name(x->>'id'), 'now', (select case when a.closed_term is not null then 'closed' else a.st end from trainee_account a where a.trainee_id = x->>'id')) order by x->>'id'), '[]'::jsonb) from term_close_run r, jsonb_array_elements(r.items) x where r.id = p_run);
 end $$;
+
+-- بطاقة الحساب تفرّق بين المغلق بنهاية الفصل والمعطل يدوياً
+CREATE OR REPLACE FUNCTION public.acct_card(p_id text)
+ RETURNS jsonb
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+  select jsonb_build_object('id', p_id, 'name', acct_name(p_id), 'user', case when a.trainee_id is null then null else a.username end,
+    'email', acct_mask_mail(coalesce(nullif(t.email, ''), p_id || '@tvtc.edu.sa')), 'tel', acct_mask_tel(t.mobile),
+    'st', case when a.trainee_id is null then 'none' when a.st = 'disabled' then 'disabled' when a.last_login is null then 'never' else 'active' end,
+    'closed', a.closed_term, 'closed_at', a.closed_at, 'temp', coalesce(a.temp, false), 'temp_exp', a.temp_exp, 'temp_dead', coalesce(a.temp and a.temp_exp < now(), false),
+    'made', d.data->'made'->>'at', 'first', a.first_login, 'last', a.last_login, 'pw_at', d.data->>'pwAt',
+    'recovery', exists (select 1 from trainee_recovery x where x.trainee_id = p_id), 'secs', acct_secs(p_id), 'can', acct_can(p_id),
+    'open', (select r.id from pw_reset r where r.kind = 'trainee' and r.ref = p_id and r.status in ('new', 'link') order by r.at desc limit 1))
+  from (select 1) one left join trainee_account a on a.trainee_id = p_id left join trainee t on t.id = p_id
+    left join doc d on d.col = 'tacc' and d.id = p_id $function$;
 
 -- الإشعار النهائي في صفحة الدخول: لمن أُغلق حسابه بنهاية الفصل فقط
 create or replace function login_closed(p_user text) returns jsonb language sql stable security definer set search_path = public as $$

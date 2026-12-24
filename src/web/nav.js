@@ -16,7 +16,7 @@ if (document.getElementById('shell')) (() => {
     ['الإرشاد والسلوك', ['bdash', 'binbox', 'bviol', 'bcases', 'bpeople', 'bforms', 'breports']],
     ['التقارير والإحصائيات', ['rephub', 'reports', 'notice', 'tcompare']],
     ['إدارة الفصول التدريبية', ['terms', 'termdash', 'termsecs', 'calendar', 'termfind', 'termadmin']],
-    ['الإعدادات وإدارة المنصة', ['users', 'logins', 'org', 'prefs', 'theme', 'ctlops', 'ctlsync', 'taqni', 'log', 'devcenter']],
+    ['الإعدادات وإدارة المنصة', ['users', 'seccenter', 'logins', 'org', 'prefs', 'theme', 'ctlops', 'ctlsync', 'taqni', 'log', 'devcenter']],
     ['المساعدة', ['guide', 'perms']],
   ];
   const OTHER = 'أخرى';
@@ -39,6 +39,7 @@ if (document.getElementById('shell')) (() => {
     exc: 'M12 21a9 9 0 110-18 9 9 0 010 18zM12 7.5v5.5m0 3v.5',
     roster: 'M9 11a3.4 3.4 0 100-6.8A3.4 3.4 0 009 11zm-6 9a6.6 6.6 0 0112 0M15 8h6M15 12h6M17 16h4',
     advq: 'M10.5 17a6.5 6.5 0 110-13 6.5 6.5 0 010 13zm4.8-1.7L20 20M10.5 8v.2M10.5 10.5V14',
+    seccenter: 'M12 3l7.500 3v5.500c0 4.500-3 8-7.500 9.500-4.500-1.500-7.500-5-7.500-9.500V6zM9 12l2.200 2.200L15.500 10',
     pwreq: 'M7 10.5V8a5 5 0 0110 0v2.5M5 10.5h14v10H5zM12 14.5v2.5',
     ctlops: 'M4 5h16v10H4zM8 19h8M12 15v4M7.5 10h2l1.5-2.5 2 5 1.5-2.5h2',
     ctlsync: 'M4 9a8 8 0 0114-3l2 2M20 15a8 8 0 01-14 3l-2-2M20 4v4h-4M4 20v-4h4',

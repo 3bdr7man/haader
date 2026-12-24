@@ -5174,8 +5174,8 @@ function tGenPw(used) {
   return null;
 }
 const tAcc = (id) => A.raw.tacc[id] || null;
-const TST = { new: ['منشأ', 'info'], active: ['مفعّل', 'ok'], disabled: ['معطّل', 'bad'], none: ['لم يُنشأ', ''] };
-const tState = (a) => (!a ? 'none' : a.st === 'disabled' ? 'disabled' : a.first && a.first.at ? 'active' : 'new');
+const TST = { new: ['منشأ', 'info'], active: ['مفعّل', 'ok'], disabled: ['معطّل', 'bad'], closed: ['مغلق بنهاية الفصل', ''], none: ['لم يُنشأ', ''] };
+const tState = (a) => (!a ? 'none' : a.st === 'disabled' ? (a.closed ? 'closed' : 'disabled') : a.first && a.first.at ? 'active' : 'new');
 /* المتدربون في الشعب المسندة للمستخدم: حساب واحد لكل متدرب مهما تعددت شعبه */
 function tRoster() {
   const out = {}, all = isAdmin() || isHead() || isViewer();

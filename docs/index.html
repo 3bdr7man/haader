@@ -1699,7 +1699,7 @@ tr.dim td{opacity:.55}
 </div>
 <div id="toast" role="status" dir="rtl" hidden></div>
 <div id="tip" dir="rtl" hidden></div>
-<script>window.HAADER_CFG={"url": "https://urtdulwbpabslicxtsoa.supabase.co", "key": "sb_publishable_6VS8qehDCUIjjOOgB6hchg_w9J-4ubi"};window.HAADER_BUILD="2438600c1f0b";</script>
+<script>window.HAADER_CFG={"url": "https://urtdulwbpabslicxtsoa.supabase.co", "key": "sb_publishable_6VS8qehDCUIjjOOgB6hchg_w9J-4ubi"};window.HAADER_BUILD="96adc427e10c";</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" crossorigin="anonymous"></script>
 <script>
 /* ====================================================================
@@ -8230,6 +8230,8 @@ if (document.getElementById('shell') && window.HAADER_WEB) (() => {
     refresh();
   }
   if (F.mode === 'reset') checkToken();
+  /* رابط الاستعادة القادم من صفحة دخول مسار (حساب واحد للمنصتين) */
+  else if (location.hash === '#forgot') { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* */ } W.S.ready && setTimeout(() => { if (W.S.phase === 'login') ACT['pw-forgot'](); }, 400); }
   /* فتح رابط آخر والصفحة مفتوحة (تغيّر الجزء بعد # دون إعادة تحميل) */
   window.addEventListener('hashchange', () => {
     const m2 = /(?:^#|&)reset=([0-9a-f]{64})(?:&|$)/.exec(location.hash || ''); if (!m2) return;

@@ -2,7 +2,7 @@
 -- التراجع: rollback/40_masar.sql
 create table if not exists masar_doc (path text primary key, col text not null, id text not null, data jsonb not null, owner uuid, upd timestamptz not null default clock_timestamp());
 create index if not exists masar_doc_col on masar_doc (col, upd);
-create table if not exists masar_state (uid uuid primary key, who text not null, data jsonb not null, upd timestamptz not null default clock_timestamp());
+create table if not exists masar_state (uid uuid, term text not null default '', who text not null, data jsonb not null, upd timestamptz not null default clock_timestamp(), primary key (uid, term));
 create table if not exists masar_lock (path text primary key, holder text not null, exp timestamptz not null);
 create table if not exists masar_key (build text primary key, k text not null, at timestamptz not null default now());
 create table if not exists masar_peer (room text, uid uuid, name text not null, jt timestamptz not null default clock_timestamp(), seen timestamptz not null default clock_timestamp(), body jsonb, primary key (room, uid));
@@ -67,8 +67,8 @@ begin
   if p !~ '^[A-Za-z0-9_]+(/[A-Za-z0-9_][A-Za-z0-9_.-]*)+$' or length(p) > 200 then return false; end if;
   if c = 'config' then
     if op = 'r' then return k <> 'trainee' or i not like 'roster\_%'; end if;
-    if i ~ '^(roster|secs)' then return false; end if;                                   -- الكشف من حاضر، والشعب لها دالتها
-    if k = 'admin' then return true; end if;
+    if i in ('roster', 'secs') then return false; end if;                                -- الكشف من حاضر، والشعب لها دالتها
+    if k = 'admin' then return true; end if;                                             -- ومنه حفظ كشف فصل منتهٍ: config/roster_<الفصل>
     return k = 'trainer' and (i in ('trainers', 'remedial', 'xams', 'xbank', 'exams') or (i = 'hw' and coalesce((w->'perms'->>'grading')::boolean, false)));
   elsif c in ('results', 'xm', 'fails') then
     if k = 'trainee' then return i = me; end if;
@@ -103,7 +103,12 @@ declare w jsonb := masar_need(); d jsonb;
 begin
   if not masar_may(w, p_path, 'r') then raise exception 'لا تملك صلاحية قراءة هذه البيانات.' using errcode = '42501'; end if;
   if p_path = 'config/roster' then return masar_roster(w); elsif p_path = 'config/trainers' then return masar_trainers(w); end if;
-  select masar_view(w, path, col, data) into d from masar_doc where path = p_path; return d;
+  select masar_view(w, path, col, data) into d from masar_doc where path = p_path;
+  if d is null and p_path ~ '^config/roster_1[4-9][0-9]{2}-[123]$' then                   -- كشف فصل آخر من أرشيف حاضر إن لم يُحفظ في مسار
+    select jsonb_build_object('strict', true, 'at', '', 'items', jsonb_agg(jsonb_build_array(masar_hid(x.r->>'id'), x.r->>'name', t.id) order by t.id, x.o)) into d
+    from doc_term t, lateral jsonb_array_elements(t.data->'rows') with ordinality x(r, o)
+    where t.term = substr(p_path, 15) and t.col = 'sections' and t.id in (select masar_secs()) and x.r->>'id' ~ '^[0-9]{6,12}$' having count(*) > 0;
+  end if; return d;
 end $$;
 create or replace function masar_list(p_col text, p_desc text default null, p_limit int default null) returns jsonb language plpgsql stable security definer set search_path = public as $$
 declare w jsonb := masar_need(); r jsonb;
@@ -177,21 +182,24 @@ begin
 end $$;
 
 -- تقدم المستخدم كاملاً: يتبعه بين الأجهزة بدل بقائه في متصفح واحد
-create or replace function masar_state_get() returns jsonb language plpgsql stable security definer set search_path = public as $$
-begin perform masar_need(); return (select jsonb_build_object('s', data, 'v', upd::text) from masar_state where uid = auth.uid()); end $$;
-create or replace function masar_state_put(p_data jsonb, p_base text default null) returns jsonb language plpgsql security definer set search_path = public as $$
+create or replace function masar_state_get(p_term text default '') returns jsonb language plpgsql stable security definer set search_path = public as $$
+begin perform masar_need(); return (select jsonb_build_object('s', data, 'v', upd::text) from masar_state where uid = auth.uid() and term = p_term); end $$;
+create or replace function masar_state_put(p_data jsonb, p_base text default null, p_term text default '') returns jsonb language plpgsql security definer set search_path = public as $$
 declare w jsonb := masar_need(); cur masar_state%rowtype;
 begin
+  if p_term !~ '^(1[4-9][0-9]{2}-[123])?$' then raise exception 'فصل غير صحيح.' using errcode = '22023'; end if;
   if jsonb_typeof(p_data) <> 'object' or pg_column_size(p_data) > 700000 then raise exception 'حجم التقدم أكبر من المسموح.' using errcode = '22023'; end if;
-  select * into cur from masar_state where uid = auth.uid() for update;
+  select * into cur from masar_state where uid = auth.uid() and term = p_term for update;
   if found and cur.upd::text is distinct from p_base then return jsonb_build_object('conflict', true, 's', cur.data, 'v', cur.upd::text); end if;
-  insert into masar_state values (auth.uid(), w->>'u', p_data) on conflict (uid) do update set data = excluded.data, upd = clock_timestamp() returning * into cur;
+  insert into masar_state values (auth.uid(), p_term, w->>'u', p_data) on conflict (uid, term) do update set data = excluded.data, upd = clock_timestamp() returning * into cur;
   return jsonb_build_object('v', cur.upd::text);
 end $$;
 
 -- الإقلاع: الهوية، ومفتاح محتوى الصفحة لمن دخل وحده
 create or replace function masar_boot(p_build text) returns jsonb language plpgsql stable security definer set search_path = public as $$
-declare w jsonb := masar_need(); begin return w || jsonb_build_object('uid', auth.uid(), 'now', clock_timestamp(), 'key', (select k from masar_key where build = p_build)); end $$;
+declare w jsonb := masar_need(); begin return w || jsonb_build_object('uid', auth.uid(), 'now', clock_timestamp(),
+  'temp', case when w->>'k' = 'trainee' then coalesce((select temp from trainee_account where trainee_id = w->>'u'), false)
+    else coalesce((select (d.data->>'mustChange')::boolean from app_user a join doc d on d.col = 'accounts' and d.id = a.legacy_id where a.id = auth.uid()), false) end, 'key', (select k from masar_key where build = p_build)); end $$;
 
 -- غرف العمل الجماعي: حضور ورسائل قصيرة العمر
 create or replace function masar_room(p_room text, p_since bigint default null, p_presence jsonb default null, p_msgs jsonb default '[]', p_leave boolean default false) returns jsonb language plpgsql security definer set search_path = public as $$
@@ -202,6 +210,7 @@ begin
   if p_leave then delete from masar_peer where room = p_room and uid = auth.uid(); return '{}'; end if;
   if w->>'k' = 'trainee' and p_presence ? 'h' then p_presence := p_presence || jsonb_build_object('h', w->>'h'); end if;   -- لا ينتحل أحد زميله
   insert into masar_peer (room, uid, name, body) values (p_room, auth.uid(), w->>'name', p_presence) on conflict (room, uid) do update set seen = clock_timestamp(), body = coalesce(excluded.body, masar_peer.body);
+  if jsonb_array_length(p_msgs) > 0 then perform pg_advisory_xact_lock(hashtextextended('masar_room:' || p_room, 0)); end if;   -- رسائل متزامنة: ترتيب الأرقام هو ترتيب الحفظ، فلا تفوت القارئ رسالة
   for m in select * from jsonb_array_elements(p_msgs) loop insert into masar_msg (room, uid, topic, body) values (p_room, auth.uid(), left(m->>0, 30), m->1); end loop;
   if random() < 0.02 then delete from masar_msg where at < clock_timestamp() - interval '10 minutes'; delete from masar_peer where seen < clock_timestamp() - interval '10 minutes'; end if;
   select coalesce(max(id), 0) into last from masar_msg where room = p_room;
@@ -227,7 +236,9 @@ begin
     if p = 'config/secs' then s := s + 1; continue; end if;
     if p ~ '^config/roster' then d := jsonb_build_object('at', d->'at', 'items', (select coalesce(jsonb_agg(jsonb_build_array(x->0, x->1, x->2)), '[]') from jsonb_array_elements(d->'items') x)); if p = 'config/roster' then p := 'config/roster_before'; end if; end if;
     if p = 'config/trainers' then d := masar_strip(d); end if;
-    insert into masar_doc (path, col, id, data, owner) values (p, regexp_replace(p, '/[^/]+$', ''), regexp_replace(p, '^.*/', ''), d, null) on conflict (path) do nothing;   -- لا يُستبدل ما كُتب في المنصة الجديدة
+    insert into masar_doc (path, col, id, data, owner) values (p, regexp_replace(p, '/[^/]+$', ''), regexp_replace(p, '^.*/', ''), d, null)
+      on conflict (path) do update set data = excluded.data, upd = clock_timestamp()       -- لا يُستبدل ما كُتب في المنصة الجديدة، إلا سجل تعديل أنشأه بيان الإصدار ولم يمسه أحد
+      where masar_doc.col = 'dev' and masar_doc.data->>'src' = 'build' and masar_doc.data->'hist' = '[]' and masar_doc.data is distinct from excluded.data;
     if found then n := n + 1; else s := s + 1; end if;
   end loop; return jsonb_build_object('added', n, 'kept', s, 'bad', bad);
 end $$;

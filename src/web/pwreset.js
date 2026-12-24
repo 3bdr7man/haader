@@ -87,6 +87,8 @@ if (document.getElementById('shell') && window.HAADER_WEB) (() => {
     refresh();
   }
   if (F.mode === 'reset') checkToken();
+  /* رابط الاستعادة القادم من صفحة دخول مسار (حساب واحد للمنصتين) */
+  else if (location.hash === '#forgot') { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* */ } W.S.ready && setTimeout(() => { if (W.S.phase === 'login') ACT['pw-forgot'](); }, 400); }
   /* فتح رابط آخر والصفحة مفتوحة (تغيّر الجزء بعد # دون إعادة تحميل) */
   window.addEventListener('hashchange', () => {
     const m2 = /(?:^#|&)reset=([0-9a-f]{64})(?:&|$)/.exec(location.hash || ''); if (!m2) return;

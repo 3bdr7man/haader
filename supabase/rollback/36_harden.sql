@@ -2,7 +2,7 @@
 drop trigger if exists b0_sec_guard on doc; drop function if exists sec_doc_guard(), sess_clean();
 do $$ begin if exists (select 1 from pg_extension where extname = 'pg_cron') then perform cron.unschedule('haader-sess-clean'); end if; exception when others then null; end $$;
 drop policy if exists ad_insert on audit; create policy ad_insert on audit for insert to authenticated with check (by_id = auth.uid());
-grant insert, update, delete, truncate on audit to anon, authenticated;
+grant insert, truncate on audit to authenticated;
 grant execute on function ctl_bump(text), ctl_log(text, text, text, text, text, text), advisor_of(text) to authenticated;
 grant all on roster_import to anon;
 CREATE OR REPLACE FUNCTION public.login_salt(p_user text)

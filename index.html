@@ -4225,7 +4225,7 @@ const gCanUnlock = (crn) => gMay(crn);
 const gNotMine = (crn) => `لا يمكن تنفيذ هذا الإجراء: الشعبة ${crn} مسندة إلى ${gOwnerName(crn)}، وهي لك للاطلاع فقط.`;
 const gMarks = (crn) => A.raw.gmarks[crn] || { g: {} };
 const gSecs = () => Object.values(A.raw.gsec).filter((s) => s && s.crn && gList(s.crn)).sort((a, b) => String(a.code).localeCompare(String(b.code), 'ar') || String(a.crn).localeCompare(String(b.crn)));
-const gSt = (sec) => G.status(sec, gMarks(sec.crn), gNow(), gSet());
+const gSt = (sec) => { const st = G.status(sec, gMarks(sec.crn), gNow(), gSet()), r = window.HAADER_RB && window.HAADER_RB(sec.crn); return r ? Object.assign(st, { label: r.label, tone: r.tone, why: r.why, ry: r.done }) : st; };
 const gReady = () => !!(A.got.gsec && A.got.gmarks);
 const gCourses = () => { const o = {}; gSecs().forEach((s) => { (o[s.code] = o[s.code] || { code: s.code, name: s.name, secs: [] }).secs.push(s); }); return Object.values(o); };
 
@@ -5676,7 +5676,7 @@ function hKpi() {
   try { const a = alertRows(m); o.near = a.near.length; o.reached = a.reached.length; } catch (e) { /* */ }
   try { o.viol = Object.values(A.raw.bviol || {}).filter((v) => v && v.status && !/مغلق|ملغ/.test(v.status)).length; } catch (e) { /* */ }
   try { o.cases = Object.values(A.raw.bcase || {}).filter((c) => c && c.status && !/مغلق/.test(c.status)).length; } catch (e) { /* */ }
-  try { const secs = gSecs().filter((s) => gList(s.crn)); o.gopen = secs.filter((s) => { const k = gSt(s).k; return k !== 'closed' && k !== 'synced'; }).length; o.gready = secs.filter((s) => gSt(s).k === 'ready' || gSt(s).k === 'sched').length; } catch (e) { /* */ }
+  try { const secs = gSecs().filter((s) => gList(s.crn)); o.gopen = secs.filter((s) => { const t = gSt(s); return t.k !== 'closed' && t.k !== 'synced' && !t.ry; }).length; o.gready = secs.filter((s) => gSt(s).k === 'ready' || gSt(s).k === 'sched').length; } catch (e) { /* */ }
   try { o.tacc = tRoster().filter((x) => tMine(x)).filter((x) => { const a = tAcc(x.id); return !a || !(a.deliv && a.deliv.at); }).length; } catch (e) { /* */ }
   try { o.urgent = hInbox().filter((r) => r.p === 1).length; } catch (e) { /* */ }
   return o;

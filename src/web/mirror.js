@@ -272,7 +272,10 @@ if (document.getElementById('shell') && !window.HAADER_WEB) (() => {
     acct_close: "acct_close((a->>'p_req')::bigint, a->>'p_action')",
     acct_log: "acct_log(coalesce((a->>'p_limit')::int, 300))",
     grade_edit_set: "grade_edit_set(a->'p')",
-    grade_edit_log: "grade_edit_log(coalesce(a->'p', '{}'::jsonb))"
+    grade_edit_log: "grade_edit_log(coalesce(a->'p', '{}'::jsonb))",
+    rayat_read_get: "rayat_read_get(a->>'p_crn')", grade_board: 'grade_board()',
+    rayat_read_save: "rayat_read_save(a->'p')",
+    grade_sync_apply: "grade_sync_apply(a->'p')"
   };
   async function rpc(fn, args) {
     if (!RPC[fn]) throw new Error('عملية غير معروفة.');

@@ -179,7 +179,7 @@ if (document.getElementById('shell')) (() => {
   }
   function pwBox(force) {
     const w = document.createElement('div'); w.className = 'tp-modal'; w.dir = 'rtl';
-    w.innerHTML = `<form class="tp-card stack" data-tpf="pw"><h2>${force ? 'غيّر كلمة المرور المؤقتة' : 'تغيير كلمة المرور'}</h2>${force ? '<p class="sub">دخلت بكلمة مرور مؤقتة. اختر كلمة مرور خاصة بك لتكمل الدخول.</p>' : ''}
+    w.innerHTML = `<form class="tp-card stack" data-tpf="pw" data-tid="${esc((P.data && P.data.id) || '')}"><h2>${force ? 'غيّر كلمة المرور المؤقتة' : 'تغيير كلمة المرور'}</h2>${force ? '<p class="sub">دخلت بكلمة مرور مؤقتة. اختر كلمة مرور خاصة بك لتكمل الدخول.</p>' : ''}
       <label>كلمة المرور الجديدة<input type="password" id="tpN" dir="ltr" minlength="8" autocomplete="new-password" required></label><label>تأكيدها<input type="password" id="tpR" dir="ltr" minlength="8" autocomplete="new-password" required></label>
       <div class="err" id="tpE" hidden></div><div class="row"><button class="btn p" type="submit">حفظ</button><button class="btn" type="button" data-tp="${force ? 'out' : 'close'}">${force ? 'خروج' : 'إلغاء'}</button></div></form>`;
     document.body.appendChild(w); setTimeout(() => $('#tpN').focus(), 30);
@@ -199,9 +199,8 @@ if (document.getElementById('shell')) (() => {
     ev.preventDefault(); ev.stopPropagation();
     const n = $('#tpN').value, r = $('#tpR').value, e = $('#tpE');
     const fail = (t) => { e.hidden = false; e.textContent = t; };
-    if (n.length < 8) return fail('كلمة المرور 8 أحرف على الأقل.');
+    const pt = window.HAADER_PWR.test(n, P.data && P.data.id); if (!pt.ok) return fail(pt.err);
     if (n !== r) return fail('كلمتا المرور غير متطابقتين.');
-    if (/^\d+$/.test(n) || n === (P.data && P.data.id)) return fail('اختر كلمة مرور لا تكون أرقاماً فقط ولا رقمك التدريبي.');
     try {
       const salt = Array.from(crypto.getRandomValues(new Uint8Array(16)), (x) => x.toString(16).padStart(2, '0')).join('');
       const hash = await W.pbkdf2(n, salt, 150000);

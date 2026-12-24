@@ -9,3 +9,9 @@
 .pwh{display:grid;gap:8px;margin:10px 0}.pwh button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:1px;padding:11px 14px;min-height:48px;align-content:center;border:1px solid var(--line,#C9D4E0);border-radius:12px}.pwh button:hover{border-color:var(--blue,#0066CC)}.pwh button:focus-visible{outline:3px solid var(--blue,#0066CC);outline-offset:2px}.pwh b{font-size:15px}.pwh small{font-size:13px;opacity:.85}
 .pwhl{margin:8px 0 14px;padding-inline-start:20px;display:grid;gap:6px;font-size:15px;line-height:1.700}
 @media (max-width:900px){.ac-t td.ac-c:empty{display:none!important}#main .ac-t td.ac-a{justify-content:stretch}.ac-t .ac-a .btn{flex:1;min-height:42px}.ac-t td>div,.ac-b td>div{text-align:end;min-width:0}.ac-t td.nm>div,.ac-b td.nm>div{text-align:start}}
+
+/* قوة كلمة المرور ومتطلباتها، ورمز التحقق */
+.pwm{display:grid;gap:5px;font-size:13px;margin:-2px 0 2px}.pwm-b{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.pwm-b i{height:5px;border-radius:3px;background:var(--line,#D5DEE9)}
+.pwm-b.s1 i:nth-child(-n+1){background:#C0392B}.pwm-b.s2 i:nth-child(-n+2){background:#C77700}.pwm-b.s3 i:nth-child(-n+3){background:#2E7DBE}.pwm-b.s4 i{background:#1E7B4A}
+.pwm ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}.pwm li::before{content:"○";display:inline-block;inline-size:1.4em}.pwm li.ok::before{content:"✓";font-weight:700}
+.otpk{font-size:24px!important;letter-spacing:.4em;text-align:center!important;font-variant-numeric:tabular-nums}#gate .linkbtn:disabled{opacity:.6;cursor:default}

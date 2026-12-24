@@ -1323,6 +1323,12 @@ tr.dim td{opacity:.55}
 .pwhl{margin:8px 0 14px;padding-inline-start:20px;display:grid;gap:6px;font-size:15px;line-height:1.700}
 @media (max-width:900px){.ac-t td.ac-c:empty{display:none!important}#main .ac-t td.ac-a{justify-content:stretch}.ac-t .ac-a .btn{flex:1;min-height:42px}.ac-t td>div,.ac-b td>div{text-align:end;min-width:0}.ac-t td.nm>div,.ac-b td.nm>div{text-align:start}}
 
+/* قوة كلمة المرور ومتطلباتها، ورمز التحقق */
+.pwm{display:grid;gap:5px;font-size:13px;margin:-2px 0 2px}.pwm-b{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.pwm-b i{height:5px;border-radius:3px;background:var(--line,#D5DEE9)}
+.pwm-b.s1 i:nth-child(-n+1){background:#C0392B}.pwm-b.s2 i:nth-child(-n+2){background:#C77700}.pwm-b.s3 i:nth-child(-n+3){background:#2E7DBE}.pwm-b.s4 i{background:#1E7B4A}
+.pwm ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}.pwm li::before{content:"○";display:inline-block;inline-size:1.4em}.pwm li.ok::before{content:"✓";font-weight:700}
+.otpk{font-size:24px!important;letter-spacing:.4em;text-align:center!important;font-variant-numeric:tabular-nums}#gate .linkbtn:disabled{opacity:.6;cursor:default}
+
 
 /* ---------- تعديل درجات المتدربين ---------- */
 .ge-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;align-items:end}.ge-f label,.ge-why{display:grid;gap:4px;font-size:13px;font-weight:600}
@@ -1643,7 +1649,7 @@ tr.dim td{opacity:.55}
 </div>
 <div id="toast" role="status" dir="rtl" hidden></div>
 <div id="tip" dir="rtl" hidden></div>
-<script>window.HAADER_CFG={"url": "https://urtdulwbpabslicxtsoa.supabase.co", "key": "sb_publishable_6VS8qehDCUIjjOOgB6hchg_w9J-4ubi"};window.HAADER_BUILD="7a158accfe4c";</script>
+<script>window.HAADER_CFG={"url": "https://urtdulwbpabslicxtsoa.supabase.co", "key": "sb_publishable_6VS8qehDCUIjjOOgB6hchg_w9J-4ubi"};window.HAADER_BUILD="49850acf849f";</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" crossorigin="anonymous"></script>
 <script>
 /* ====================================================================
@@ -7398,6 +7404,48 @@ if (window.HAADER_WEB) (() => {
 })();
 
 /* ====================================================================
+   قواعد كلمة المرور الجديدة ومؤشر قوتها (نسخة الويب): استعادة كلمة المرور، وتغييرها للمتدرب والمدرب.
+   كلمة المرور لا تغادر المتصفح (يصل الخادم بصمة PBKDF2)، فالفحص هنا لا في الخادم.
+   ==================================================================== */
+(() => {
+  const COMMON = new Set(('password passw0rd password1 password12 password123 pass1234 pass12345 p@ssw0rd p@ssword qwerty12 qwerty123 qwertyuiop qwer1234 asdf1234 asdfghjkl zxcvbnm1 zxcvbnm123 1q2w3e4r 1q2w3e4r5t 1qaz2wsx q1w2e3r4 ' +
+    'abc12345 abcd1234 abcdefg1 a1234567 a12345678 a123456789 aa123456 aa112233 aa12345678 admin123 admin1234 administrator welcome1 welcome123 letmein1 iloveyou iloveyou1 football1 monkey123 dragon123 sunshine1 princess1 superman1 ' +
+    'saudi123 saudi1234 ksa12345 riyadh123 bisha123 bisha1234 tvtc1234 tvtc2026 haader123 hader123 masar123 test1234 user1234 student1 student123 trainee1 trainee123 trainer1 trainer123 cisco123 cisco1234 network1 network123 computer1 ' +
+    'mohammed1 mohammed123 mohamed123 ahmed123 ahmed1234 abdullah1 abdullah123 abdulrahman1 khalid123 allah123 changeme changeme1 temp1234 secret123 google123').split(' '));
+  const SEQ = ['01234567890', '09876543210', 'abcdefghijklmnopqrstuvwxyz', 'qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
+  const plain = (p) => p.toLowerCase().replace(/[٠-٩]/g, (c) => '٠١٢٣٤٥٦٧٨٩'.indexOf(c));
+  /* كلمة شائعة: من القائمة ولو أُضيفت إليها أرقام أو رموز في آخرها، أو محرف مكرر، أو تتابع لوحة المفاتيح */
+  function weak(p) {
+    const s = plain(p), core = s.replace(/[^a-z0-9]+$/, '');
+    if (COMMON.has(s) || COMMON.has(core) || COMMON.has(core.replace(/@/g, 'a').replace(/0/g, 'o'))) return true;
+    if (new Set(s).size <= 3 || /^(.{1,4})\1+$/.test(s)) return true;
+    const cov = SEQ.reduce((m, q) => { for (let n = Math.min(q.length, s.length); n >= 5; n--) for (let i = 0; i + n <= q.length; i++) if (s.includes(q.substr(i, n))) return Math.max(m, n); return m; }, 0);
+    return cov > 0 && s.length - cov < 4;
+  }
+  function test(p, login) {
+    p = String(p || ''); const u = plain(String(login || '')).split('@')[0];
+    const own = !!u && u.length >= 4 && plain(p).includes(u);
+    const R = [['8 أحرف على الأقل', p.length >= 8], ['حرف واحد ورقم واحد على الأقل', /\p{L}/u.test(p) && /\p{Nd}/u.test(p)], ['لا تتضمن الرقم التدريبي أو اسم المستخدم', !!p && !own], ['ليست كلمة شائعة أو سهلة التخمين', p.length >= 8 && !weak(p)]];
+    const ok = R.every((x) => x[1]);
+    const kinds = [/[a-z]/, /[A-Z]/, /\p{Nd}/u, /[^\p{L}\p{Nd}]/u].filter((x) => x.test(p)).length;
+    const sc = !p ? 0 : !ok ? 1 : p.length >= 14 || (p.length >= 12 && kinds >= 3) ? 4 : p.length >= 10 && kinds >= 3 ? 3 : 2;
+    return { ok, rules: R, score: sc, label: ['', 'ضعيفة', 'مقبولة', 'جيدة', 'قوية'][sc], err: ok ? '' : own ? 'لا تتضمن كلمة المرور رقمك التدريبي أو اسم المستخدم.' : p.length < 8 ? 'كلمة المرور 8 أحرف على الأقل.' : /^\p{Nd}+$/u.test(p) ? 'لا تكن كلمة المرور أرقاماً فقط: أضف حروفاً.' : !R[1][1] ? 'اجعل في كلمة المرور حرفاً ورقماً على الأقل.' : 'هذه كلمة شائعة أو سهلة التخمين. اختر غيرها.' };
+  }
+  const html = (t) => `<div class="pwm-b s${t.score}" role="img" aria-label="قوة كلمة المرور: ${t.label || 'لم تُكتب بعد'}"><i></i><i></i><i></i><i></i></div><small>${t.score ? 'قوة كلمة المرور: <b>' + t.label + '</b>' : 'متطلبات كلمة المرور'}</small><ul>${t.rules.map((x) => `<li class="${x[1] ? 'ok' : ''}">${x[0]}</li>`).join('')}</ul>`;
+  const loginOf = (id) => { try { return id === 'prN' ? ((window.HAADER_PW && window.HAADER_PW.F.check) || {}).login : id === 'cpN' ? (A.me && A.me.username) : (window.HAADER_WEB && window.HAADER_WEB.S && window.HAADER_WEB.S.trainee) || ((document.querySelector('[data-tid]') || {}).dataset || {}).tid; } catch (e) { return ''; } };
+  /* المؤشر يُضاف تلقائياً تحت حقل الكلمة الجديدة في كل نماذج التغيير */
+  const IDS = ['prN', 'tpN', 'cpN'];
+  function mount(i) {
+    let m = i.parentNode.parentNode.querySelector('.pwm'); if (!m) { m = document.createElement('div'); m.className = 'pwm'; m.id = i.id + 'M'; i.parentNode.insertAdjacentElement('afterend', m); i.setAttribute('aria-describedby', m.id); }
+    const h = html(test(i.value, loginOf(i.id))); if (m.innerHTML !== h) m.innerHTML = h;
+  }
+  document.addEventListener('focusin', (e) => { if (e.target && IDS.includes(e.target.id)) mount(e.target); });
+  document.addEventListener('input', (e) => { if (e.target && IDS.includes(e.target.id)) mount(e.target); });
+  window.HAADER_PWR = { test };
+  pwRuleErr = function (p, r, u) { const t = test(p, u && u.username); return t.err || (p !== r ? 'كلمة المرور الجديدة وتأكيدها غير متطابقين.' : ''); };   // eslint-disable-line no-func-assign
+})();
+
+/* ====================================================================
    طبقة مشتركة بين نسخة الويب ونسخة Claude:
    - إظهار كلمة المرور وإخفاؤها في كل خانة كلمة مرور
    - اسم القسم تحت شعار المؤسسة في القائمة الجانبية
@@ -7736,7 +7784,7 @@ if (document.getElementById('shell')) (() => {
   }
   function pwBox(force) {
     const w = document.createElement('div'); w.className = 'tp-modal'; w.dir = 'rtl';
-    w.innerHTML = `<form class="tp-card stack" data-tpf="pw"><h2>${force ? 'غيّر كلمة المرور المؤقتة' : 'تغيير كلمة المرور'}</h2>${force ? '<p class="sub">دخلت بكلمة مرور مؤقتة. اختر كلمة مرور خاصة بك لتكمل الدخول.</p>' : ''}
+    w.innerHTML = `<form class="tp-card stack" data-tpf="pw" data-tid="${esc((P.data && P.data.id) || '')}"><h2>${force ? 'غيّر كلمة المرور المؤقتة' : 'تغيير كلمة المرور'}</h2>${force ? '<p class="sub">دخلت بكلمة مرور مؤقتة. اختر كلمة مرور خاصة بك لتكمل الدخول.</p>' : ''}
       <label>كلمة المرور الجديدة<input type="password" id="tpN" dir="ltr" minlength="8" autocomplete="new-password" required></label><label>تأكيدها<input type="password" id="tpR" dir="ltr" minlength="8" autocomplete="new-password" required></label>
       <div class="err" id="tpE" hidden></div><div class="row"><button class="btn p" type="submit">حفظ</button><button class="btn" type="button" data-tp="${force ? 'out' : 'close'}">${force ? 'خروج' : 'إلغاء'}</button></div></form>`;
     document.body.appendChild(w); setTimeout(() => $('#tpN').focus(), 30);
@@ -7756,9 +7804,8 @@ if (document.getElementById('shell')) (() => {
     ev.preventDefault(); ev.stopPropagation();
     const n = $('#tpN').value, r = $('#tpR').value, e = $('#tpE');
     const fail = (t) => { e.hidden = false; e.textContent = t; };
-    if (n.length < 8) return fail('كلمة المرور 8 أحرف على الأقل.');
+    const pt = window.HAADER_PWR.test(n, P.data && P.data.id); if (!pt.ok) return fail(pt.err);
     if (n !== r) return fail('كلمتا المرور غير متطابقتين.');
-    if (/^\d+$/.test(n) || n === (P.data && P.data.id)) return fail('اختر كلمة مرور لا تكون أرقاماً فقط ولا رقمك التدريبي.');
     try {
       const salt = Array.from(crypto.getRandomValues(new Uint8Array(16)), (x) => x.toString(16).padStart(2, '0')).join('');
       const hash = await W.pbkdf2(n, salt, 150000);
@@ -8061,6 +8108,14 @@ if (document.getElementById('shell') && window.HAADER_WEB) (() => {
       if (!it) return { key: 'pw-help', inner: `<h2>مساعدة في الدخول</h2><p class="sub">اختر ما يواجهك.</p><div class="pwh">${Object.entries(ISS).map(([k, x]) => `<button type="button" data-act="pw-iss" data-k="${k}"><b>${x[0]}</b>${x[1] ? `<small>${x[1]}</small>` : ''}</button>`).join('')}</div><p class="sub gatehelp"><button type="button" class="linkbtn" data-act="pw-track">متابعة طلب سابق</button></p>${back}` };
       return { key: 'pw-help-' + F.iss, inner: `<h2>${it[0]}</h2><ul class="pwhl">${it[2].map((x) => `<li>${esc(x)}</li>`).join('')}</ul><div class="stack">${it[3] ? '<button type="button" class="btn p" data-act="pw-recover">لدي رمز استعادة</button>' : ''}<button type="button" class="btn ${it[3] ? '' : 'p'}" data-act="pw-ask">إرسال طلب</button></div><p class="sub gatehelp"><button type="button" class="linkbtn" data-act="pw-help">مشكلة أخرى</button></p>${back}` };
     }
+    if (F.mode === 'otp') return { key: 'pw-otp' + (F.busy ? 'b' : '') + (F.err ? 'e' + F.err.length : ''), inner: `<h2>نسيت كلمة المرور؟</h2><p class="sub">اكتب بياناتك المسجلة، ويصلك رمز تحقق تعيّن به كلمة مرور جديدة بنفسك.</p>
+        <form class="stack" data-pwo novalidate><label>الرقم التدريبي أو اسم المستخدم<input type="text" id="poU" dir="ltr" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="100" value="${esc(F.v || '')}"></label>
+        <label>${F.ch && F.ch.sms ? 'البريد الرسمي أو رقم الجوال المسجل' : 'البريد الرسمي المسجل'}<input type="${F.ch && F.ch.sms ? 'text' : 'email'}" id="poC" dir="ltr" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="200" placeholder="بريدك في الكلية" value="${esc(F.c || '')}"></label><p class="sub">بريد المتدرب: الرقم التدريبي@tvtc.edu.sa</p>
+        <div id="poE" class="err" role="alert" ${F.err ? '' : 'hidden'}>${esc(F.err)}</div><button class="btn p" type="submit" ${F.busy ? 'disabled' : ''}>${F.busy ? 'جارٍ التحقق…' : 'التحقق من الهوية وإرسال رمز التحقق'}</button></form><p class="sub gatehelp"><button type="button" class="linkbtn" data-act="pw-recover">لدي رمز استعادة</button></p>${back}` };
+    if (F.mode === 'code') return { key: 'pw-code' + (F.busy ? 'b' : '') + (F.err ? 'e' + F.err.length : '') + (F.cn || 0), inner: `<h2>أدخل رمز التحقق</h2><div class="okbox" role="status">إن كانت بياناتك مطابقة للمسجل فقد أرسلنا رمزاً من 6 أرقام إلى ${F.c.indexOf('@') > 0 ? 'بريدك' : 'جوالك'}. الرمز صالح 10 دقائق ولمرة واحدة. تحقق من البريد غير الهام أيضاً.</div>
+        <form class="stack" data-pwoc novalidate><label>رمز التحقق<input type="text" id="poK" class="otpk" dir="ltr" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••"></label>
+        <div id="poKE" class="err" role="alert" ${F.err ? '' : 'hidden'}>${esc(F.err)}</div><button class="btn p" type="submit" ${F.busy ? 'disabled' : ''}>${F.busy ? 'جارٍ التحقق…' : 'تأكيد الرمز'}</button></form>
+        <p class="sub gatehelp"><button type="button" class="linkbtn" data-act="pw-again" id="poA" ${F.at && Date.now() - F.at < 60000 ? 'disabled' : ''}>إرسال رمز جديد</button> <button type="button" class="linkbtn" data-act="pw-otp">تعديل البيانات</button> <button type="button" class="linkbtn" data-act="pw-help">لم يصلني الرمز</button></p>${back}` };
     if (F.mode === 'recover') return { key: 'pw-rec' + (F.busy ? 'b' : '') + (F.err ? 'e' + F.err.length : ''), inner: `<h2>الاستعادة برمزك</h2><p class="sub">الرمز الذي أنشأته من بوابتك: 20 حرفاً ورقماً.</p><form class="stack" data-pwrc novalidate><label>الرقم التدريبي<input type="text" id="rcU" dir="ltr" inputmode="numeric" autocomplete="username" maxlength="40" value="${esc(F.v || '')}"></label><label>رمز الاستعادة<input type="text" id="rcC" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX" value="${esc(F.c || '')}"></label>
         <div id="rcE" class="err" role="alert" ${F.err ? '' : 'hidden'}>${esc(F.err)}</div><button class="btn p" type="submit" ${F.busy ? 'disabled' : ''}>${F.busy ? 'جارٍ التحقق…' : 'متابعة'}</button></form><p class="sub gatehelp"><button type="button" class="linkbtn" data-act="pw-ask">ليس لدي رمز: إرسال طلب</button></p>${back}` };
     if (F.mode === 'track') return { key: 'pw-track' + (F.busy ? 'b' : '') + (F.err ? 'e' + F.err.length : '') + (F.tr ? F.tr.st + (F.tn || 0) : ''), inner: `<h2>متابعة الطلب</h2><form class="stack" data-pwtr novalidate><label>رقم المتابعة<input type="text" id="trC" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="XXXX-XXXX" value="${esc(F.c || '')}"></label>
@@ -8079,17 +8134,17 @@ if (document.getElementById('shell') && window.HAADER_WEB) (() => {
         <button class="btn p" id="pfB" type="submit" ${F.busy ? 'disabled' : ''}>${F.busy ? 'جارٍ الإرسال…' : 'إرسال الطلب'}</button></form>${as === 'trainee' ? '<p class="sub gatehelp"><button type="button" class="linkbtn" data-act="pw-recover">لدي رمز استعادة</button></p>' : ''}${back}` };
     }
     if (F.mode === 'reset') {
-      if (F.done) return { key: 'pw-done', inner: `<h2>تغيّرت كلمة المرور</h2><div class="okbox" role="status">عُيّنت كلمة المرور الجديدة للحساب <b dir="ltr">${esc(F.done)}</b>. سجّل الدخول بها الآن.</div><p class="sub gatehelp"><button type="button" class="btn p" data-act="pw-back">تسجيل الدخول</button></p>` };
+      if (F.done) return { key: 'pw-done', inner: `<h2>تغيّرت كلمة المرور</h2><div class="okbox" role="status">عُيّنت كلمة المرور الجديدة للحساب <b dir="ltr">${esc(F.done)}</b>. أُنهيت الجلسات السابقة على كل الأجهزة. سجّل الدخول بها الآن.</div><p class="sub gatehelp"><button type="button" class="btn p" data-act="pw-back">تسجيل الدخول</button></p>` };
       const c = F.check;
       if (!c) return { key: 'pw-check', inner: '<h2>إعادة تعيين كلمة المرور</h2><p class="sub">جارٍ التحقق من الرابط…</p><div class="gspin" aria-hidden="true"></div>' };
       if (!c.ok) {
         const why = c.why === 'used' ? 'استُخدم هذا الرابط من قبل.' : c.why === 'expired' ? 'انتهت صلاحية هذا الرابط.' : c.why === 'net' ? 'تعذر التحقق من الرابط الآن. تحقق من الاتصال وأعد فتحه.' : 'هذا الرابط غير صالح.';
         return { key: 'pw-bad' + c.why, inner: `<h2>إعادة تعيين كلمة المرور</h2><div class="err" role="alert">${why}</div><p class="sub">اطلب رابطاً جديداً من «نسيت كلمة المرور؟».</p><p class="sub gatehelp"><button type="button" class="btn" data-act="pw-forgot">طلب جديد</button> <button type="button" class="linkbtn" data-act="pw-back">العودة إلى تسجيل الدخول</button></p>` };
       }
-      return { key: 'pw-reset' + (F.busy ? 'b' : '') + (F.err ? 'e' + F.err.length : ''), inner: `<h2>تعيين كلمة مرور جديدة</h2><p class="sub">للحساب <b dir="ltr">${esc(c.login || '')}</b>. الرابط صالح مرة واحدة حتى ${esc(tm(c.exp))}.</p>
-        <form class="stack" data-pwr novalidate><label>كلمة المرور الجديدة (8 أحرف فأكثر)<input type="password" id="prN" dir="ltr" autocomplete="new-password" minlength="8"></label><label>تأكيد كلمة المرور<input type="password" id="prR" dir="ltr" autocomplete="new-password" minlength="8"></label>
+      return { key: 'pw-reset' + (F.busy ? 'b' : '') + (F.err ? 'e' + F.err.length : ''), inner: `<h2>تعيين كلمة مرور جديدة</h2><p class="sub">للحساب <b dir="ltr">${esc(c.login || '')}</b>. ${F.otp ? 'أكمل قبل' : 'الرابط صالح مرة واحدة حتى'} ${esc(tm(c.exp))}.</p>
+        <form class="stack" data-pwr novalidate><label>كلمة المرور الجديدة<input type="password" id="prN" dir="ltr" autocomplete="new-password" minlength="8"></label><label>تأكيد كلمة المرور<input type="password" id="prR" dir="ltr" autocomplete="new-password" minlength="8"></label>
         <div id="prE" class="err" role="alert" ${F.err ? '' : 'hidden'}>${esc(F.err)}</div>
-        <button class="btn p" id="prB" type="submit" ${F.busy ? 'disabled' : ''}>${F.busy ? 'جارٍ الحفظ…' : 'حفظ كلمة المرور'}</button></form>${back}` };
+        <button class="btn p" id="prB" type="submit" ${F.busy ? 'disabled' : ''}>${F.busy ? 'جارٍ الحفظ…' : 'حفظ كلمة المرور الجديدة'}</button></form>${back}` };
     }
     return null;
   }
@@ -8115,9 +8170,30 @@ if (document.getElementById('shell') && window.HAADER_WEB) (() => {
   ACT['pw-recover'] = () => { const u = document.getElementById('pfU'); to({ mode: 'recover', v: (u && u.value) || F.v || '', c: '' }); };
   ACT['pw-track'] = () => to({ mode: 'track', c: F.code || '' });
   ACT['pw-code'] = async () => { try { await navigator.clipboard.writeText(F.code || ''); toast('نُسخ رقم المتابعة.'); } catch (e) { toast('انسخ الرقم يدوياً: ' + F.code); } };
-  ACT['pw-forgot'] = () => { F.iss = 'forgot'; F.n = ''; F.mode = 'forgot'; F.sent = false; F.err = ''; F.v = ''; F.as = F.as || 'trainee'; refresh(); foc(); };
+  /* قناة الرمز: يسأل الخادم مرة واحدة. إن لم تُفعّل بعد يبقى مسار الطلب السابق كما هو */
+  const FN = () => (W.sb && W.sb.u ? W.sb.u + '/functions/v1/pw-otp' : '');
+  async function call(body) {
+    const c = new AbortController(), t = setTimeout(() => c.abort(), body ? 20000 : 5000);
+    try { const r = await fetch(FN(), { method: body ? 'POST' : 'GET', signal: c.signal, headers: Object.assign({ apikey: W.sb.k }, body ? { 'content-type': 'application/json' } : {}), body: body ? JSON.stringify(body) : undefined }); return Object.assign({ status: r.status }, await r.json().catch(() => ({}))); } finally { clearTimeout(t); }
+  }
+  let chP = null; const channels = () => (chP = chP || call().then((r) => { F.ch = r.status === 200 && (r.email || r.sms) ? r : null; return F.ch; }).catch(() => { chP = null; return null; }));
+  let tick = 0; const wait = () => { clearInterval(tick); tick = setInterval(() => { const b = document.getElementById('poA'), s = Math.ceil((60000 - (Date.now() - F.at)) / 1000); if (!b || s <= 0) { clearInterval(tick); if (b) { b.disabled = false; b.textContent = 'إرسال رمز جديد'; } return; } b.disabled = true; b.textContent = `إرسال رمز جديد بعد ${s} ث`; }, 500); };
+  async function sendCode() {
+    F.busy = true; F.err = ''; refresh(); let r;
+    try { r = await call({ login: F.v, contact: F.c }); } catch (e) { r = { status: 0 }; }
+    F.busy = false;
+    if (r.ok) { F.oid = r.id; F.at = Date.now(); F.cn = (F.cn || 0) + 1; F.mode = 'code'; refresh(); foc(); wait(); return; }
+    F.err = r.why === 'limited' ? 'محاولات كثيرة من هذا الاتصال. أعد المحاولة بعد ساعة، أو استخدم «مساعدة في الدخول».' : 'تعذر الإرسال الآن. تحقق من الاتصال وأعد المحاولة.'; refresh();
+  }
+  ACT['pw-otp'] = () => to({ mode: 'otp' });
+  ACT['pw-again'] = () => { if (!F.busy && Date.now() - (F.at || 0) >= 60000) sendCode(); };
+  ACT['pw-forgot'] = async () => {
+    if (FN()) { const m0 = F.mode; const c = await channels(); if (F.mode !== m0) return; if (c) { to({ mode: 'otp', iss: 'forgot', v: F.v || '', c: '' }); return; } }
+    oldForgot();
+  };
+  const oldForgot = () => { F.iss = 'forgot'; F.n = ''; F.mode = 'forgot'; F.sent = false; F.err = ''; F.v = ''; F.as = F.as || 'trainee'; refresh(); foc(); };
   document.addEventListener('change', (ev) => { const r = ev.target; if (r && r.name === 'pwas') { const u = document.getElementById('pfU'), n = document.getElementById('pfN'); F.v = u ? u.value : F.v; F.n = n ? n.value : F.n; F.as = r.value; F.err = ''; refresh(); foc(); } });
-  ACT['pw-back'] = () => { F.mode = ''; F.iss = ''; F.tr = null; F.c = ''; F.n = ''; F.sent = false; F.err = ''; F.token = ''; F.check = null; F.done = ''; refresh(); };
+  ACT['pw-back'] = () => { F.mode = ''; F.iss = ''; F.tr = null; F.c = ''; F.n = ''; F.sent = false; F.err = ''; F.token = ''; F.check = null; F.done = ''; F.otp = false; F.oid = ''; refresh(); };
 
   document.addEventListener('submit', async (ev) => {
     const f = ev.target;
@@ -8131,6 +8207,25 @@ if (document.getElementById('shell') && window.HAADER_WEB) (() => {
       catch (e) { F.err = 'تعذر إرسال الطلب الآن. تحقق من الاتصال وأعد المحاولة.'; }
       F.busy = false; refresh();
       return;
+    }
+    if (f.matches && f.matches('form[data-pwo]')) {
+      ev.preventDefault(); ev.stopPropagation(); if (F.busy) return;
+      F.v = codeFmt($('#poU').value).trim().toLowerCase(); F.c = codeFmt($('#poC').value).trim().toLowerCase();
+      const fail = (t) => { F.err = t; refresh(); };
+      if (!F.v) return fail('اكتب رقمك التدريبي أو اسم المستخدم.');
+      if (/^\d+$/.test(F.v) && F.v.length !== 9) return fail('الرقم التدريبي 9 أرقام.');
+      const isMail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(F.c), isTel = F.ch && F.ch.sms && /^(\+?966|00966|0)?5\d{8}$/.test(F.c.replace(/[\s-]/g, ''));
+      if (!isMail && !isTel) return fail(F.ch && F.ch.sms ? 'اكتب بريدك الرسمي أو رقم جوالك المسجل.' : 'اكتب بريدك الرسمي كاملاً.');
+      await sendCode(); return;
+    }
+    if (f.matches && f.matches('form[data-pwoc]')) {
+      ev.preventDefault(); ev.stopPropagation(); if (F.busy) return;
+      const k = codeFmt($('#poK').value).replace(/\D/g, ''), fail = (t) => { F.err = t; F.busy = false; F.cn = (F.cn || 0) + 1; refresh(); foc(); wait(); };
+      if (k.length !== 6) return fail('الرمز 6 أرقام.');
+      F.busy = true; F.err = ''; refresh();
+      let r; try { r = await W.rpc('otp_verify', { p_id: F.oid, p_code: k }); } catch (e) { return fail('تعذر التحقق الآن. تحقق من الاتصال وأعد المحاولة.'); }
+      if (!r || !r.ok) return fail('الرمز غير صحيح أو انتهت صلاحيته. بعد 5 محاولات اطلب رمزاً جديداً.');
+      Object.assign(F, { mode: 'reset', token: r.token, otp: true, oid: '', check: null, done: '', err: '', busy: false, c: '' }); refresh(); checkToken(); return;
     }
     if (f.matches && f.matches('form[data-pwrc]')) {
       ev.preventDefault(); ev.stopPropagation();
@@ -8155,9 +8250,8 @@ if (document.getElementById('shell') && window.HAADER_WEB) (() => {
       ev.preventDefault(); ev.stopPropagation();
       const n = $('#prN').value, r = $('#prR').value, login = (F.check && F.check.login) || '';
       const fail = (t) => { F.err = t; F.busy = false; refresh(); };
-      if (n.length < 8) return fail('كلمة المرور 8 أحرف على الأقل.');
+      const pt = window.HAADER_PWR.test(n, login); if (!pt.ok) return fail(pt.err);
       if (n !== r) return fail('كلمتا المرور غير متطابقتين.');
-      if (/^\d+$/.test(n) || n.toLowerCase() === login.toLowerCase()) return fail('اختر كلمة مرور لا تكون أرقاماً فقط ولا اسم المستخدم أو الرقم التدريبي.');
       F.busy = true; F.err = ''; refresh();
       try {
         const salt = Array.from(crypto.getRandomValues(new Uint8Array(16)), (x) => x.toString(16).padStart(2, '0')).join('');
@@ -11179,7 +11273,7 @@ if (document.getElementById('shell')) (() => {
   ACT['sv-f'] = (e) => { const v = e.dataset.v; if (v === 'msg') { setTab('msg'); return; } S.f.st = v; setTab('all'); };
   ACT['sv-no'] = () => { S.no = !S.no; }; ACT['sv-more'] = () => { S.n += 100; render(true); }; ACT['sv-re'] = () => { S.err = ''; loadS(true); };
   ACT['sv-read'] = async () => { try { await RPC('svc_notif_read', { p_ids: null }); await loadS(true); render(true); } catch (e) { toast(errMsg(e, 'تعذر الحفظ.')); } };
-  ACT['sv-nt'] = (e) => { const { ref, t, id } = e.dataset; RPC('svc_notif_read', { p_ids: [+id] }).then(() => loadS(true)).catch(() => { /* */ }); if (t === 'msg') { setTab('msg'); ACT['sv-conv']({ dataset: { id: ref } }); } else if (t === 'block' || t === 'unblock') setTab('blk'); else if (getR(ref)) ACT['sv-open']({ dataset: { id: ref } }); else { setTab('all'); toast('الطلب في الطريق. أعد المحاولة بعد لحظات.'); } };
+  ACT['sv-nt'] = (e) => { const { ref, t, id } = e.dataset; RPC('svc_notif_read', { p_ids: [+id] }).then(() => loadS(true)).catch(() => { /* */ }); if (t === 'pw') { go('logins'); return; } if (t === 'msg') { setTab('msg'); ACT['sv-conv']({ dataset: { id: ref } }); } else if (t === 'block' || t === 'unblock') setTab('blk'); else if (getR(ref)) ACT['sv-open']({ dataset: { id: ref } }); else { setTab('all'); toast('الطلب في الطريق. أعد المحاولة بعد لحظات.'); } };
   CHG['sv-f'] = (el) => { S.f[el.dataset.k] = el.value; if (el.dataset.k === 'code') S.f.crn = ''; el.blur(); A.dirty = false; render(true); }; CHG['sv-sort'] = (el) => { S.sort = el.value; el.blur(); A.dirty = false; render(true); };
   let qt = null; document.addEventListener('input', (ev) => { if (!ev.target || ev.target.id !== 'svQ') return; S.f.q = ev.target.value; clearTimeout(qt); qt = setTimeout(() => { const p = (document.getElementById('svQ') || {}).selectionStart; A.dirty = false; render(true); const n = document.getElementById('svQ'); if (n) { n.focus({ preventScroll: true }); try { n.setSelectionRange(p, p); } catch (e) { /* */ } } }, 250); });
   ['sv-no', 'sv-open', 'sv-tab', 'sv-f', 'sv-more', 'sv-att', 'sv-gr', 'sv-re'].forEach((k) => VIEW_ACTS.add(k)); ['sv-f', 'sv-sort'].forEach((k) => VIEW_CHG.add(k));
@@ -11187,7 +11281,7 @@ if (document.getElementById('shell')) (() => {
   /* ---------- القائمة ومركز الإشعارات والصلاحيات ---------- */
   NAV.forEach(([, L]) => { const i = L.findIndex((x) => x[0] === 'dreq'); if (i >= 0 && !L.some((x) => x[0] === 'svc')) L.splice(i, 0, ['svc', 'إدارة طلبات المتدربين']); });
   HICON.svc = 'M4 5h16v11H9l-5 4zM8 9h8M8 12h5';
-  NAV_BADGE.svc = () => (A.me && !isViewer() && !PAST ? newN() + msgN() + xN('notifs', (n) => !n.read_at && n.type === 'block') : 0);
+  NAV_BADGE.svc = () => (A.me && !isViewer() && !PAST ? newN() + msgN() + xN('notifs', (n) => !n.read_at && (n.type === 'block' || n.type === 'pw')) : 0);
   const inbox0 = hInbox;
   hInbox = function () { const out = inbox0.apply(this, arguments); try { if (A.me && !isViewer() && !PAST) { const R = rowsS().filter((r) => own(r.crn) && kindOf(r) !== 'dreq'), n = R.filter((r) => r.status === 'new').length, w = R.filter((r) => r.status === 'review').length, m = msgN(); if (n) out.unshift({ p: 1, kind: 'طلبات', text: `${cnt(n, 'طلب أو اعتراض جديد', 'طلبان جديدان', 'طلبات واعتراضات جديدة', 'طلباً واعتراضاً جديداً')} من متدربي شعبك`, view: 'svc' }); if (w) out.push({ p: 2, kind: 'طلبات', text: `${cnt(w, 'طلب واحد', 'طلبان', 'طلبات', 'طلباً')} قيد المراجعة ${w === 1 ? 'ينتظر' : 'تنتظر'} قرارك`, view: 'svc' }); if (m) out.push({ p: 2, kind: 'رسائل', text: `${cnt(m, 'رسالة غير مقروءة', 'رسالتان غير مقروءتين', 'رسائل غير مقروءة', 'رسالة غير مقروءة')} من قادة الشعب`, view: 'svc' }); } } catch (e) { /* لا يمنع بقية الإشعارات */ } return out; };
   try { PCAP.push(['خدمات المتدرب الإلكترونية', [['مراجعة الطلبات والاعتراضات', 'للمتابعة، وفي شعبه بالقرار', 'شعبه وحده', 'للمتابعة دون قرار', '—', 'تقديمها ومتابعة طلباته'], ['القرار وتعديل الحضور أو الدرجة بموجبه', 'شعبه وحده', 'شعبه وحده', '—', '—', '—'], ['تعيين قائد الشعبة', 'كل الشعب', 'شعبه وحده', '—', '—', '—'], ['مراسلة قائد الشعبة', '—', 'رسائل القادة إليه', '—', '—', 'قائد شعبته وحده'], ['إيقاف التواصل وإعادته', 'الإعادة', 'الإعادة في شعبه', '—', '—', 'القائد في شعبته'], ['إعدادات الخدمات', 'نعم', '—', '—', '—', '—']].map((r) => r.slice(0, PROLE.length + 1))]); } catch (e) { /* المصفوفة تبقى كما هي */ }

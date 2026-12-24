@@ -117,6 +117,33 @@ if (document.getElementById('shell')) (() => {
       </tbody></table></div>` : '<div class="gnote info">لم تُنشأ أعوام تدريبية بعد.</div>';
     return `${head}${legend}${tbl}${cmpPanel()}`;
   };
+  /* ---------- تقويم الفصل القادم: يظهر في «التقويم التدريبي» قبل بدء الفصل، للاطلاع ---------- */
+  const CAL = { t: null, d: {}, err: '' };
+  const calTerms = () => (W && !VIEW ? allTerms().filter((t) => t.status === 'future' && t.starts) : []);
+  const calNow = VIEWS.calendar;
+  VIEWS.calendar = () => {
+    const L = calTerms(); if (!L.length) { if (live() && !T.st) load(); return calNow(); }
+    if (CAL.t && !L.some((t) => t.id === CAL.t)) CAL.t = null;
+    const tab = (id, l) => `<button class="btn s ${(CAL.t || '') === id ? 'p' : ''}" data-act="cal-term" data-t="${esc(id)}" aria-pressed="${(CAL.t || '') === id}">${esc(l)}</button>`;
+    const tabs = `<div class="row" role="group" aria-label="تقويم أي فصل" style="margin-bottom:10px">${tab('', window.HAADER_TERMS.active ? label(window.HAADER_TERMS.active) : 'الفصل الحالي')}${L.map((t) => tab(t.id, `${label(t)} (قادم)`)).join('')}</div>`;
+    if (!CAL.t) return tabs + calNow();
+    const t = termBy(CAL.t), rows = CAL.d[CAL.t], hd = (x) => `<div class="head"><div><h1>التقويم التدريبي</h1><div class="sub">${esc(label(t))}: ${esc(when(t))} (${esc(whenG(t))}). يُعتمد تلقائياً في المنصة عند بدء الفصل.</div></div>${x || ''}</div>`;
+    if (!rows) return tabs + hd() + (CAL.err ? `<div class="gnote bad">${esc(CAL.err)} <button class="btn s" data-act="cal-term" data-t="${esc(CAL.t)}">إعادة المحاولة</button></div>` : '<div class="gnote info">جارٍ التحميل…</div>');
+    if (!rows.length) return tabs + hd() + '<div class="gnote info">لم يُحفظ تقويم هذا الفصل بعد.</div>';
+    const weeks = [...new Set(rows.map((r) => r[3]))], w = weeks.includes(A.calWeek) ? A.calWeek : '';
+    // ملخص المناسبات: كل مناسبة ومدتها، دون عطل نهاية الأسبوع
+    const ev = []; rows.forEach((r) => { if (!r[4] || r[4] === 'عطلة نهاية الأسبوع') return; const l = ev.find((x) => x.n === r[4]); if (l) l.b = r; else ev.push({ n: r[4], a: r, b: r }); });
+    return `${tabs}${hd(`<div class="row"><label class="row">الأسبوع <select id="calW" data-change="cal-week"><option value="">كل الأسابيع</option>${weeks.map((x) => `<option ${x === w ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></label></div>`)}
+      <section class="panel"><h2>مناسبات الفصل</h2><div class="tw"><table><thead><tr><th>المناسبة</th><th class="n">من</th><th class="n">إلى</th></tr></thead><tbody>${ev.map((x) => `<tr><td>${esc(x.n)}</td><td class="n">${esc(x.a[1])} (${gregText(x.a[0])})</td><td class="n">${esc(x.b[1])} (${gregText(x.b[0])})</td></tr>`).join('')}</tbody></table></div></section>
+      <section class="panel"><div class="tw"><table><thead><tr><th class="n">الميلادي</th><th class="n">الهجري</th><th>اليوم</th><th>الأسبوع التدريبي</th><th>المناسبة</th><th class="n">يوم تدريبي</th></tr></thead><tbody>${rows.filter((r) => !w || r[3] === w).map((r) => `<tr><td class="n">${gregText(r[0])}</td><td class="n">${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td class="n">${r[5] === 'نعم' ? '<span class="chip ok">نعم</span>' : '<span class="chip">لا</span>'}</td></tr>`).join('')}</tbody></table></div></section>`;
+  };
+  ACT['cal-term'] = async (e) => {
+    const t = e.dataset.t; CAL.t = t || null; CAL.err = ''; A.calWeek = ''; render(true);
+    if (!t || CAL.d[t]) return;
+    try { const r = await W.api('doc_term?term=eq.' + encodeURIComponent(t) + '&col=eq.meta&id=eq.calendar&select=data'); CAL.d[t] = (r && r[0] && r[0].data && r[0].data.rows) || []; } catch (x) { CAL.err = errMsg(x, 'تعذر تحميل التقويم.'); }
+    if (A.view === 'calendar') render(true);
+  };
+
   const pc = (a, b) => (b ? Math.round((a / b) * 1000) / 10 : null);
   const pcT = (a, b) => (b ? `${pc(a, b)}%` : '—');
   const CMP = [['courses', 'المقررات'], ['sections', 'الشعب'], ['trainees', 'المتدربون'], ['trainers', 'المدربون'], ['att', 'اكتمال الحضور'], ['gr', 'اكتمال رصد الدرجات'], ['exams', 'الاختبارات'], ['syncs', 'عمليات المزامنة'], ['qr', 'جلسات QR'], ['warnings', 'الإنذارات'], ['dreq', 'طلبات رفع الحرمان']];

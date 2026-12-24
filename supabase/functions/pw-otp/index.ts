@@ -1,6 +1,8 @@
 // منصة حاضر: إرسال رمز التحقق لاستعادة كلمة المرور.
 // GET  → القنوات المفعّلة. POST {login, contact} → {ok, id} والرد واحد، طابقت البيانات أم لم تطابق.
-// الأسرار (في إعدادات الوظائف لا في الشيفرة): BREVO_API_KEY و OTP_SENDER (بريد مرسل موثّق عند المزوّد).
+// الأسرار (في إعدادات الوظائف لا في الشيفرة): OTP_SENDER بريد المرسل، ومعه أحد مزوّدين:
+//   GMAIL_APP_PASSWORD كلمة تطبيق لبريد Gmail المرسل (المنفذ 465، فالمنفذان 25 و587 محجوبان في Supabase)،
+//   أو BREVO_API_KEY. إن وُجد الاثنان استُخدم Gmail.
 // لا يُسجَّل الرمز ولا البريد في أي سجل.
 const env = (k: string) => Deno.env.get(k) ?? '';
 const ORIGIN = env('OTP_ORIGIN') || 'https://3bdr7man.github.io';
@@ -21,22 +23,38 @@ const mail = (code: string, mins: number) => `<!doctype html><html lang="ar" dir
 <p dir="ltr" style="font-size:32px;letter-spacing:8px;font-weight:700;text-align:center;background:#eef3f9;border-radius:8px;padding:14px;margin:0 0 16px">${code}</p>
 <p style="line-height:1.8;margin:0">الرمز صالح ${mins} دقائق ولمرة واحدة. لا تعطه لأحد، ولن يطلبه منك مدربك ولا إدارة المنصة. إن لم تطلب استعادة كلمة المرور فتجاهل هذه الرسالة، وكلمة مرورك لم تتغير.</p></div></body></html>`;
 
+const SUBJECT = 'رمز التحقق لاستعادة كلمة المرور', NAME = 'منصة حاضر';
+const gmailPass = () => env('GMAIL_APP_PASSWORD').replace(/\s+/g, '');
+
+async function viaGmail(to: string, html: string) {
+  const { default: nodemailer } = await import('npm:nodemailer@11.1.0');
+  const t = nodemailer.createTransport({
+    host: env('SMTP_HOST') || 'smtp.gmail.com', port: Number(env('SMTP_PORT') || 465), secure: true, auth: { user: env('OTP_SENDER'), pass: gmailPass() },
+    connectionTimeout: 10000, greetingTimeout: 10000, socketTimeout: 15000, disableFileAccess: true, disableUrlAccess: true,
+  });
+  // رمز الخطأ وحده يُسجَّل: نص رد الخادم قد يحوي البريد
+  try { await t.sendMail({ from: { name: NAME, address: env('OTP_SENDER') }, to, subject: SUBJECT, html }); return ''; } catch (e) { return 'smtp ' + ((e as { code?: string }).code || 'error'); } finally { t.close(); }
+}
+
+async function viaBrevo(to: string, html: string) {
+  const x = await fetch((env('BREVO_URL') || 'https://api.brevo.com') + '/v3/smtp/email', {
+    method: 'POST', signal: AbortSignal.timeout(15000), headers: { accept: 'application/json', 'api-key': env('BREVO_API_KEY'), 'content-type': 'application/json' },
+    body: JSON.stringify({ sender: { name: NAME, email: env('OTP_SENDER') }, to: [{ email: to }], subject: SUBJECT, htmlContent: html }),
+  });
+  await x.body?.cancel(); return x.ok ? '' : 'http ' + x.status;
+}
+
 async function send(r: { id: string; to: string; code: string; mins: number }) {
-  let ok = false, err = '';
-  try {
-    const x = await fetch((env('BREVO_URL') || 'https://api.brevo.com') + '/v3/smtp/email', {
-      method: 'POST', signal: AbortSignal.timeout(15000), headers: { accept: 'application/json', 'api-key': env('BREVO_API_KEY'), 'content-type': 'application/json' },
-      body: JSON.stringify({ sender: { name: 'منصة حاضر', email: env('OTP_SENDER') }, to: [{ email: r.to }], subject: 'رمز التحقق لاستعادة كلمة المرور', htmlContent: mail(r.code, r.mins) }),
-    });
-    ok = x.ok; if (!ok) err = 'http ' + x.status; await x.body?.cancel();
-  } catch (e) { err = (e as Error).name; }
+  let err = '';
+  try { err = await (gmailPass() ? viaGmail : viaBrevo)(r.to, mail(r.code, r.mins)); } catch (e) { err = (e as Error).name || 'error'; }
+  const ok = !err;
   try { await rpc('otp_sent', { p_id: r.id, p_ok: ok, p_err: err || null }); } catch { console.error('otp_sent failed'); }
   if (!ok) console.error('otp mail failed', err);
 }
 
 Deno.serve(async (req: Request) => {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
-  const email = !!(env('BREVO_API_KEY') && env('OTP_SENDER'));
+  const email = !!(env('OTP_SENDER') && (gmailPass() || env('BREVO_API_KEY')));
   if (req.method === 'GET') return json({ email, sms: false });
   if (req.method !== 'POST') return json({ ok: false }, 405);
   if (!email) return json({ ok: false, why: 'off' }, 503);

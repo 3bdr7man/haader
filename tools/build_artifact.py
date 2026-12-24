@@ -43,6 +43,10 @@ post = web('shared.js') + '\n' + web('portal.js') + '\n' + web('timeline.js') + 
 assert '</script' not in post
 rep('\nboot();\n', '\n' + post + '\nboot();\n')
 
+# شعار المنصة في الواجهات
+import brand
+s = brand.apply(s)
+
 out = R / 'dist/artifact'
 out.mkdir(parents=True, exist_ok=True)
 (out / 'index.html').write_text(s, encoding='utf8')

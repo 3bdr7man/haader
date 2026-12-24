@@ -47,6 +47,10 @@ post = web('post.js') + '\n' + web('pwrules.js') + '\n' + web('shared.js') + '\n
 assert '</script' not in post
 rep('\nboot();\n', '\n' + post + '\nboot();\n')
 
+# شعار المنصة في الواجهات
+import brand
+s = brand.apply(s)
+
 # 4) طبقة الاتصال: قبل كل شيفرة المنصة
 shim = web('shim.js')
 assert '</script' not in shim

@@ -56,6 +56,7 @@ if (document.getElementById('shell')) (() => {
     P.busy = true; P.err = ''; paint();
     try {
       P.data = P.pv ? (W ? await W.rpc('trainee_preview', { p_id: P.pv }) : localData(P.pv)) : await W.rpc('trainee_me', {});
+      if (!P.pv && P.data && window.HAADER_SKIN) window.HAADER_SKIN.portal(P.data.meta);
       const meta = P.data.meta || {};
       P.m = H.build({ sections: P.data.sections, marks: P.data.marks, notes: {}, calendar: (meta.calendar || {}).rows || [], settings: meta.settings || {}, excuses: (meta.excuses || {}).rows || [], reinstated: (meta.reinstated || {}).rows || [] });
     } catch (e) { P.err = e.message || 'تعذر تحميل بياناتك.'; }

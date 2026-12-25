@@ -81,7 +81,7 @@ const shellUp = (p) => p.waitForFunction(() => typeof A !== 'undefined' && A.me 
   console.log('\n— المدرب يراجع ويقرر —');
   const t = await page(browser);
   await login(t, 't.ahmed', PW.t1); await shellUp(t);
-  await t.waitForSelector('#nav a[data-v="dreq"]');
+  await t.waitForSelector('#nav a[data-v="dreq"]', { state: 'attached' });
   const badge = await t.$eval('#nav a[data-v="dreq"] i', (i) => (i.hidden ? 0 : +i.textContent));
   check('شارة الطلبات الجديدة في القائمة', badge >= 1, badge);
   await t.evaluate(() => document.querySelector('#nav a[data-v="dreq"]').click());

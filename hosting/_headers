@@ -5,3 +5,12 @@
 
 /haader/version.json
   Cache-Control: no-store
+
+/haader/sw.js
+  Cache-Control: no-cache
+
+/haader/app.webmanifest
+  Content-Type: application/manifest+json
+
+/haader/masar/app.webmanifest
+  Content-Type: application/manifest+json

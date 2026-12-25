@@ -26,7 +26,7 @@ def rep(old, new, count=1):
 
 
 # 1) الأنماط
-rep('</style>\n<div id="gate"', '\n' + web('web.css') + '\n' + web('shared.css') + '\n' + web('grades.css') + '\n' + web('theme-v2.css') + '\n' + web('dreq.css') + '\n' + web('att.css') + '\n' + web('gboard.css') + '\n' + web('svc.css') + '\n' + web('rein.css') + '\n' + web('acct.css') + '\n' + web('gedit.css') + '\n' + web('gray.css') + '\n' + web('theme-v3.css') + '\n' + web('skins.css') + '</style>\n<div id="gate"')
+rep('</style>\n<div id="gate"', '\n' + web('web.css') + '\n' + web('shared.css') + '\n' + web('grades.css') + '\n' + web('theme-v2.css') + '\n' + web('dreq.css') + '\n' + web('att.css') + '\n' + web('gboard.css') + '\n' + web('svc.css') + '\n' + web('rein.css') + '\n' + web('acct.css') + '\n' + web('gedit.css') + '\n' + web('gray.css') + '\n' + web('theme-v3.css') + '\n' + web('skins.css') + '\n' + web('cmd.css') + '\n' + web('guide.css') + '</style>\n<div id="gate"')
 
 # 2) رابط QR وتعليماته: المتدرب يدخل برقمه التدريبي فيُسجَّل حضوره مباشرة
 rep('const qrUrl = (code) => { const f = qrCfg().form;',
@@ -43,7 +43,7 @@ rep("const isAdmin = () => !!(A.me && A.me.role === 'admin');", "const isAdmin =
 rep("if (!A.me || A.me.role === 'admin' || A.me.role === 'viewer'", "if (!A.me || (A.me.role === 'admin' && !A.asTrainer) || A.me.role === 'viewer'")
 
 # 3) ربط الدخول وبوابة المتدرب: قبل إقلاع المنصة
-post = web('post.js') + '\n' + web('pwrules.js') + '\n' + web('shared.js') + '\n' + web('portal.js') + '\n' + web('timeline.js') + '\n' + web('advisor.js') + '\n' + web('pwreset.js') + '\n' + web('grades-web.js') + '\n' + web('grades-xl.js') + '\n' + web('gvis.js') + '\n' + web('roster.js') + '\n' + web('ctl.js') + '\n' + web('dreq.js') + '\n' + web('svc.js') + '\n' + web('rein.js') + '\n' + web('acct.js') + '\n' + web('seccenter.js') + '\n' + web('exc.js') + '\n' + web('terms.js') + '\n' + web('msync.js') + '\n' + web('att.js') + '\n' + web('gboard.js') + '\n' + web('gedit.js') + '\n' + web('gesync.js') + '\n' + web('gray.js') + '\n' + web('theme-v2.js') + '\n' + web('skins.js') + '\n' + web('home-v3.js') + '\n' + web('nav.js') + '\n' + web('compact.js')
+post = web('post.js') + '\n' + web('pwrules.js') + '\n' + web('shared.js') + '\n' + web('portal.js') + '\n' + web('timeline.js') + '\n' + web('advisor.js') + '\n' + web('pwreset.js') + '\n' + web('grades-web.js') + '\n' + web('grades-xl.js') + '\n' + web('gvis.js') + '\n' + web('roster.js') + '\n' + web('ctl.js') + '\n' + web('dreq.js') + '\n' + web('svc.js') + '\n' + web('rein.js') + '\n' + web('acct.js') + '\n' + web('seccenter.js') + '\n' + web('exc.js') + '\n' + web('terms.js') + '\n' + web('msync.js') + '\n' + web('att.js') + '\n' + web('gboard.js') + '\n' + web('gedit.js') + '\n' + web('gesync.js') + '\n' + web('gray.js') + '\n' + web('theme-v2.js') + '\n' + web('skins.js') + '\n' + web('home-v3.js') + '\n' + web('nav.js') + '\n' + web('compact.js') + '\n' + web('guide.js') + '\n' + web('cmd.js')
 assert '</script' not in post
 rep('\nboot();\n', '\n' + post + '\nboot();\n')
 
@@ -58,7 +58,30 @@ mp = R / 'docs/masar/index.html'
 ms = mp.read_text(encoding='utf8')
 ms = re.sub(r'<script>/\*move\*/.*?/\*end\*/</script>\n', '', ms, flags=re.S)
 assert ms.count('<title>') == 1 and ms.index('<title>') < ms.index('Content-Security-Policy')
-mp.write_text(ms.replace('<title>', move + '\n<title>', 1), encoding='utf8')
+ms = ms.replace('<title>', move + '\n<title>', 1)
+
+# التثبيت على الجهاز والفتح السريع (src/shared): للصفحتين، وملفاتهما في docs/
+plus = (R / 'src/shared/plus.js').read_text(encoding='utf8')
+assert '</script' not in plus
+app = lambda k: (f'<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="{"" if k == "haader" else "../"}icons/{k}-180.png">'
+                 '<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">'
+                 f'<meta name="apple-mobile-web-app-title" content="{"حاضر" if k == "haader" else "مسار"}">\n<script>/*plus*/{plus}/*endplus*/</script>')
+ms = re.sub(r'<link rel="manifest"[^\n]*\n<script>/\*plus\*/.*?/\*endplus\*/</script>\n', '', ms, flags=re.S)
+ms = ms.replace('</head>', app('masar') + '\n</head>', 1)
+ms = ms.replace('worker-src blob:', "worker-src 'self' blob:", 1)
+mp.write_text(ms, encoding='utf8')
+rep('<title>منصة حاضر</title>', '<title>منصة حاضر</title>\n' + app('haader'))
+D = R / 'docs'
+(D / 'icons').mkdir(exist_ok=True)
+for f in (R / 'src/shared/icons').glob('*.png'): (D / 'icons' / f.name).write_bytes(f.read_bytes())
+(D / 'sw.js').write_text((R / 'src/shared/sw.js').read_text(encoding='utf8'), encoding='utf8')
+ico = lambda k, up: [{'src': f'{up}icons/{k}-{n}.png', 'sizes': f'{n}x{n}', 'type': 'image/png'} for n in (192, 512)] + [{'src': f'{up}icons/{k}-mask.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}]
+base = {'lang': 'ar', 'dir': 'rtl', 'display': 'standalone', 'start_url': './', 'scope': './', 'background_color': '#0a3f3d', 'theme_color': '#0a3f3d', 'categories': ['education']}
+cut = lambda n, u, i='haader': {'name': n, 'url': u, 'icons': [{'src': f'icons/{i}-192.png', 'sizes': '192x192', 'type': 'image/png'}]}
+for f, m_ in (('app.webmanifest', {'id': '/haader/', 'name': 'منصة حاضر', 'short_name': 'حاضر', 'description': 'التحضير والإرشاد والدرجات. الكلية التقنية ببيشة', 'icons': ico('haader', ''),
+               'shortcuts': [cut('التحضير', './#roll'), cut('التحضير عبر QR', './#qr'), cut('الإنذار المبكر', './#alerts'), cut('منصة مسار', './masar/', 'masar')]}),
+              ('masar/app.webmanifest', {'id': '/haader/masar/', 'name': 'منصة مسار', 'short_name': 'مسار', 'description': 'المعمل الافتراضي لتخصص الشبكات. الكلية التقنية ببيشة', 'icons': ico('masar', '../')})):
+    (D / f).write_text(json.dumps({**m_, **base}, ensure_ascii=False, indent=1), encoding='utf8')
 
 # 4) طبقة الاتصال: قبل كل شيفرة المنصة
 shim = web('shim.js')

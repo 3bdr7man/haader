@@ -14,11 +14,12 @@ if (window.HAADER_WEB) (() => {
     const u = (A.raw.accounts || {})[me.id];
     if (u && u.active !== false) A.me = u;
   };
+  const SOLO = () => W.phase === 'trainee' || W.phase === 'guide';   // حساب بواجهة مستقلة: المتدرب ومشرف الإرشاد
   const gateCard = (inner) => `${gateBg()}<div class="gatecard"><div class="lgplate"><img src="${LOGO}" alt="${LOGO_ALT}"></div><div class="gatebrand"><b>ح</b><div><strong>منصة حاضر</strong><small>${COLLEGE} • ${DEPT}</small></div></div>${inner}</div>`;
   let gateKey = '';
   renderGate = function () {
     const g = $('#gate');
-    if (W.phase === 'trainee') { g.hidden = true; $('#shell').hidden = true; return; }
+    if (SOLO()) { g.hidden = true; $('#shell').hidden = true; return; }
     $('#shell').hidden = true; g.hidden = false;
     let key, inner;
     if (W.phase === 'login') {
@@ -110,7 +111,7 @@ if (window.HAADER_WEB) (() => {
     let e = document.getElementById('webnet'); const off = navigator.onLine === false;
     if (!off && !qLate) { if (e) e.remove(); return; }
     if (!e) { e = document.createElement('div'); e.id = 'webnet'; e.dir = 'rtl'; e.setAttribute('role', 'alert'); document.body.appendChild(e); }
-    const t = (off ? 'لا يوجد اتصال بالإنترنت. ' : 'تعذر الوصول إلى الخادم. ') + (W.phase === 'trainee' ? 'أعد المحاولة بعد عودته.' : qLate && Q.length ? 'تعديلاتك محفوظة في هذه الصفحة وتُرسل تلقائياً عند عودته، فلا تغلقها.' : 'تعديلات التحضير والملاحظات تُرسل تلقائياً عند عودته، فلا تغلق الصفحة.');
+    const t = (off ? 'لا يوجد اتصال بالإنترنت. ' : 'تعذر الوصول إلى الخادم. ') + (SOLO() ? 'أعد المحاولة بعد عودته.' : qLate && Q.length ? 'تعديلاتك محفوظة في هذه الصفحة وتُرسل تلقائياً عند عودته، فلا تغلقها.' : 'تعديلات التحضير والملاحظات تُرسل تلقائياً عند عودته، فلا تغلق الصفحة.');
     if (e.textContent !== t) e.textContent = t;
   };
   window.addEventListener('offline', netBar); window.addEventListener('online', netBar); document.addEventListener('haader-queue', netBar); netBar();
@@ -156,7 +157,7 @@ if (window.HAADER_WEB) (() => {
     try {
       const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return;
       const v = await r.json(); if (!v.build || !BUILD || v.build === BUILD) return;
-      if (!A.me && W.phase !== 'trainee') { location.reload(); return; }
+      if (!A.me && !SOLO()) { location.reload(); return; }
       if (!$('#webupd')) { const d = document.createElement('div'); d.id = 'webupd'; d.dir = 'rtl'; d.innerHTML = 'يتوفر تحديث للمنصة. <button class="btn p" data-act="web-reload">تحديث الآن</button>'; document.body.appendChild(d); }
     } catch (e) { /* يُعاد لاحقاً */ }
   }

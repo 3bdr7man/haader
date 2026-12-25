@@ -6,7 +6,7 @@
 // لا يُسجَّل الرمز ولا البريد في أي سجل.
 const env = (k: string) => Deno.env.get(k) ?? '';
 // OTP_ORIGIN: نطاق واحد أو أكثر بفاصلة (الاستضافتان معاً مدة الانتقال). يُعاد النطاق الطالب إن كان منها، وإلا فالأول.
-const ORIGINS = (env('OTP_ORIGIN') || 'https://3bdr7man.github.io').split(',').map((x) => x.trim()).filter(Boolean);
+const ORIGINS = (env('OTP_ORIGIN') || 'https://3bdr7man.github.io,https://haader-masar.pages.dev').split(',').map((x) => x.trim()).filter(Boolean);
 const CORS = { 'access-control-allow-origin': ORIGINS[0], 'access-control-allow-headers': 'authorization, apikey, content-type, x-client-info', 'access-control-allow-methods': 'GET, POST, OPTIONS', vary: 'origin' };
 const json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { ...CORS, 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 const adminKey = () => { try { const k = JSON.parse(env('SUPABASE_SECRET_KEYS')); if (k.default) return k.default as string; } catch { /* المفتاح السابق */ } return env('SUPABASE_SERVICE_ROLE_KEY'); };

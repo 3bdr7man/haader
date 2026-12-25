@@ -1700,7 +1700,7 @@ tr.dim td{opacity:.55}
 </div>
 <div id="toast" role="status" dir="rtl" hidden></div>
 <div id="tip" dir="rtl" hidden></div>
-<script>window.HAADER_CFG={"url": "https://urtdulwbpabslicxtsoa.supabase.co", "key": "sb_publishable_6VS8qehDCUIjjOOgB6hchg_w9J-4ubi"};window.HAADER_BUILD="68501aebb48f";</script>
+<script>window.HAADER_CFG={"url": "https://urtdulwbpabslicxtsoa.supabase.co", "key": "sb_publishable_6VS8qehDCUIjjOOgB6hchg_w9J-4ubi"};window.HAADER_BUILD="729f95cd97a9";</script>
 <script src="vendor/supabase-2.45.4.js"></script>
 <script>
 /* ====================================================================
@@ -1870,6 +1870,7 @@ tr.dim td{opacity:.55}
     } catch (e) { if (e.status === 404) noState = true; cols.forEach(bump); } finally { sweeping = false; }
   }
   document.addEventListener('visibilitychange', () => { if (!document.hidden && due) sweep(); });
+  window.addEventListener('online', () => setTimeout(sweep, 1500));   // ما فات أثناء الانقطاع لا يصل من القناة الحية
   async function startRealtime() {
     if (RT || TV || !window.supabase || !S.token) return;
     try {
@@ -2345,32 +2346,71 @@ const to12 = (t) => t.replace(/^0/, '');
 const schedText = (s) => s.meets.map((x) => x.day + ' ' + to12(x.start)).join(' • ');
 
 /* ---------- الكتابة في قاعدة البيانات ---------- */
-const Q = []; let qBusy = false, qTimer = null;
+/* ما يُكتب ينتظر في صف. عند انقطاع الاتصال يبقى في مكانه ويُرسل عند عودته، ولا يسقط إلا ما رفضه الخادم.
+   وما تأخر إرساله يُدمج مع ما حفظه غيرك في أثناء ذلك (rebase)، فلا تمحو نسخة قديمة إضافة جديدة. */
+const Q = []; let qBusy = false, qTimer = null, qLate = false, qMix = 0, qWake = null, qLeave = false;
+const SRV = {};   // آخر نسخة وصلت من الخادم لكل وثيقة
 const merge = (t, p) => { for (const k in p) { if (p[k] && typeof p[k] === 'object' && !Array.isArray(p[k])) { if (!t[k] || typeof t[k] !== 'object') t[k] = {}; merge(t[k], p[k]); } else t[k] = p[k]; } return t; };
+const isObj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
+const canon = (v) => (Array.isArray(v) ? '[' + v.map(canon).join() + ']' : isObj(v) ? '{' + Object.keys(v).filter((k) => v[k] !== undefined).sort().map((k) => JSON.stringify(k) + ':' + canon(v[k])).join() + '}' : JSON.stringify(v === undefined ? null : v));
+/* b: ما كان قبل تعديلي، m: تعديلي، c: ما في الخادم الآن. part: التعديل مفاتيح محددة لا وثيقة كاملة. byId: الصفوف متدربون يميزهم الرقم */
+function rebase(b, m, c, part, byId) {
+  if (isObj(m) && isObj(c)) {
+    const B = isObj(b) ? b : {}, o = {};
+    if (!part) Object.keys(c).forEach((k) => { if (!(k in m) && !(k in B && canon(B[k]) === canon(c[k]))) o[k] = c[k]; });
+    Object.keys(m).forEach((k) => { if (k in c) o[k] = rebase(B[k], m[k], c[k], part, byId); else if (part || !(k in B) || canon(B[k]) !== canon(m[k])) o[k] = m[k]; });
+    return o;
+  }
+  const sb = canon(b), sm = canon(m), sc = canon(c);
+  if (sm === sc || sb === sc) return m;
+  if (sm === sb) return c;
+  if (!Array.isArray(b) || !Array.isArray(m) || !Array.isArray(c)) return m;
+  if (byId && [b, m, c].every((l) => l.every((x) => isObj(x) && x.id != null) && new Set(l.map((x) => x.id)).size === l.length)) {
+    const by = (l) => Object.fromEntries(l.map((x) => [x.id, x])), I = by(b), M = by(m), C = by(c);
+    return c.filter((x) => M[x.id] || !I[x.id] || canon(I[x.id]) !== canon(x)).map((x) => (M[x.id] ? rebase(I[x.id], M[x.id], x, false, byId) : x)).concat(m.filter((x) => !C[x.id] && !I[x.id]));
+  }
+  const B = new Set(b.map(canon)), M = new Set(m.map(canon)), C = new Set(c.map(canon));
+  return c.filter((x) => { const s = canon(x); return !B.has(s) || M.has(s); }).concat(m.filter((x) => { const s = canon(x); return !B.has(s) && !C.has(s); }));
+}
 function enqueue(path, patch, op = 'update') {
-  const last = Q[Q.length - 1];
-  if (last && !last.busy && last.path === path && last.op === op) { if (op === 'update') merge(last.patch, patch); else last.patch = patch; }
-  else Q.push({ path, patch: clone(patch), op });
+  const same = Q.filter((w) => w.path === path), prev = same[same.length - 1], last = qLate ? prev : Q[Q.length - 1];
+  if (last && !last.busy && last.path === path && last.op === op) { if (op === 'update') merge(last.patch, clone(patch)); else last.patch = clone(patch); }
+  else Q.push({ path, patch: clone(patch), op, base: prev ? prev.base : SRV[path], late: qLate || Date.now() < qMix });
+  if (qLate) { qState(); return; }
   saved('جارٍ الحفظ…');
   clearTimeout(qTimer); qTimer = setTimeout(pump, 350);
 }
+const qState = () => { if (qLate) saved('بانتظار الاتصال'); document.dispatchEvent(new Event('haader-queue')); };
+const qWait = (ms) => new Promise((r) => { const t = setTimeout(() => qWake && qWake(), ms); qWake = () => { clearTimeout(t); qWake = null; r(); }; });
+window.addEventListener('online', () => { qMix = Date.now() + 60000; if (qWake) qWake(); });
+window.addEventListener('beforeunload', (e) => { if (qLate && Q.length && !qLeave) { e.preventDefault(); e.returnValue = ''; } });
 async function pump() {
-  if (qBusy || !db) return; qBusy = true;
+  if (qBusy || !db) return; qBusy = true; let bad = false;
   while (Q.length) {
     const w = Q[0]; w.busy = true;
     try {
-      const ref = db.doc(w.path), data = emailScrub(w.patch, w.path);
+      const ref = db.doc(w.path); let mine = w.patch;
+      if (w.late && w.base) { const s = await ref.get(); if (s.exists) mine = rebase(w.base(), mine, s.data(), w.op !== 'set', /^(sections|gsec)\//.test(w.path)); }
+      const data = emailScrub(mine, w.path);
       if (w.op === 'set') await ref.set(data);
       else { try { await ref.update(data); } catch (e) { if (e.code === 'invalid_argument') await ref.set(data); else throw e; } }
       Q.shift();
     } catch (e) {
-      w.busy = false;
-      if (e.code === 'unavailable' && !w.retried) { w.retried = true; await new Promise((r) => setTimeout(r, 900 + Math.random() * 800)); continue; }
-      Q.shift(); saved('تعذر الحفظ'); toast('لم يُحفظ آخر تعديل. تحقق من الاتصال ثم أعد المحاولة.');
+      w.busy = false; w.tries = (w.tries || 0) + 1;
+      /* 500 قد يكون من التعديل نفسه لا من الشبكة، فلا يُعاد بلا نهاية ويحبس ما بعده */
+      if (e.code === 'unavailable' && (e.status !== 500 || w.tries < 6)) {
+        w.late = true;
+        if (w.tries > 1 || navigator.onLine === false) { qLate = true; Q.forEach((x) => { x.late = true; }); qState(); }
+        await qWait(w.tries === 1 ? 900 + Math.random() * 800 : Math.min(20000, 2500 * w.tries)); continue;
+      }
+      Q.shift(); bad = true; saved('تعذر الحفظ');
+      toast(/[\u0600-\u06FF]/.test(e.message || '') ? 'لم يُحفظ آخر تعديل. ' + e.message : 'لم يُحفظ آخر تعديل. حدّث الصفحة ثم أعد المحاولة.');
+      if (window.HAADER_WEB) window.HAADER_WEB.bump(w.path.slice(0, w.path.lastIndexOf('/')));   // يعود المعروض إلى ما في الخادم
     }
   }
   qBusy = false;
-  if (!$('#saved').textContent.startsWith('تعذر')) saved('كل التعديلات محفوظة');
+  if (qLate) { qLate = false; qMix = Date.now() + 60000; qState(); if (!bad) toast('عاد الاتصال، وحُفظت تعديلاتك.'); }
+  if (!bad) saved('كل التعديلات محفوظة');
 }
 const saved = (t) => { const e = $('#saved'); if (e) e.textContent = t; };
 function toast(t) { const e = $('#toast'); e.textContent = t; e.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { e.hidden = true; }, 4200); }
@@ -2418,7 +2458,7 @@ function rebuild() {
 let rTimer = null;
 function touch() { clearTimeout(rTimer); rTimer = setTimeout(() => { rebuild(); render(); }, 60); }
 function watch(col, fn) {
-  db.collection(col).onSnapshot((snap) => { fn(snap); if (!snap.metadata.fromCache) A.got[col] = true; A.fresh = ['sections', 'marks', 'notes', 'meta', 'accounts'].every((c) => A.got[c]); touch(); },
+  db.collection(col).onSnapshot((snap) => { snap.docs.forEach((d) => { SRV[col + '/' + d.id] = d.data; }); fn(snap); if (!snap.metadata.fromCache) A.got[col] = true; A.fresh = ['sections', 'marks', 'notes', 'meta', 'accounts'].every((c) => A.got[c]); touch(); },
     (e) => { A.err = e.code; touch(); });
 }
 async function boot() {
@@ -7434,9 +7474,17 @@ if (window.HAADER_WEB) (() => {
     closeModal(); toast('تغيّرت كلمة المرور، وسُجّل التغيير في سجل المنصة. استخدمها في الدخول القادم.');
   };
   const baseLogout = logout;
-  logout = function () { W.sstore.set('haader.asTrainer', null); try { if (A.me) logLogin(A.me.username, true, 'خروج'); } catch (e) { /* */ } A.me = null; W.signOut(); };
+  logout = async function (force) {
+    /* لا يخرج وفي الصفحة تعديلات لم تُرسل إلا بعد تأكيده */
+    if (force !== true && Q.length && A.me && A.me.active !== false) {
+      for (let i = 0; i < 20 && Q.length && !qLate; i++) await new Promise((r) => setTimeout(r, 150));
+      if (Q.length) { modal('<h2>تعديلات لم تُرسل بعد</h2><p class="sub">في هذه الصفحة تعديلات تنتظر عودة الاتصال. إن خرجت الآن فُقدت.</p><div class="row"><button class="btn p" data-act="modal-close">البقاء حتى تُرسل</button><button class="btn" data-act="logout-force">الخروج دون حفظها</button></div>'); return; }
+    }
+    qLeave = true; W.sstore.set('haader.asTrainer', null); try { if (A.me) logLogin(A.me.username, true, 'خروج'); } catch (e) { /* */ } A.me = null; W.signOut();
+  };
   Object.assign(ACT, {
     logout: () => logout(),
+    'logout-force': () => logout(true),
     'web-out': () => W.signOut(),
     'web-reload': () => location.reload(),
   });
@@ -7453,13 +7501,15 @@ if (window.HAADER_WEB) (() => {
     }
   };
 
-  /* ---------- انقطاع الإنترنت: شريط ثابت، لأن ما يُعدَّل أثناءه لا يصل إلى الخادم ---------- */
+  /* ---------- انقطاع الاتصال: شريط ثابت. تعديلات الصف تبقى في الصفحة وتُرسل عند عودته (pump) ---------- */
   const netBar = () => {
-    let e = document.getElementById('webnet');
-    if (navigator.onLine !== false) { if (e) e.remove(); return; }
-    if (!e) { e = document.createElement('div'); e.id = 'webnet'; e.dir = 'rtl'; e.setAttribute('role', 'alert'); document.body.appendChild(e); e.textContent = 'لا يوجد اتصال بالإنترنت. لا تُدخل تعديلات حتى يعود الاتصال، فقد لا تُحفظ.'; }
+    let e = document.getElementById('webnet'); const off = navigator.onLine === false;
+    if (!off && !qLate) { if (e) e.remove(); return; }
+    if (!e) { e = document.createElement('div'); e.id = 'webnet'; e.dir = 'rtl'; e.setAttribute('role', 'alert'); document.body.appendChild(e); }
+    const t = (off ? 'لا يوجد اتصال بالإنترنت. ' : 'تعذر الوصول إلى الخادم. ') + (W.phase === 'trainee' ? 'أعد المحاولة بعد عودته.' : qLate && Q.length ? 'تعديلاتك محفوظة في هذه الصفحة وتُرسل تلقائياً عند عودته، فلا تغلقها.' : 'تعديلات التحضير والملاحظات تُرسل تلقائياً عند عودته، فلا تغلق الصفحة.');
+    if (e.textContent !== t) e.textContent = t;
   };
-  window.addEventListener('offline', netBar); window.addEventListener('online', netBar); netBar();
+  window.addEventListener('offline', netBar); window.addEventListener('online', netBar); document.addEventListener('haader-queue', netBar); netBar();
 
   /* ---------- نقل البيانات من نسخة Claude (نسخة احتياطية شاملة) ---------- */
   const IMP_COLS = ['accounts', 'sections', 'marks', 'notes', 'meta', 'qrs', 'warnlog', 'bosla', 'bviol', 'bcase', 'bforms', 'gcfg', 'gsec', 'gmarks', 'gsnap', 'gops', 'glog', 'glogs', 'tacc'];

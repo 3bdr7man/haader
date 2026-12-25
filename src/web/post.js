@@ -78,9 +78,17 @@ if (window.HAADER_WEB) (() => {
     closeModal(); toast('تغيّرت كلمة المرور، وسُجّل التغيير في سجل المنصة. استخدمها في الدخول القادم.');
   };
   const baseLogout = logout;
-  logout = function () { W.sstore.set('haader.asTrainer', null); try { if (A.me) logLogin(A.me.username, true, 'خروج'); } catch (e) { /* */ } A.me = null; W.signOut(); };
+  logout = async function (force) {
+    /* لا يخرج وفي الصفحة تعديلات لم تُرسل إلا بعد تأكيده */
+    if (force !== true && Q.length && A.me && A.me.active !== false) {
+      for (let i = 0; i < 20 && Q.length && !qLate; i++) await new Promise((r) => setTimeout(r, 150));
+      if (Q.length) { modal('<h2>تعديلات لم تُرسل بعد</h2><p class="sub">في هذه الصفحة تعديلات تنتظر عودة الاتصال. إن خرجت الآن فُقدت.</p><div class="row"><button class="btn p" data-act="modal-close">البقاء حتى تُرسل</button><button class="btn" data-act="logout-force">الخروج دون حفظها</button></div>'); return; }
+    }
+    qLeave = true; W.sstore.set('haader.asTrainer', null); try { if (A.me) logLogin(A.me.username, true, 'خروج'); } catch (e) { /* */ } A.me = null; W.signOut();
+  };
   Object.assign(ACT, {
     logout: () => logout(),
+    'logout-force': () => logout(true),
     'web-out': () => W.signOut(),
     'web-reload': () => location.reload(),
   });
@@ -97,13 +105,15 @@ if (window.HAADER_WEB) (() => {
     }
   };
 
-  /* ---------- انقطاع الإنترنت: شريط ثابت، لأن ما يُعدَّل أثناءه لا يصل إلى الخادم ---------- */
+  /* ---------- انقطاع الاتصال: شريط ثابت. تعديلات الصف تبقى في الصفحة وتُرسل عند عودته (pump) ---------- */
   const netBar = () => {
-    let e = document.getElementById('webnet');
-    if (navigator.onLine !== false) { if (e) e.remove(); return; }
-    if (!e) { e = document.createElement('div'); e.id = 'webnet'; e.dir = 'rtl'; e.setAttribute('role', 'alert'); document.body.appendChild(e); e.textContent = 'لا يوجد اتصال بالإنترنت. لا تُدخل تعديلات حتى يعود الاتصال، فقد لا تُحفظ.'; }
+    let e = document.getElementById('webnet'); const off = navigator.onLine === false;
+    if (!off && !qLate) { if (e) e.remove(); return; }
+    if (!e) { e = document.createElement('div'); e.id = 'webnet'; e.dir = 'rtl'; e.setAttribute('role', 'alert'); document.body.appendChild(e); }
+    const t = (off ? 'لا يوجد اتصال بالإنترنت. ' : 'تعذر الوصول إلى الخادم. ') + (W.phase === 'trainee' ? 'أعد المحاولة بعد عودته.' : qLate && Q.length ? 'تعديلاتك محفوظة في هذه الصفحة وتُرسل تلقائياً عند عودته، فلا تغلقها.' : 'تعديلات التحضير والملاحظات تُرسل تلقائياً عند عودته، فلا تغلق الصفحة.');
+    if (e.textContent !== t) e.textContent = t;
   };
-  window.addEventListener('offline', netBar); window.addEventListener('online', netBar); netBar();
+  window.addEventListener('offline', netBar); window.addEventListener('online', netBar); document.addEventListener('haader-queue', netBar); netBar();
 
   /* ---------- نقل البيانات من نسخة Claude (نسخة احتياطية شاملة) ---------- */
   const IMP_COLS = ['accounts', 'sections', 'marks', 'notes', 'meta', 'qrs', 'warnlog', 'bosla', 'bviol', 'bcase', 'bforms', 'gcfg', 'gsec', 'gmarks', 'gsnap', 'gops', 'glog', 'glogs', 'tacc'];

@@ -84,6 +84,7 @@ if (document.getElementById('shell')) (() => {
     const on = document.querySelector('#nav a.on'); let grp = '';
     if (on) { let p = on.previousElementSibling; while (p && !p.classList.contains('grp')) p = p.previousElementSibling; grp = p ? p.textContent : ''; }
     const title = on ? on.textContent.replace(/\d+$/, '').trim() : 'منصة حاضر';
+    document.title = on ? `${title} — منصة حاضر` : title;
     const ib = document.querySelector('#nav a[data-v="inbox"] i'), nIn = ib && !ib.hidden ? ib.textContent.trim() : '';
     const key = [title, grp, A.me.name, A.asTrainer ? 1 : 0, new Date().toDateString(), nIn, isDark() ? 1 : 0].join('|');
     if (top.dataset.k === key) return; top.dataset.k = key;

@@ -17,7 +17,7 @@ require('fs').mkdirSync(OUT, { recursive: true });
   const p = await ctx.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(String(e)));
   await p.goto(URL0); await p.waitForSelector('#liU'); await p.fill('#liU', 't.ahmed'); await p.fill('#liP', 'Trainer1-pass'); await p.click('#liB');
   await p.waitForFunction(() => typeof A !== 'undefined' && A.me && A.m, null, { timeout: 25000 });
-  await p.click('#nav a[data-v="exc"]');
+  await p.evaluate(() => document.querySelector('#nav a[data-v="exc"]').click());
   await p.waitForSelector('.exc-t');
   let t = await p.textContent('#main, main, body');
   check('صفحة الاستثناء وتقريرها', /استثناء قبل الاختبار النهائي/.test(t) && /35% فأقل/.test(t));

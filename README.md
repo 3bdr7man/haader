@@ -93,8 +93,15 @@ node tests/stack/dreq-ew.test.js     # 30 اختباراً لمتابعة الم
 node tests/stack/dreq-ui.test.js     # 26 اختباراً لواجهتها في المتصفح
 node tests/stack/terms.test.js       # 76 اختباراً للفصول والنسخ الاحتياطي ومزامنة مسار (الخادم)
 node tests/stack/terms-ui.test.js    # 34 اختباراً لواجهتها في المتصفح
+node tests/stack/fixes1.test.js      # 16 اختباراً لإصلاحات المراجعة: رقم الإنذار، ونموذج الاستئذان، وحالة الدرجات في البوابة، والرابط الخاطئ
+node tests/stack/offline.test.js     # 18 اختباراً لتعديلات انقطاع الاتصال: تنتظر في الصفحة، وتُرسل عند عودته، ولا تمحو ما حفظه غيرك
+node tests/stack/compact.test.js     # القائمة المطوية والجداول الطويلة، والتحويل من الرابط السابق إلى الجديد
 node tests/stack/mirror-rpc.test.js  # 25 اختباراً لدوال نسخة Claude
 ```
+
+## الاستضافة البديلة
+
+`tools/build_host.py` يجهّز `dist/host` من `docs/` كما هي، بالمسارين `/haader/` و`/haader/masar/` نفسيهما على نطاق واحد (الدخول الموحد يعتمد على ذلك). لا ينشر شيئاً. إعدادات المضيف (`_headers` و`_redirects` و`404.html`) في `hosting/`، والتحويل من الرابط السابق في `hosting/old-site/move.js`: يضعه `build_web.py` أول الصفحتين، ولا يعمل إلا على `3bdr7man.github.io` وبعد أن يجيب الرابط الجديد، وإلا بقيت النسخة القديمة تعمل. للرجوع عنه: `ON = false` ثم البناء والنشر. بعد `build_masar.py` يُشغَّل `build_web.py` ليُعاد وضعه في صفحة مسار. الاختبار `tests/stack/host.test.js` على محاكي المضيف (`wrangler pages dev`) بخادم محلي وبيانات مصطنعة. وظيفة `pw-otp` تقبل في `OTP_ORIGIN` أكثر من نطاق بفاصلة، لتعمل استعادة كلمة المرور من الاستضافتين مدة الانتقال.
 
 ---
 

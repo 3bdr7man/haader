@@ -165,6 +165,7 @@
     } catch (e) { if (e.status === 404) noState = true; cols.forEach(bump); } finally { sweeping = false; }
   }
   document.addEventListener('visibilitychange', () => { if (!document.hidden && due) sweep(); });
+  window.addEventListener('online', () => setTimeout(sweep, 1500));   // ما فات أثناء الانقطاع لا يصل من القناة الحية
   async function startRealtime() {
     if (RT || TV || !window.supabase || !S.token) return;
     try {

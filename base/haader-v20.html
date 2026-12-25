@@ -513,7 +513,15 @@ const H = (function () {
   const rowCodes = (m, sec, id) => sec.dates.map((d) => code(m, sec.crn, id, d));
   const hasW = (m, sec, id) => rowCodes(m, sec, id).includes('سحب');
 
+  /* تُحفظ النتيجة مع النموذج: كل تعديل يمر بـ rebuild() فيُبنى نموذج جديد بذاكرة فارغة */
+  const wdMemo = new WeakMap();
   function withdrawn(m, sec, id) {
+    let c = wdMemo.get(m); if (!c) wdMemo.set(m, c = new Map());
+    const k = sec.crn + '|' + id; let v = c.get(k);
+    if (v === undefined) c.set(k, v = withdrawnNow(m, sec, id));
+    return v;
+  }
+  function withdrawnNow(m, sec, id) {
     if (hasW(m, sec, id)) return true;
     if (sec.kind === 'عملي' && sec.pair && m.secBy[sec.pair]) {
       const p = m.secBy[sec.pair];
@@ -593,7 +601,7 @@ const H = (function () {
     const done = states.filter((x) => x.done);
     return { sec, st, states, trainees: active.length, scheduled: sec.dates.length, executed: done.length, pending: states.filter((x) => x.pending).length, last: done.length ? done[done.length - 1].d : '—',
       pres: J, abs: K, late: L, exc: M, attRate: tot ? (J + L) / tot : 0, absRate: tot ? K / tot : 0,
-      warn: st.filter((x) => !x.withdrawn && x.cat >= 1).length, dep: st.filter((x) => !x.withdrawn && x.cat === 2).length, wd: st.filter((x) => x.withdrawn).length };
+      warn: st.filter((x) => !x.withdrawn && x.cat === 1).length, dep: st.filter((x) => !x.withdrawn && x.cat === 2).length, wd: st.filter((x) => x.withdrawn).length };
   }
 
   function dashboard(m, today, nowMin) {
@@ -751,32 +759,71 @@ const to12 = (t) => t.replace(/^0/, '');
 const schedText = (s) => s.meets.map((x) => x.day + ' ' + to12(x.start)).join(' • ');
 
 /* ---------- الكتابة في قاعدة البيانات ---------- */
-const Q = []; let qBusy = false, qTimer = null;
+/* ما يُكتب ينتظر في صف. عند انقطاع الاتصال يبقى في مكانه ويُرسل عند عودته، ولا يسقط إلا ما رفضه الخادم.
+   وما تأخر إرساله يُدمج مع ما حفظه غيرك في أثناء ذلك (rebase)، فلا تمحو نسخة قديمة إضافة جديدة. */
+const Q = []; let qBusy = false, qTimer = null, qLate = false, qMix = 0, qWake = null, qLeave = false;
+const SRV = {};   // آخر نسخة وصلت من الخادم لكل وثيقة
 const merge = (t, p) => { for (const k in p) { if (p[k] && typeof p[k] === 'object' && !Array.isArray(p[k])) { if (!t[k] || typeof t[k] !== 'object') t[k] = {}; merge(t[k], p[k]); } else t[k] = p[k]; } return t; };
+const isObj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
+const canon = (v) => (Array.isArray(v) ? '[' + v.map(canon).join() + ']' : isObj(v) ? '{' + Object.keys(v).filter((k) => v[k] !== undefined).sort().map((k) => JSON.stringify(k) + ':' + canon(v[k])).join() + '}' : JSON.stringify(v === undefined ? null : v));
+/* b: ما كان قبل تعديلي، m: تعديلي، c: ما في الخادم الآن. part: التعديل مفاتيح محددة لا وثيقة كاملة. byId: الصفوف متدربون يميزهم الرقم */
+function rebase(b, m, c, part, byId) {
+  if (isObj(m) && isObj(c)) {
+    const B = isObj(b) ? b : {}, o = {};
+    if (!part) Object.keys(c).forEach((k) => { if (!(k in m) && !(k in B && canon(B[k]) === canon(c[k]))) o[k] = c[k]; });
+    Object.keys(m).forEach((k) => { if (k in c) o[k] = rebase(B[k], m[k], c[k], part, byId); else if (part || !(k in B) || canon(B[k]) !== canon(m[k])) o[k] = m[k]; });
+    return o;
+  }
+  const sb = canon(b), sm = canon(m), sc = canon(c);
+  if (sm === sc || sb === sc) return m;
+  if (sm === sb) return c;
+  if (!Array.isArray(b) || !Array.isArray(m) || !Array.isArray(c)) return m;
+  if (byId && [b, m, c].every((l) => l.every((x) => isObj(x) && x.id != null) && new Set(l.map((x) => x.id)).size === l.length)) {
+    const by = (l) => Object.fromEntries(l.map((x) => [x.id, x])), I = by(b), M = by(m), C = by(c);
+    return c.filter((x) => M[x.id] || !I[x.id] || canon(I[x.id]) !== canon(x)).map((x) => (M[x.id] ? rebase(I[x.id], M[x.id], x, false, byId) : x)).concat(m.filter((x) => !C[x.id] && !I[x.id]));
+  }
+  const B = new Set(b.map(canon)), M = new Set(m.map(canon)), C = new Set(c.map(canon));
+  return c.filter((x) => { const s = canon(x); return !B.has(s) || M.has(s); }).concat(m.filter((x) => { const s = canon(x); return !B.has(s) && !C.has(s); }));
+}
 function enqueue(path, patch, op = 'update') {
-  const last = Q[Q.length - 1];
-  if (last && !last.busy && last.path === path && last.op === op) { if (op === 'update') merge(last.patch, patch); else last.patch = patch; }
-  else Q.push({ path, patch: clone(patch), op });
+  const same = Q.filter((w) => w.path === path), prev = same[same.length - 1], last = qLate ? prev : Q[Q.length - 1];
+  if (last && !last.busy && last.path === path && last.op === op) { if (op === 'update') merge(last.patch, clone(patch)); else last.patch = clone(patch); }
+  else Q.push({ path, patch: clone(patch), op, base: prev ? prev.base : SRV[path], late: qLate || Date.now() < qMix });
+  if (qLate) { qState(); return; }
   saved('جارٍ الحفظ…');
   clearTimeout(qTimer); qTimer = setTimeout(pump, 350);
 }
+const qState = () => { if (qLate) saved('بانتظار الاتصال'); document.dispatchEvent(new Event('haader-queue')); };
+const qWait = (ms) => new Promise((r) => { const t = setTimeout(() => qWake && qWake(), ms); qWake = () => { clearTimeout(t); qWake = null; r(); }; });
+window.addEventListener('online', () => { qMix = Date.now() + 60000; if (qWake) qWake(); });
+window.addEventListener('beforeunload', (e) => { if (qLate && Q.length && !qLeave) { e.preventDefault(); e.returnValue = ''; } });
 async function pump() {
-  if (qBusy || !db) return; qBusy = true;
+  if (qBusy || !db) return; qBusy = true; let bad = false;
   while (Q.length) {
     const w = Q[0]; w.busy = true;
     try {
-      const ref = db.doc(w.path);
-      if (w.op === 'set') await ref.set(w.patch);
-      else { try { await ref.update(w.patch); } catch (e) { if (e.code === 'invalid_argument') await ref.set(w.patch); else throw e; } }
+      const ref = db.doc(w.path); let mine = w.patch;
+      if (w.late && w.base) { const s = await ref.get(); if (s.exists) mine = rebase(w.base(), mine, s.data(), w.op !== 'set', /^(sections|gsec)\//.test(w.path)); }
+      const data = mine;
+      if (w.op === 'set') await ref.set(data);
+      else { try { await ref.update(data); } catch (e) { if (e.code === 'invalid_argument') await ref.set(data); else throw e; } }
       Q.shift();
     } catch (e) {
-      w.busy = false;
-      if (e.code === 'unavailable' && !w.retried) { w.retried = true; await new Promise((r) => setTimeout(r, 900 + Math.random() * 800)); continue; }
-      Q.shift(); saved('تعذر الحفظ'); toast('لم يُحفظ آخر تعديل. تحقق من الاتصال ثم أعد المحاولة.');
+      w.busy = false; w.tries = (w.tries || 0) + 1;
+      /* 500 قد يكون من التعديل نفسه لا من الشبكة، فلا يُعاد بلا نهاية ويحبس ما بعده */
+      if (e.code === 'unavailable' && (e.status !== 500 || w.tries < 6)) {
+        w.late = true;
+        if (w.tries > 1 || navigator.onLine === false) { qLate = true; Q.forEach((x) => { x.late = true; }); qState(); }
+        await qWait(w.tries === 1 ? 900 + Math.random() * 800 : Math.min(20000, 2500 * w.tries)); continue;
+      }
+      Q.shift(); bad = true; saved('تعذر الحفظ');
+      toast(/[\u0600-\u06FF]/.test(e.message || '') ? 'لم يُحفظ آخر تعديل. ' + e.message : 'لم يُحفظ آخر تعديل. حدّث الصفحة ثم أعد المحاولة.');
+      if (window.HAADER_WEB) window.HAADER_WEB.bump(w.path.slice(0, w.path.lastIndexOf('/')));   // يعود المعروض إلى ما في الخادم
     }
   }
   qBusy = false;
-  if (!$('#saved').textContent.startsWith('تعذر')) saved('كل التعديلات محفوظة');
+  if (qLate) { qLate = false; qMix = Date.now() + 60000; qState(); if (!bad) toast('عاد الاتصال، وحُفظت تعديلاتك.'); }
+  if (!bad) saved('كل التعديلات محفوظة');
 }
 const saved = (t) => { const e = $('#saved'); if (e) e.textContent = t; };
 function toast(t) { const e = $('#toast'); e.textContent = t; e.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { e.hidden = true; }, 4200); }
@@ -824,7 +871,7 @@ function rebuild() {
 let rTimer = null;
 function touch() { clearTimeout(rTimer); rTimer = setTimeout(() => { rebuild(); render(); }, 60); }
 function watch(col, fn) {
-  db.collection(col).onSnapshot((snap) => { fn(snap); if (!snap.metadata.fromCache) A.got[col] = true; A.fresh = ['sections', 'marks', 'notes', 'meta', 'accounts'].every((c) => A.got[c]); touch(); },
+  db.collection(col).onSnapshot((snap) => { snap.docs.forEach((d) => { SRV[col + '/' + d.id] = d.data; }); fn(snap); if (!snap.metadata.fromCache) A.got[col] = true; A.fresh = ['sections', 'marks', 'notes', 'meta', 'accounts'].every((c) => A.got[c]); touch(); },
     (e) => { A.err = e.code; touch(); });
 }
 async function boot() {
@@ -848,7 +895,7 @@ async function boot() {
 }
 
 /* ---------- التنقل ---------- */
-const NAV = [['', [['home', 'الرئيسية'], ['dash', 'Dashboard'], ['roll', 'التحضير'], ['qr', 'التحضير عبر QR'], ['alerts', 'الإنذار المبكر'], ['bosla', 'الإرشاد والسلوك'], ['sync', 'مزامنة رايات', 'sync']]], ['التقارير', [['reports', 'التقارير'], ['notice', 'نموذج الإنذار'], ['excuses', 'سجل الاستئذان']]], ['الأدوات', [['calendar', 'التقويم التدريبي'], ['guide', 'دليل الاستخدام']]], ['الإدارة', [['users', 'المدربون والصلاحيات', 'admin'], ['secadmin', 'الشعب', 'admin'], ['org', 'القسم والتخصصات', 'admin'], ['logins', 'سجل الدخول', 'admin'], ['theme', 'سمات الألوان', 'admin'], ['prefs', 'الإعدادات', 'admin'], ['log', 'السجلات', 'admin']]]];
+const NAV = [['', [['home', 'الرئيسية'], ['dash', 'مؤشرات التحضير'], ['roll', 'التحضير'], ['qr', 'التحضير عبر QR'], ['alerts', 'الإنذار المبكر'], ['bosla', 'الإرشاد والسلوك'], ['sync', 'مزامنة رايات', 'sync']]], ['التقارير', [['reports', 'التقارير'], ['notice', 'نموذج الإنذار'], ['excuses', 'سجل الاستئذان']]], ['الأدوات', [['calendar', 'التقويم التدريبي'], ['guide', 'دليل الاستخدام']]], ['الإدارة', [['users', 'المدربون والصلاحيات', 'admin'], ['secadmin', 'الشعب', 'admin'], ['org', 'القسم والتخصصات', 'admin'], ['logins', 'سجل الدخول', 'admin'], ['theme', 'سمات الألوان', 'admin'], ['prefs', 'الإعدادات', 'admin'], ['log', 'السجلات', 'admin']]]];
 const ADMIN_VIEWS = new Set(['users', 'secadmin', 'org', 'logins', 'theme', 'prefs', 'log']);
 const SUB_OF = { report: 'reports', weekly: 'reports' };
 const VIEWS = {};
@@ -858,7 +905,12 @@ function buildNav() {
   $('#nav').innerHTML = NAV.map(([g, items]) => { const l = items.filter(ok); return l.length ? (g ? `<div class="grp">${g}</div>` : '') + l.map(([k, t]) => `<a href="#${k}" data-v="${k}"><span>${t}</span><i hidden></i></a>`).join('') : ''; }).join('');
   const c = $('#who'); if (c && A.me) c.innerHTML = `<b>${esc(A.me.name)}</b><small>${isAdmin() ? 'مسؤول المنصة' : isViewer() ? 'اطلاع فقط' : A.me.role === 'head' ? 'رئيس القسم' : 'مدرب'}</small><div class="row"><button class="wbtn" data-act="change-pw">كلمة المرور</button><button class="wbtn" data-act="logout">خروج</button></div>`;
 }
-function route() { const h = (location.hash || '').slice(1); if (VIEWS[h]) A.view = h; }
+function route() {
+  const h = (location.hash || '').slice(1);
+  if (VIEWS[h]) { A.view = h; return; }
+  /* رابط قديم أو خاطئ: رسالة واضحة، ويعود العنوان إلى الواجهة المعروضة. الروابط الخاصة (مثل qr=) لا تُمس */
+  if (A.me && /^[\w-]+$/.test(h)) { toast('هذه الصفحة غير موجودة. تحقق من الرابط أو ابحث عنها في القائمة.'); try { history.replaceState(null, '', '#' + A.view); } catch (e) { /* يبقى العنوان */ } }
+}
 window.addEventListener('hashchange', () => { route(); render(true); window.scrollTo(0, 0); });
 function go(v) { A.view = v; try { if (location.hash !== '#' + v) location.hash = v; } catch (e) { /* يبقى العرض داخل الصفحة */ } render(true); window.scrollTo(0, 0); }
 function badges() {
@@ -954,7 +1006,7 @@ VIEWS.home = () => {
   <section class="panel"><h2>محاضرات اليوم</h2>${lecs.length ? `<div class="today">${lecs.map((l) => `<div class="lec"><div class="row between"><h3>${esc(secLabel(l.sec))}</h3><span class="chip ${l.tone}">${l.label}</span></div>
     <div class="sub">${esc(l.sec.course)} • ${to12(l.meet.start)} • ${l.emp ? `لم يُحضَّر ${l.emp}` : 'الكشف مكتمل'}</div>
     <div class="row"><button class="btn p s" data-act="open-roll" data-crn="${l.sec.crn}" data-d="${l.d}">فتح الكشف</button></div></div>`).join('')}</div>` : '<div class="sub">لا توجد لديك محاضرات اليوم.</div>'}</section>
-  ${earlyStrip()}<div class="tiles">${tile(m.sections.length, 'عدد الشعب', 'شعبة تدريبية')}${tile(dash.trainees, 'المتدربون', 'على رأس التدريب')}${tile(pct(dash.attRate), 'نسبة الحضور', 'حضور + تأخير', 'ok')}${tile(pct(dash.absRate), 'نسبة الغياب', 'من المحاضرات المسجلة', 'bad')}${tile(dash.executed, 'المحاضرات المنفذة', `من أصل ${dash.scheduled} مجدولة`)}${tile(dash.pending, 'مستحقة لم تُحضّر', 'حتى الآن', dash.pending ? 'bad' : '')}${tile(dash.warn, 'إنذار ≥15%', 'متدرب يحتاج متابعة', 'warn')}${tile(dash.dep, 'حرمان ≥20%', 'متدرب تجاوز الحد', 'bad')}${tile(dash.unique, 'المتدربون الفعليون', 'دون تكرار بين النظري والعملي')}</div>
+  ${earlyStrip()}<div class="tiles">${tile(m.sections.length, 'عدد الشعب', 'شعبة تدريبية')}${tile(dash.trainees, 'المتدربون', 'على رأس التدريب')}${tile(pct(dash.attRate), 'نسبة الحضور', 'حضور + تأخير', 'ok')}${tile(pct(dash.absRate), 'نسبة الغياب', 'من المحاضرات المسجلة', 'bad')}${tile(dash.executed, 'المحاضرات المنفذة', `من أصل ${dash.scheduled} مجدولة`)}${tile(dash.pending, 'مستحقة لم تُحضّر', 'حتى الآن', dash.pending ? 'bad' : '')}${tile(dash.warn, 'إنذار', 'بلغ حد الإنذار ولم يُحرم', 'warn')}${tile(dash.dep, 'حرمان ≥20%', 'متدرب تجاوز الحد', 'bad')}${tile(dash.unique, 'المتدربون الفعليون', 'دون تكرار بين النظري والعملي')}</div>
   <section class="panel"><div class="row between"><h2 style="margin:0">مقارنة أداء الشعب</h2><label class="row">الشعبة <select id="homeSel" data-change="home-sel"><option value="">جميع الشعب</option>${m.sections.map((s) => `<option value="${s.crn}" ${s.crn === sel ? 'selected' : ''}>${esc(secLabel(s))}</option>`).join('')}</select></label></div>
   <div class="tw" data-keep="home"><table style="margin-top:10px"><thead><tr><th>الشعبة</th><th>الموعد</th><th class="n">المتدربون</th><th class="n">المجدولة</th><th class="n">المنفذة</th><th class="n">مستحقة</th><th class="n">آخر تحضير</th><th class="n">حضور</th><th class="n">غياب</th><th class="n">تأخير</th><th class="n">استئذان</th><th>نسبة الحضور</th><th class="n">نسبة الغياب</th><th class="n">إنذار</th><th class="n">حرمان</th><th class="n">منسحب</th></tr></thead><tbody>
   ${(focus ? [focus] : dash.rows).map((r) => `<tr><td><button class="lnk" data-act="open-roll" data-crn="${r.sec.crn}" style="white-space:nowrap">${esc(secLabel(r.sec))}</button><br><small class="sub" style="white-space:nowrap">${esc(r.sec.course)}</small></td><td style="white-space:nowrap">${esc(schedText(r.sec))}</td><td class="n">${r.trainees}</td><td class="n">${r.scheduled}</td><td class="n">${r.executed}</td><td class="n">${r.pending || 0}</td><td class="n">${r.last}</td><td class="n">${r.pres}</td><td class="n">${r.abs}</td><td class="n">${r.late}</td><td class="n">${r.exc}</td><td style="white-space:nowrap">${pct(r.attRate)}<span class="bar"><i style="width:${(r.attRate * 100).toFixed(1)}%"></i></span></td><td class="n">${pct(r.absRate)}</td><td class="n">${r.warn}</td><td class="n">${r.dep}</td><td class="n">${r.wd}</td></tr>`).join('')}
@@ -1198,14 +1250,21 @@ const printDoc = (title, body) => `<!doctype html><html lang="ar" dir="rtl"><hea
 async function save(filename, data) { if (!dl) { toast('التنزيل غير متاح في هذه النافذة.'); return; } try { await dl.save({ filename, data }); toast('جُهّز الملف.'); } catch (e) { if (e.code !== 'declined') toast('تعذر تجهيز الملف.'); } }
 
 /* ---------- سجل الاستئذان ---------- */
+/* محاضرات الشعبة وحدها: لا يُكتب التاريخ يدوياً فلا يُسجَّل تاريخ غير موجود. الأحدث أولاً ثم القادمة */
+const exDates = (sec) => {
+  const t = today(), all = (sec ? sec.dates : []).map((d) => ({ d, c: A.m.calBy[d] })).filter((x) => x.c);
+  const o = (x) => `<option value="${esc(x.d)}">${esc(x.c.day)} ${esc(x.d)}</option>`, past = all.filter((x) => x.c.serial <= t).reverse(), next = all.filter((x) => x.c.serial > t);
+  return `<option value="">اختر المحاضرة</option>${past.map(o).join('')}${next.length ? `<optgroup label="محاضرات قادمة">${next.map(o).join('')}</optgroup>` : ''}`;
+};
 VIEWS.excuses = () => {
   const m = A.m, list = isAdmin() || isViewer() ? m.excuses : m.excuses.filter((x) => m.secBy[x.crn]), reasons = m.s.reasons || [];
   const cnt = reasons.map((r) => [r, list.filter((x) => x.reason === r).length]);
   const F = A.exFilter, show = F ? list.filter((x) => x.reason === F) : list;
   const secOpts = m.sections.filter((s) => mayEdit(s.crn)).map((s) => `<option value="${s.crn}">${esc(secLabel(s))}</option>`).join('');
+  const mineSecs = m.sections.filter((s) => mayEdit(s.crn));
   return `<div class="head"><div><h1>سجل الاستئذان</h1><div class="sub">كل تسجيل «س» من شاشة التحضير يضاف هنا مع سببه تلقائياً.</div></div></div>
   <div class="tiles">${cnt.map(([r, n]) => `<button class="tile" style="border:0;text-align:right;cursor:pointer;${F === r ? 'outline:2px solid var(--blue);outline-offset:-2px' : ''}" data-act="ex-f" data-v="${esc(r)}"><b>${n}</b><span>${esc(r)}</span></button>`).join('')}<div class="tile"><b>${list.length}</b><span>الإجمالي</span></div></div>
-  <section class="panel rw"><h2>إضافة استئذان</h2><div class="row"><label>الشعبة <select id="exSec">${secOpts}</select></label><label>الرقم التدريبي <input type="text" id="exId" inputmode="numeric" size="12"></label><label>التاريخ الهجري <input type="text" id="exDate" size="11" placeholder="22/05/1448"></label><label>السبب <select id="exReason">${reasons.map((r) => `<option>${esc(r)}</option>`).join('')}</select></label><label>التفاصيل <input type="text" id="exDet" size="26"></label><button class="btn p" data-act="ex-add" style="align-self:end">إضافة</button></div></section>
+  <section class="panel rw"><h2>إضافة استئذان</h2>${!mineSecs.length ? '<div class="gnote info">لا توجد شعبة مسندة إليك، فلا يمكنك إضافة استئذان. الإضافة لمدرب الشعبة.</div>' : `<div class="row"><label>الشعبة <select id="exSec" data-change="ex-sec">${secOpts}</select></label><label>الرقم التدريبي <input type="text" id="exId" inputmode="numeric" size="12"></label><label>المحاضرة <select id="exDate">${exDates(mineSecs[0])}</select></label><label>السبب <select id="exReason">${reasons.map((r) => `<option>${esc(r)}</option>`).join('')}</select></label><label>التفاصيل <input type="text" id="exDet" size="26"></label><button class="btn p" data-act="ex-add" style="align-self:end">إضافة</button></div>`}</section>
   <section class="panel"><div class="tw"><table><thead><tr><th class="n">التاريخ</th><th class="n">الشعبة</th><th class="n">الرقم</th><th>المتدرب</th><th>السبب</th><th>التفاصيل</th><th></th></tr></thead><tbody>${show.slice().reverse().map((x) => `<tr><td class="n">${esc(x.date)}</td><td class="n">${esc(x.crn)}</td><td class="n">${esc(x.id)}</td><td>${esc(x.name)}</td><td>${esc(x.reason)}</td><td>${esc(x.detail)}</td><td>${mayEdit(x.crn) ? `<button class="btn s d" data-act="ex-del" data-k="${esc(x.crn + '|' + x.id + '|' + x.date)}">حذف</button>` : ''}</td></tr>`).join('')}</tbody></table></div></section>`;
 };
 
@@ -1359,7 +1418,7 @@ const ACT = {
   'bm-hint': () => toast('اسحب الزر إلى شريط الإشارات، ثم شغّله من تبويب رايات.'),
   'bm-copy': () => copyText('javascript:' + encodeURIComponent($('#bridge-src').textContent.trim()), 'نُسخ كود الجسر.'),
   'ex-f': (e) => { A.exFilter = A.exFilter === e.dataset.v ? '' : e.dataset.v; render(true); },
-  'ex-add': () => { const crn = $('#exSec').value, id = $('#exId').value.trim(), d = $('#exDate').value.trim(), sec = A.m.secBy[crn], r = sec.rows.find((x) => x.id === id); if (!r) { toast('الرقم التدريبي غير موجود في هذه الشعبة.'); return; } if (!/^\d\d\/\d\d\/\d{4}$/.test(d)) { toast('اكتب التاريخ بصيغة 22/05/1448.'); return; } saveMeta('excuses', { rows: A.m.excuses.concat([{ date: d, crn, id, name: r.name, reason: $('#exReason').value, detail: $('#exDet').value.trim(), note: 'من المنصة' }]) }); },
+  'ex-add': () => { const crn = $('#exSec').value, id = $('#exId').value.trim(), d = $('#exDate').value.trim(), sec = A.m.secBy[crn]; if (!sec) { toast('اختر الشعبة أولاً.'); return; } const r = sec.rows.find((x) => x.id === id); if (!r) { toast('الرقم التدريبي غير موجود في هذه الشعبة.'); return; } if (!sec.dates.includes(d)) { toast('اختر المحاضرة من القائمة.'); return; } saveMeta('excuses', { rows: A.m.excuses.concat([{ date: d, crn, id, name: r.name, reason: $('#exReason').value, detail: $('#exDet').value.trim(), note: 'من المنصة' }]) }); },
   'ex-del': (e) => { const [c, i, d] = e.dataset.k.split('|'); saveMeta('excuses', { rows: A.m.excuses.filter((x) => !(x.crn === c && x.id === i && x.date === d)) }); },
   'cal-edit': (e) => { const c = A.m.cal.find((x) => x.serial === +e.dataset.s); A.calEdit = c.serial; modal(`<h2>${c.day} ${c.hijri}هـ</h2><label>المناسبة<input type="text" id="ceE" value="${esc(c.event)}"></label><label>يوم تدريبي<select id="ceT"><option ${c.training ? 'selected' : ''}>نعم</option><option ${c.training ? '' : 'selected'}>لا</option></select></label><div class="row"><button class="btn p" data-act="cal-save">حفظ</button><button class="btn" data-act="modal-close">إغلاق</button></div>`); },
   'cal-save': () => { const rows = clone(A.raw.meta.calendar.rows), r = rows.find((x) => x[0] === A.calEdit); r[4] = $('#ceE').value.trim(); r[5] = $('#ceT').value; closeModal(); saveMeta('calendar', { rows }); },
@@ -1393,6 +1452,7 @@ const actAllowed = (a, t) => {
   return true;
 };
 const CHG = {
+  'ex-sec': (e) => { const s = $('#exDate'); if (s) s.innerHTML = exDates(A.m.secBy[e.value]); },
   'home-sel': (e) => { A.homeCrn = e.value; e.blur(); render(true); },
   date: (e) => { A.date = e.value; e.blur(); render(true); },
   'sync-mode': (e) => { A.sync.mode = e.value; e.blur(); render(true); },
@@ -1590,9 +1650,9 @@ VIEWS.dash = () => {
   const doneAll = disc.reduce((a, r) => a + r.done, 0), dueAll = disc.reduce((a, r) => a + r.due, 0), o = orgInfo();
   const worst = courses[0];
   const heat = `<div class="tw"><table class="heat"><thead><tr><th>الشعبة</th>${w.map((x, i) => `<th class="n" title="${esc(x.week)}">${i + 1}</th>`).join('')}</tr></thead><tbody>${m.sections.map((s) => `<tr><td style="white-space:nowrap">${esc(secLabel(s))}</td>${w.map((x) => { const c = x.cells[s.crn]; if (!c) return '<td class="hc none"></td>'; const v = 1 - c.rate; return `<td class="hc" data-tip="${esc(secLabel(s))} • ${esc(x.week)}: غياب وتأخير واستئذان ${Math.round(v * 100)}%" style="background:color-mix(in srgb,var(--bad) ${Math.min(95, Math.round(v * 170))}%,var(--surface))"></td>`; }).join('')}</tr>`).join('')}</tbody></table></div><div class="legend" style="margin-top:6px"><span>أقل</span><span class="ramp"></span><span>أعلى عدم انتظام</span><span class="sub">الأعمدة: الأسابيع المنفذة</span></div>`;
-  return `<div class="head hero"><div><h1>Dashboard</h1><div class="sub">${isAdmin() ? 'جميع الشعب' : 'شعبك'} • ${esc(o.dept)}${A.dashSpec ? ' • ' + esc(A.dashSpec) : ''}</div></div>
+  return `<div class="head hero"><div><h1>مؤشرات التحضير</h1><div class="sub">${isAdmin() ? 'جميع الشعب' : 'شعبك'} • ${esc(o.dept)}${A.dashSpec ? ' • ' + esc(A.dashSpec) : ''}</div></div>
     ${isAdmin() ? `<label class="row">التخصص <select id="dashSp" data-change="dash-spec"><option value="">كل التخصصات</option>${o.specs.map((x) => `<option ${x === A.dashSpec ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></label>` : ''}</div>
-  <div class="tiles kpi"><div class="tile bad"><b>${pct(dash.absRate)}</b><span>نسبة الغياب العامة</span><small>${worst ? 'الأعلى: ' + esc(worst.course) : ''}</small></div><div class="tile ok"><b>${pct(dash.attRate)}</b><span>نسبة الحضور</span><small>حضور + تأخير ضمن الحد</small></div><div class="tile"><b>${dueAll ? pct(doneAll / dueAll) : '—'}</b><span>انضباط التحضير</span><small>${doneAll} من ${dueAll} محاضرة مستحقة</small></div><div class="tile warn"><b>${dash.warn}</b><span>إنذار</span><small>في الشعب</small></div><div class="tile bad"><b>${dash.dep}</b><span>حرمان</span><small>في الشعب</small></div></div>
+  <div class="tiles kpi"><div class="tile bad"><b>${pct(dash.absRate)}</b><span>نسبة الغياب العامة</span><small>${worst ? 'الأعلى: ' + esc(worst.course) : ''}</small></div><div class="tile ok"><b>${pct(dash.attRate)}</b><span>نسبة الحضور</span><small>حضور + تأخير ضمن الحد</small></div><div class="tile"><b>${dueAll ? pct(doneAll / dueAll) : '—'}</b><span>انضباط التحضير</span><small>${doneAll} من ${dueAll} محاضرة مستحقة</small></div><div class="tile warn"><b>${dash.warn}</b><span>إنذار</span><small>حالة في الشعب، دون المحرومين</small></div><div class="tile bad"><b>${dash.dep}</b><span>حرمان</span><small>حالة في الشعب</small></div></div>
   <div class="two"><section class="panel"><h2>نسب الغياب لكل مقرر</h2><div class="courses">${courses.map((c) => `<div class="course"><div class="row between"><b>${esc(c.course)}</b><b class="val ${c.rate >= 0.2 ? 'v-bad' : c.rate >= 0.15 ? 'v-warn' : ''}">${pct(c.rate)}</b></div>${rateBar(c.rate)}<div class="secrows">${c.secs.map((r) => `<button class="sr" data-act="open-roll" data-crn="${r.sec.crn}"><span>${esc(secLabel(r.sec))}</span>${rateBar(r.absRate)}<span class="sv">${pct(r.absRate)}</span></button>`).join('')}</div></div>`).join('') || '<div class="sub">لا توجد شعب.</div>'}</div><div class="legend"><span><i class="tick warmt"></i>تجاوز 15%</span><span><i class="tick hott"></i>بلغ 20%</span><span class="sub">الشريط يمثل المدى من 0 إلى 50%</span></div></section>
   <section class="panel"><h2>انتظام الشعب أسبوعياً</h2>${heat}</section></div>
   <section class="panel"><h2>انضباط المدرب في التحضير اليومي</h2>${disciplineTable(disc)}<div class="sub" style="margin-top:6px">النسبة = المحاضرات المكتملة ÷ المحاضرات التي حلّ موعدها، ولا تشمل الإجازات والملغاة. قياس «في يوم المحاضرة» يبدأ من أول تحضير على المنصة لأن الملف السابق لا يحفظ وقت الإدخال.</div></section>`;
@@ -1605,7 +1665,7 @@ VIEWS.reports = () => {
   const tr = A.rpId && ids[A.rpId] ? A.rpId : '';
   const card = (v, t, d) => `<a class="rcard" href="#${v}"><b>${t}</b><span>${d}</span></a>`;
   return `<div class="head hero"><div><h1>التقارير</h1><div class="sub">كل تقرير يُحسب مباشرة من بيانات التحضير الحالية.</div></div>${dl && can('export') ? '<button class="btn" data-act="xlsx">تنزيل المنصة كملف Excel</button>' : ''}</div>
-  <div class="rcards">${card('report', 'تقرير الغياب', 'الحرمان والإنذار دون تكرار، للرفع إلى رئيس القسم')}${card('notice', 'نموذج الإنذار', 'إشعار المتدرب، مع تصدير Word والطباعة')}${card('weekly', 'الملخص الأسبوعي', 'الغياب والحضور لكل شعبة ومقارنة النظري بالعملي')}${card('excuses', 'سجل الاستئذان', 'حالات الاستئذان وأسبابها')}${card('dash', 'Dashboard', 'نسب المقررات وانتظام الشعب وانضباط التحضير')}</div>
+  <div class="rcards">${card('report', 'تقرير الغياب', 'الحرمان والإنذار دون تكرار، للرفع إلى رئيس القسم')}${card('notice', 'نموذج الإنذار', 'إشعار المتدرب، مع تصدير Word والطباعة')}${card('weekly', 'الملخص الأسبوعي', 'الغياب والحضور لكل شعبة ومقارنة النظري بالعملي')}${card('excuses', 'سجل الاستئذان', 'حالات الاستئذان وأسبابها')}${card('dash', 'مؤشرات التحضير', 'نسب المقررات وانتظام الشعب وانضباط التحضير')}</div>
   <section class="panel"><h2>كشف متدرب</h2><label>المتدرب <select id="rpSel" data-change="rp-id"><option value="">اختر المتدرب</option>${list.map(([i, n]) => `<option value="${i}" ${i === tr ? 'selected' : ''}>${i} — ${esc(n)}</option>`).join('')}</select></label>${tr ? traineeStatement(tr) : '<div class="sub" style="margin-top:6px">يعرض غياب المتدرب وتواريخه في كل شعبه.</div>'}</section>
   <section class="panel"><div class="row between"><h2 style="margin:0">تقرير انضباط التحضير</h2>${dl && can('export') ? '<button class="btn s" data-act="disc-html">تنزيل للطباعة</button>' : ''}</div><div style="margin-top:9px">${disciplineTable(disciplineRows(m))}</div></section>`;
 };

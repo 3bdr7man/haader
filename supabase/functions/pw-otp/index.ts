@@ -5,8 +5,9 @@
 //   أو BREVO_API_KEY. إن وُجد الاثنان استُخدم Gmail.
 // لا يُسجَّل الرمز ولا البريد في أي سجل.
 const env = (k: string) => Deno.env.get(k) ?? '';
-const ORIGIN = env('OTP_ORIGIN') || 'https://3bdr7man.github.io';
-const CORS = { 'access-control-allow-origin': ORIGIN, 'access-control-allow-headers': 'authorization, apikey, content-type, x-client-info', 'access-control-allow-methods': 'GET, POST, OPTIONS', vary: 'origin' };
+// OTP_ORIGIN: نطاق واحد أو أكثر بفاصلة (الاستضافتان معاً مدة الانتقال). يُعاد النطاق الطالب إن كان منها، وإلا فالأول.
+const ORIGINS = (env('OTP_ORIGIN') || 'https://3bdr7man.github.io,https://haader-masar.pages.dev').split(',').map((x) => x.trim()).filter(Boolean);
+const CORS = { 'access-control-allow-origin': ORIGINS[0], 'access-control-allow-headers': 'authorization, apikey, content-type, x-client-info', 'access-control-allow-methods': 'GET, POST, OPTIONS', vary: 'origin' };
 const json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { ...CORS, 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 const adminKey = () => { try { const k = JSON.parse(env('SUPABASE_SECRET_KEYS')); if (k.default) return k.default as string; } catch { /* المفتاح السابق */ } return env('SUPABASE_SERVICE_ROLE_KEY'); };
 
@@ -53,6 +54,12 @@ async function send(r: { id: string; to: string; code: string; mins: number }) {
 }
 
 Deno.serve(async (req: Request) => {
+  const res = await handle(req), from = req.headers.get('origin') ?? '';
+  if (ORIGINS.includes(from)) res.headers.set('access-control-allow-origin', from);
+  return res;
+});
+
+async function handle(req: Request): Promise<Response> {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
   const email = !!(env('OTP_SENDER') && (gmailPass() || env('BREVO_API_KEY')));
   if (req.method === 'GET') return json({ email, sms: false });
@@ -68,4 +75,4 @@ Deno.serve(async (req: Request) => {
     if (r.code) { const p = send(r); const rt = (globalThis as { EdgeRuntime?: { waitUntil(p: Promise<unknown>): void } }).EdgeRuntime; if (rt) rt.waitUntil(p); }
     return json({ ok: true, id: r.id });
   } catch (e) { console.error('otp', (e as Error).message); return json({ ok: false }, 500); }
-});
+}

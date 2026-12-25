@@ -1,4 +1,16 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<script>/*move*//* التحويل من الاستضافة السابقة إلى الرابط الجديد (hosting/old-site/move.js). لا يعمل إلا على 3bdr7man.github.io.
+   يُسأل الرابط الجديد أولاً: إن أجاب انتقلت الصفحة بالمسار و?… و#… كما هي (رموز QR وروابط الاستعادة)، وإن تعذر (شبكة تحجبه أو عطل)
+   بقيت هذه النسخة تعمل كما كانت. ?stay=1 يبقي هذا التبويب هنا. للرجوع عن التحويل: ON = false ثم إعادة البناء والنشر. */
+(() => {
+  const ON = true, NEW = 'https://haader-masar.pages.dev';
+  if (!ON || location.hostname !== '3bdr7man.github.io') return;
+  try { if (/[?&]stay=1\b/.test(location.search)) sessionStorage.setItem('haader.stay', '1'); if (sessionStorage.getItem('haader.stay')) return; } catch (e) { /* يستمر */ }
+  const to = NEW + location.pathname + location.search + location.hash, c = new AbortController(), t = setTimeout(() => c.abort(), 4000);
+  fetch(NEW + '/haader/version.json?t=' + Date.now(), { cache: 'no-store', credentials: 'omit', signal: c.signal })
+    .then((r) => (r.ok ? r.json() : null)).then((v) => { clearTimeout(t); if (v && v.build) location.replace(to); }).catch(() => { /* تبقى النسخة الحالية */ });
+})();
+/*end*/</script>
 <title>منصة حاضر</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#003366">
@@ -671,6 +683,21 @@ tr.gds td{border-top:2px solid var(--gl-line,var(--line))}
 
 
 /* استيراد الدرجات من Excel */
+#webnet{position:fixed;inset-inline:0;top:0;z-index:10000;background:#8A1C13;color:#fff;text-align:center;font-size:14px;font-weight:600;padding:8px 16px}
+/* مجموعات القائمة المطوية، والجداول الطويلة (compact.js) */
+#nav button.grp{all:unset;box-sizing:border-box;cursor:pointer;display:flex!important;align-items:center;gap:8px;min-height:38px;font-weight:700;border-radius:8px}
+#nav button.grp>span{flex:1}#nav button.grp::after{content:none!important}
+#nav button.grp:hover{background:rgba(255,255,255,.06)}#nav button.grp:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+#nav button.grp svg{width:12px;height:12px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+#nav button.grp[aria-expanded=false] svg{transform:rotate(90deg)}
+#nav button.grp i{font-style:normal;font-size:12px;font-weight:700;line-height:20px;min-width:22px;text-align:center;border-radius:99px;padding-inline:6px;background:rgba(255,255,255,.16);color:#fff}
+#nav button.grp i[hidden]{display:none}
+#nav a.navoff{display:none!important}
+@media (min-width:861px){:root[data-mini="1"] #nav button.grp{display:none!important}:root[data-mini="1"] #nav a.navoff{display:flex!important}}
+table.cut>tbody>tr:nth-child(n+26):not(.tot){display:none}
+.cutbar{display:flex;align-items:center;justify-content:center;gap:12px;padding:10px}
+@media print{table.cut>tbody>tr:nth-child(n+26):not(.tot){display:table-row}.cutbar{display:none}}
+@media (prefers-reduced-motion:reduce){#nav button.grp svg{transition:none}}
 
 /* مشترك بين النسختين: عين كلمة المرور، واسم القسم، ووضع المدرب لحساب المسؤول */
 .pwwrap{position:relative;display:block}.pwwrap input{width:100%;box-sizing:border-box;padding-left:46px!important}
@@ -1211,7 +1238,7 @@ tr.dim td{opacity:.55}
 .gbp h2{margin:0;font-size:18px}.gnt{margin:10px 0 0;font-size:14px;color:var(--ink2)}
 .gsel{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.gsel label,.gtl label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--ink2);min-width:0}.gsel select,.gtl :is(select,input){width:100%;min-width:0;min-height:42px;font-size:14.5px;color:var(--ink)}
 .gks{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:10px;margin-top:14px}
-.gk{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surface);display:flex;flex-direction:column;min-width:0}.gk span{font-size:13px;color:var(--ink2)}.gk b{font-size:25px;line-height:1.35;font-variant-numeric:tabular-nums;color:var(--ink)}.gk small{font-size:12.5px;color:var(--ink2)}.gk.up b{color:var(--lv2)}.gk.dn b{color:var(--lv4)}.gk.mt b{font-size:17px;line-height:1.98;color:var(--ink2)}
+.gk{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surface);display:flex;flex-direction:column;min-width:0}.gk span{font-size:13px;color:var(--ink2)}.gk b{font-size:25px;line-height:1.35;font-variant-numeric:tabular-nums;color:var(--ink)}.gk small{font-size:12.5px;color:var(--ink2)}.gk.hi b{color:var(--lv2)}.gk.dn b{color:var(--lv4)}.gk.mt b{font-size:17px;line-height:1.98;color:var(--ink2)}
 .glv{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}.glv button,.glv>span{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:4px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;background:var(--surface);color:var(--ink)}.glv button{cursor:pointer}.glv button:hover{background:var(--surface2)}.glv button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.glv button.on{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}.glv small{font-size:12.5px;color:var(--ink2)}.glv b{font-variant-numeric:tabular-nums}
 .gtl{display:grid;grid-template-columns:minmax(200px,2fr) minmax(90px,.6fr) minmax(90px,.6fr) minmax(180px,1.2fr) auto;gap:10px;align-items:end;margin:14px 0}.gtl .btn{min-height:42px}
 .gbt{width:100%;border-collapse:separate;border-spacing:0;table-layout:auto}.gbt th{position:sticky;top:var(--gbt,60px);z-index:4;background:var(--surface);border-bottom:2px solid var(--line);padding:10px 8px;font-size:13.5px;font-weight:700;color:var(--ink2);text-align:start;white-space:nowrap}.gbt th.n,.gbt td.n{text-align:center}
@@ -1699,8 +1726,8 @@ tr.dim td{opacity:.55}
 </div>
 <div id="toast" role="status" dir="rtl" hidden></div>
 <div id="tip" dir="rtl" hidden></div>
-<script>window.HAADER_CFG={"url": "https://urtdulwbpabslicxtsoa.supabase.co", "key": "sb_publishable_6VS8qehDCUIjjOOgB6hchg_w9J-4ubi"};window.HAADER_BUILD="96adc427e10c";</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" crossorigin="anonymous"></script>
+<script>window.HAADER_CFG={"url": "https://urtdulwbpabslicxtsoa.supabase.co", "key": "sb_publishable_6VS8qehDCUIjjOOgB6hchg_w9J-4ubi"};window.HAADER_BUILD="f6fff20a8960";</script>
+<script src="vendor/supabase-2.45.4.js"></script>
 <script>
 /* ====================================================================
    منصة حاضر على الويب — طبقة الاتصال بالخادم (Supabase)
@@ -1869,6 +1896,7 @@ tr.dim td{opacity:.55}
     } catch (e) { if (e.status === 404) noState = true; cols.forEach(bump); } finally { sweeping = false; }
   }
   document.addEventListener('visibilitychange', () => { if (!document.hidden && due) sweep(); });
+  window.addEventListener('online', () => setTimeout(sweep, 1500));   // ما فات أثناء الانقطاع لا يصل من القناة الحية
   async function startRealtime() {
     if (RT || TV || !window.supabase || !S.token) return;
     try {
@@ -2095,7 +2123,15 @@ const H = (function () {
   const rowCodes = (m, sec, id) => sec.dates.map((d) => code(m, sec.crn, id, d));
   const hasW = (m, sec, id) => rowCodes(m, sec, id).includes('سحب');
 
+  /* تُحفظ النتيجة مع النموذج: كل تعديل يمر بـ rebuild() فيُبنى نموذج جديد بذاكرة فارغة */
+  const wdMemo = new WeakMap();
   function withdrawn(m, sec, id) {
+    let c = wdMemo.get(m); if (!c) wdMemo.set(m, c = new Map());
+    const k = sec.crn + '|' + id; let v = c.get(k);
+    if (v === undefined) c.set(k, v = withdrawnNow(m, sec, id));
+    return v;
+  }
+  function withdrawnNow(m, sec, id) {
     if (m.reinstated.some((r) => r.rein && r.crn === sec.crn && r.id === id)) return false;   /* قرار إعادة موثق: الكشف محفوظ كما هو */
     if (hasW(m, sec, id)) return true;
     if (sec.kind === 'عملي' && sec.pair && m.secBy[sec.pair]) {
@@ -2178,7 +2214,7 @@ const H = (function () {
     const done = states.filter((x) => x.done);
     return { sec, st, states, trainees: active.length, scheduled: sec.dates.length, executed: done.length, pending: states.filter((x) => x.pending).length, last: done.length ? done[done.length - 1].d : '—',
       pres: J, abs: K, late: L, exc: M, attRate: tot ? (J + L) / tot : 0, absRate: tot ? K / tot : 0,
-      warn: st.filter((x) => !x.withdrawn && x.cat >= 1).length, dep: st.filter((x) => !x.withdrawn && x.cat === 2).length, wd: st.filter((x) => x.withdrawn).length };
+      warn: st.filter((x) => !x.withdrawn && x.cat === 1).length, dep: st.filter((x) => !x.withdrawn && x.cat === 2).length, wd: st.filter((x) => x.withdrawn).length };
   }
 
   function dashboard(m, today, nowMin) {
@@ -2336,32 +2372,71 @@ const to12 = (t) => t.replace(/^0/, '');
 const schedText = (s) => s.meets.map((x) => x.day + ' ' + to12(x.start)).join(' • ');
 
 /* ---------- الكتابة في قاعدة البيانات ---------- */
-const Q = []; let qBusy = false, qTimer = null;
+/* ما يُكتب ينتظر في صف. عند انقطاع الاتصال يبقى في مكانه ويُرسل عند عودته، ولا يسقط إلا ما رفضه الخادم.
+   وما تأخر إرساله يُدمج مع ما حفظه غيرك في أثناء ذلك (rebase)، فلا تمحو نسخة قديمة إضافة جديدة. */
+const Q = []; let qBusy = false, qTimer = null, qLate = false, qMix = 0, qWake = null, qLeave = false;
+const SRV = {};   // آخر نسخة وصلت من الخادم لكل وثيقة
 const merge = (t, p) => { for (const k in p) { if (p[k] && typeof p[k] === 'object' && !Array.isArray(p[k])) { if (!t[k] || typeof t[k] !== 'object') t[k] = {}; merge(t[k], p[k]); } else t[k] = p[k]; } return t; };
+const isObj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
+const canon = (v) => (Array.isArray(v) ? '[' + v.map(canon).join() + ']' : isObj(v) ? '{' + Object.keys(v).filter((k) => v[k] !== undefined).sort().map((k) => JSON.stringify(k) + ':' + canon(v[k])).join() + '}' : JSON.stringify(v === undefined ? null : v));
+/* b: ما كان قبل تعديلي، m: تعديلي، c: ما في الخادم الآن. part: التعديل مفاتيح محددة لا وثيقة كاملة. byId: الصفوف متدربون يميزهم الرقم */
+function rebase(b, m, c, part, byId) {
+  if (isObj(m) && isObj(c)) {
+    const B = isObj(b) ? b : {}, o = {};
+    if (!part) Object.keys(c).forEach((k) => { if (!(k in m) && !(k in B && canon(B[k]) === canon(c[k]))) o[k] = c[k]; });
+    Object.keys(m).forEach((k) => { if (k in c) o[k] = rebase(B[k], m[k], c[k], part, byId); else if (part || !(k in B) || canon(B[k]) !== canon(m[k])) o[k] = m[k]; });
+    return o;
+  }
+  const sb = canon(b), sm = canon(m), sc = canon(c);
+  if (sm === sc || sb === sc) return m;
+  if (sm === sb) return c;
+  if (!Array.isArray(b) || !Array.isArray(m) || !Array.isArray(c)) return m;
+  if (byId && [b, m, c].every((l) => l.every((x) => isObj(x) && x.id != null) && new Set(l.map((x) => x.id)).size === l.length)) {
+    const by = (l) => Object.fromEntries(l.map((x) => [x.id, x])), I = by(b), M = by(m), C = by(c);
+    return c.filter((x) => M[x.id] || !I[x.id] || canon(I[x.id]) !== canon(x)).map((x) => (M[x.id] ? rebase(I[x.id], M[x.id], x, false, byId) : x)).concat(m.filter((x) => !C[x.id] && !I[x.id]));
+  }
+  const B = new Set(b.map(canon)), M = new Set(m.map(canon)), C = new Set(c.map(canon));
+  return c.filter((x) => { const s = canon(x); return !B.has(s) || M.has(s); }).concat(m.filter((x) => { const s = canon(x); return !B.has(s) && !C.has(s); }));
+}
 function enqueue(path, patch, op = 'update') {
-  const last = Q[Q.length - 1];
-  if (last && !last.busy && last.path === path && last.op === op) { if (op === 'update') merge(last.patch, patch); else last.patch = patch; }
-  else Q.push({ path, patch: clone(patch), op });
+  const same = Q.filter((w) => w.path === path), prev = same[same.length - 1], last = qLate ? prev : Q[Q.length - 1];
+  if (last && !last.busy && last.path === path && last.op === op) { if (op === 'update') merge(last.patch, clone(patch)); else last.patch = clone(patch); }
+  else Q.push({ path, patch: clone(patch), op, base: prev ? prev.base : SRV[path], late: qLate || Date.now() < qMix });
+  if (qLate) { qState(); return; }
   saved('جارٍ الحفظ…');
   clearTimeout(qTimer); qTimer = setTimeout(pump, 350);
 }
+const qState = () => { if (qLate) saved('بانتظار الاتصال'); document.dispatchEvent(new Event('haader-queue')); };
+const qWait = (ms) => new Promise((r) => { const t = setTimeout(() => qWake && qWake(), ms); qWake = () => { clearTimeout(t); qWake = null; r(); }; });
+window.addEventListener('online', () => { qMix = Date.now() + 60000; if (qWake) qWake(); });
+window.addEventListener('beforeunload', (e) => { if (qLate && Q.length && !qLeave) { e.preventDefault(); e.returnValue = ''; } });
 async function pump() {
-  if (qBusy || !db) return; qBusy = true;
+  if (qBusy || !db) return; qBusy = true; let bad = false;
   while (Q.length) {
     const w = Q[0]; w.busy = true;
     try {
-      const ref = db.doc(w.path), data = emailScrub(w.patch, w.path);
+      const ref = db.doc(w.path); let mine = w.patch;
+      if (w.late && w.base) { const s = await ref.get(); if (s.exists) mine = rebase(w.base(), mine, s.data(), w.op !== 'set', /^(sections|gsec)\//.test(w.path)); }
+      const data = emailScrub(mine, w.path);
       if (w.op === 'set') await ref.set(data);
       else { try { await ref.update(data); } catch (e) { if (e.code === 'invalid_argument') await ref.set(data); else throw e; } }
       Q.shift();
     } catch (e) {
-      w.busy = false;
-      if (e.code === 'unavailable' && !w.retried) { w.retried = true; await new Promise((r) => setTimeout(r, 900 + Math.random() * 800)); continue; }
-      Q.shift(); saved('تعذر الحفظ'); toast('لم يُحفظ آخر تعديل. تحقق من الاتصال ثم أعد المحاولة.');
+      w.busy = false; w.tries = (w.tries || 0) + 1;
+      /* 500 قد يكون من التعديل نفسه لا من الشبكة، فلا يُعاد بلا نهاية ويحبس ما بعده */
+      if (e.code === 'unavailable' && (e.status !== 500 || w.tries < 6)) {
+        w.late = true;
+        if (w.tries > 1 || navigator.onLine === false) { qLate = true; Q.forEach((x) => { x.late = true; }); qState(); }
+        await qWait(w.tries === 1 ? 900 + Math.random() * 800 : Math.min(20000, 2500 * w.tries)); continue;
+      }
+      Q.shift(); bad = true; saved('تعذر الحفظ');
+      toast(/[\u0600-\u06FF]/.test(e.message || '') ? 'لم يُحفظ آخر تعديل. ' + e.message : 'لم يُحفظ آخر تعديل. حدّث الصفحة ثم أعد المحاولة.');
+      if (window.HAADER_WEB) window.HAADER_WEB.bump(w.path.slice(0, w.path.lastIndexOf('/')));   // يعود المعروض إلى ما في الخادم
     }
   }
   qBusy = false;
-  if (!$('#saved').textContent.startsWith('تعذر')) saved('كل التعديلات محفوظة');
+  if (qLate) { qLate = false; qMix = Date.now() + 60000; qState(); if (!bad) toast('عاد الاتصال، وحُفظت تعديلاتك.'); }
+  if (!bad) saved('كل التعديلات محفوظة');
 }
 const saved = (t) => { const e = $('#saved'); if (e) e.textContent = t; };
 function toast(t) { const e = $('#toast'); e.textContent = t; e.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { e.hidden = true; }, 4200); }
@@ -2409,7 +2484,7 @@ function rebuild() {
 let rTimer = null;
 function touch() { clearTimeout(rTimer); rTimer = setTimeout(() => { rebuild(); render(); }, 60); }
 function watch(col, fn) {
-  db.collection(col).onSnapshot((snap) => { fn(snap); if (!snap.metadata.fromCache) A.got[col] = true; A.fresh = ['sections', 'marks', 'notes', 'meta', 'accounts'].every((c) => A.got[c]); touch(); },
+  db.collection(col).onSnapshot((snap) => { snap.docs.forEach((d) => { SRV[col + '/' + d.id] = d.data; }); fn(snap); if (!snap.metadata.fromCache) A.got[col] = true; A.fresh = ['sections', 'marks', 'notes', 'meta', 'accounts'].every((c) => A.got[c]); touch(); },
     (e) => { A.err = e.code; touch(); });
 }
 async function boot() {
@@ -2433,7 +2508,7 @@ async function boot() {
 }
 
 /* ---------- التنقل ---------- */
-const NAV = [['', [['home', 'الرئيسية'], ['dash', 'Dashboard'], ['roll', 'التحضير'], ['qr', 'التحضير عبر QR'], ['alerts', 'الإنذار المبكر'], ['bosla', 'الإرشاد والسلوك'], ['sync', 'مزامنة رايات', 'sync']]], ['التقارير', [['reports', 'التقارير'], ['notice', 'نموذج الإنذار'], ['excuses', 'سجل الاستئذان']]], ['الأدوات', [['calendar', 'التقويم التدريبي'], ['guide', 'دليل الاستخدام']]], ['الإدارة', [['users', 'المدربون والصلاحيات', 'admin'], ['secadmin', 'الشعب', 'admin'], ['org', 'القسم والتخصصات', 'admin'], ['logins', 'سجل الدخول', 'admin'], ['theme', 'سمات الألوان', 'admin'], ['prefs', 'الإعدادات', 'admin'], ['log', 'السجلات', 'admin']]]];
+const NAV = [['', [['home', 'الرئيسية'], ['dash', 'مؤشرات التحضير'], ['roll', 'التحضير'], ['qr', 'التحضير عبر QR'], ['alerts', 'الإنذار المبكر'], ['bosla', 'الإرشاد والسلوك'], ['sync', 'مزامنة رايات', 'sync']]], ['التقارير', [['reports', 'التقارير'], ['notice', 'نموذج الإنذار'], ['excuses', 'سجل الاستئذان']]], ['الأدوات', [['calendar', 'التقويم التدريبي'], ['guide', 'دليل الاستخدام']]], ['الإدارة', [['users', 'المدربون والصلاحيات', 'admin'], ['secadmin', 'الشعب', 'admin'], ['org', 'القسم والتخصصات', 'admin'], ['logins', 'سجل الدخول', 'admin'], ['theme', 'سمات الألوان', 'admin'], ['prefs', 'الإعدادات', 'admin'], ['log', 'السجلات', 'admin']]]];
 const ADMIN_VIEWS = new Set(['users', 'secadmin', 'org', 'logins', 'theme', 'prefs', 'log']);
 const SUB_OF = { report: 'reports', weekly: 'reports' };
 const VIEWS = {};
@@ -2443,7 +2518,12 @@ function buildNav() {
   $('#nav').innerHTML = NAV.map(([g, items]) => { const l = items.filter(ok); return l.length ? (g ? `<div class="grp">${g}</div>` : '') + l.map(([k, t]) => `<a href="#${k}" data-v="${k}"><span>${t}</span><i hidden></i></a>`).join('') : ''; }).join('');
   const c = $('#who'); if (c && A.me) c.innerHTML = `<b>${esc(A.me.name)}</b><small>${isAdmin() ? 'مسؤول المنصة' : isViewer() ? 'اطلاع فقط' : A.me.role === 'head' ? 'رئيس القسم' : 'مدرب'}</small><div class="row"><button class="wbtn" data-act="change-pw">كلمة المرور</button><button class="wbtn" data-act="logout">خروج</button></div>`;
 }
-function route() { const h = (location.hash || '').slice(1); if (VIEWS[h]) A.view = h; }
+function route() {
+  const h = (location.hash || '').slice(1);
+  if (VIEWS[h]) { A.view = h; return; }
+  /* رابط قديم أو خاطئ: رسالة واضحة، ويعود العنوان إلى الواجهة المعروضة. الروابط الخاصة (مثل qr=) لا تُمس */
+  if (A.me && /^[\w-]+$/.test(h)) { toast('هذه الصفحة غير موجودة. تحقق من الرابط أو ابحث عنها في القائمة.'); try { history.replaceState(null, '', '#' + A.view); } catch (e) { /* يبقى العنوان */ } }
+}
 window.addEventListener('hashchange', () => { route(); render(true); window.scrollTo(0, 0); });
 function go(v) { A.view = v; try { if (location.hash !== '#' + v) location.hash = v; } catch (e) { /* يبقى العرض داخل الصفحة */ } render(true); window.scrollTo(0, 0); }
 function badges() {
@@ -2544,7 +2624,7 @@ VIEWS.home = () => {
   <section class="panel"><h2>محاضرات اليوم</h2>${lecs.length ? `<div class="today">${lecs.map((l) => `<div class="lec"><div class="row between"><h3>${esc(secLabel(l.sec))}</h3><span class="chip ${l.tone}">${l.label}</span></div>
     <div class="sub">${esc(l.sec.course)} • ${to12(l.meet.start)} • ${l.emp ? `لم يُحضَّر ${l.emp}` : 'الكشف مكتمل'}</div>
     <div class="row"><button class="btn p s" data-act="open-roll" data-crn="${l.sec.crn}" data-d="${l.d}">فتح الكشف</button></div></div>`).join('')}</div>` : '<div class="sub">لا توجد لديك محاضرات اليوم.</div>'}</section>
-  ${earlyStrip()}<div class="tiles">${tile(m.sections.length, 'عدد الشعب', 'شعبة تدريبية')}${tile(dash.trainees, 'المتدربون', 'على رأس التدريب')}${tile(pct(dash.attRate), 'نسبة الحضور', 'حضور + تأخير', 'ok')}${tile(pct(dash.absRate), 'نسبة الغياب', 'من المحاضرات المسجلة', 'bad')}${tile(dash.executed, 'المحاضرات المنفذة', `من أصل ${dash.scheduled} مجدولة`)}${tile(dash.pending, 'مستحقة لم تُحضّر', 'حتى الآن', dash.pending ? 'bad' : '')}${tile(dash.warn, 'إنذار ≥15%', 'متدرب يحتاج متابعة', 'warn')}${tile(dash.dep, 'حرمان ≥20%', 'متدرب تجاوز الحد', 'bad')}${tile(dash.unique, 'المتدربون الفعليون', 'دون تكرار بين النظري والعملي')}</div>
+  ${earlyStrip()}<div class="tiles">${tile(m.sections.length, 'عدد الشعب', 'شعبة تدريبية')}${tile(dash.trainees, 'المتدربون', 'على رأس التدريب')}${tile(pct(dash.attRate), 'نسبة الحضور', 'حضور + تأخير', 'ok')}${tile(pct(dash.absRate), 'نسبة الغياب', 'من المحاضرات المسجلة', 'bad')}${tile(dash.executed, 'المحاضرات المنفذة', `من أصل ${dash.scheduled} مجدولة`)}${tile(dash.pending, 'مستحقة لم تُحضّر', 'حتى الآن', dash.pending ? 'bad' : '')}${tile(dash.warn, 'إنذار', 'بلغ حد الإنذار ولم يُحرم', 'warn')}${tile(dash.dep, 'حرمان ≥20%', 'متدرب تجاوز الحد', 'bad')}${tile(dash.unique, 'المتدربون الفعليون', 'دون تكرار بين النظري والعملي')}</div>
   <section class="panel"><div class="row between"><h2 style="margin:0">مقارنة أداء الشعب</h2><label class="row">الشعبة <select id="homeSel" data-change="home-sel"><option value="">جميع الشعب</option>${m.sections.map((s) => `<option value="${s.crn}" ${s.crn === sel ? 'selected' : ''}>${esc(secLabel(s))}</option>`).join('')}</select></label></div>
   <div class="tw" data-keep="home"><table style="margin-top:10px"><thead><tr><th>الشعبة</th><th>الموعد</th><th class="n">المتدربون</th><th class="n">المجدولة</th><th class="n">المنفذة</th><th class="n">مستحقة</th><th class="n">آخر تحضير</th><th class="n">حضور</th><th class="n">غياب</th><th class="n">تأخير</th><th class="n">استئذان</th><th>نسبة الحضور</th><th class="n">نسبة الغياب</th><th class="n">إنذار</th><th class="n">حرمان</th><th class="n">منسحب</th></tr></thead><tbody>
   ${(focus ? [focus] : dash.rows).map((r) => `<tr><td><button class="lnk" data-act="open-roll" data-crn="${r.sec.crn}" style="white-space:nowrap">${esc(secLabel(r.sec))}</button><br><small class="sub" style="white-space:nowrap">${esc(r.sec.course)}</small></td><td style="white-space:nowrap">${esc(schedText(r.sec))}</td><td class="n">${r.trainees}</td><td class="n">${r.scheduled}</td><td class="n">${r.executed}</td><td class="n">${r.pending || 0}</td><td class="n">${r.last}</td><td class="n">${r.pres}</td><td class="n">${r.abs}</td><td class="n">${r.late}</td><td class="n">${r.exc}</td><td style="white-space:nowrap">${pct(r.attRate)}<span class="bar"><i style="width:${(r.attRate * 100).toFixed(1)}%"></i></span></td><td class="n">${pct(r.absRate)}</td><td class="n">${r.warn}</td><td class="n">${r.dep}</td><td class="n">${r.wd}</td></tr>`).join('')}
@@ -2788,14 +2868,21 @@ const printDoc = (title, body) => `<!doctype html><html lang="ar" dir="rtl"><hea
 async function save(filename, data) { if (!dl) { toast('التنزيل غير متاح في هذه النافذة.'); return; } try { await dl.save({ filename, data }); toast('جُهّز الملف.'); } catch (e) { if (e.code !== 'declined') toast('تعذر تجهيز الملف.'); } }
 
 /* ---------- سجل الاستئذان ---------- */
+/* محاضرات الشعبة وحدها: لا يُكتب التاريخ يدوياً فلا يُسجَّل تاريخ غير موجود. الأحدث أولاً ثم القادمة */
+const exDates = (sec) => {
+  const t = today(), all = (sec ? sec.dates : []).map((d) => ({ d, c: A.m.calBy[d] })).filter((x) => x.c);
+  const o = (x) => `<option value="${esc(x.d)}">${esc(x.c.day)} ${esc(x.d)}</option>`, past = all.filter((x) => x.c.serial <= t).reverse(), next = all.filter((x) => x.c.serial > t);
+  return `<option value="">اختر المحاضرة</option>${past.map(o).join('')}${next.length ? `<optgroup label="محاضرات قادمة">${next.map(o).join('')}</optgroup>` : ''}`;
+};
 VIEWS.excuses = () => {
   const m = A.m, list = isAdmin() || isViewer() ? m.excuses : m.excuses.filter((x) => m.secBy[x.crn]), reasons = m.s.reasons || [];
   const cnt = reasons.map((r) => [r, list.filter((x) => x.reason === r).length]);
   const F = A.exFilter, show = F ? list.filter((x) => x.reason === F) : list;
   const secOpts = m.sections.filter((s) => mayEdit(s.crn)).map((s) => `<option value="${s.crn}">${esc(secLabel(s))}</option>`).join('');
+  const mineSecs = m.sections.filter((s) => mayEdit(s.crn));
   return `<div class="head"><div><h1>سجل الاستئذان</h1><div class="sub">كل تسجيل «س» من شاشة التحضير يضاف هنا مع سببه تلقائياً.</div></div></div>
   <div class="tiles">${cnt.map(([r, n]) => `<button class="tile" style="border:0;text-align:right;cursor:pointer;${F === r ? 'outline:2px solid var(--blue);outline-offset:-2px' : ''}" data-act="ex-f" data-v="${esc(r)}"><b>${n}</b><span>${esc(r)}</span></button>`).join('')}<div class="tile"><b>${list.length}</b><span>الإجمالي</span></div></div>
-  <section class="panel rw"><h2>إضافة استئذان</h2><div class="row"><label>الشعبة <select id="exSec">${secOpts}</select></label><label>الرقم التدريبي <input type="text" id="exId" inputmode="numeric" size="12"></label><label>التاريخ الهجري <input type="text" id="exDate" size="11" placeholder="22/05/1448"></label><label>السبب <select id="exReason">${reasons.map((r) => `<option>${esc(r)}</option>`).join('')}</select></label><label>التفاصيل <input type="text" id="exDet" size="26"></label><button class="btn p" data-act="ex-add" style="align-self:end">إضافة</button></div></section>
+  <section class="panel rw"><h2>إضافة استئذان</h2>${!mineSecs.length ? '<div class="gnote info">لا توجد شعبة مسندة إليك، فلا يمكنك إضافة استئذان. الإضافة لمدرب الشعبة.</div>' : `<div class="row"><label>الشعبة <select id="exSec" data-change="ex-sec">${secOpts}</select></label><label>الرقم التدريبي <input type="text" id="exId" inputmode="numeric" size="12"></label><label>المحاضرة <select id="exDate">${exDates(mineSecs[0])}</select></label><label>السبب <select id="exReason">${reasons.map((r) => `<option>${esc(r)}</option>`).join('')}</select></label><label>التفاصيل <input type="text" id="exDet" size="26"></label><button class="btn p" data-act="ex-add" style="align-self:end">إضافة</button></div>`}</section>
   <section class="panel"><div class="tw"><table><thead><tr><th class="n">التاريخ</th><th class="n">الشعبة</th><th class="n">الرقم</th><th>المتدرب</th><th>السبب</th><th>التفاصيل</th><th></th></tr></thead><tbody>${show.slice().reverse().map((x) => `<tr><td class="n">${esc(x.date)}</td><td class="n">${esc(x.crn)}</td><td class="n">${esc(x.id)}</td><td>${esc(x.name)}</td><td>${esc(x.reason)}</td><td>${esc(x.detail)}</td><td>${mayEdit(x.crn) ? `<button class="btn s d" data-act="ex-del" data-k="${esc(x.crn + '|' + x.id + '|' + x.date)}">حذف</button>` : ''}</td></tr>`).join('')}</tbody></table></div></section>`;
 };
 
@@ -2949,7 +3036,7 @@ const ACT = {
   'bm-hint': () => toast('اسحب الزر إلى شريط الإشارات، ثم شغّله من تبويب رايات.'),
   'bm-copy': () => copyText('javascript:' + encodeURIComponent($('#bridge-src').textContent.trim()), 'نُسخ كود الجسر.'),
   'ex-f': (e) => { A.exFilter = A.exFilter === e.dataset.v ? '' : e.dataset.v; render(true); },
-  'ex-add': () => { const crn = $('#exSec').value, id = $('#exId').value.trim(), d = $('#exDate').value.trim(), sec = A.m.secBy[crn], r = sec.rows.find((x) => x.id === id); if (!r) { toast('الرقم التدريبي غير موجود في هذه الشعبة.'); return; } if (!/^\d\d\/\d\d\/\d{4}$/.test(d)) { toast('اكتب التاريخ بصيغة 22/05/1448.'); return; } saveMeta('excuses', { rows: A.m.excuses.concat([{ date: d, crn, id, name: r.name, reason: $('#exReason').value, detail: $('#exDet').value.trim(), note: 'من المنصة' }]) }); },
+  'ex-add': () => { const crn = $('#exSec').value, id = $('#exId').value.trim(), d = $('#exDate').value.trim(), sec = A.m.secBy[crn]; if (!sec) { toast('اختر الشعبة أولاً.'); return; } const r = sec.rows.find((x) => x.id === id); if (!r) { toast('الرقم التدريبي غير موجود في هذه الشعبة.'); return; } if (!sec.dates.includes(d)) { toast('اختر المحاضرة من القائمة.'); return; } saveMeta('excuses', { rows: A.m.excuses.concat([{ date: d, crn, id, name: r.name, reason: $('#exReason').value, detail: $('#exDet').value.trim(), note: 'من المنصة' }]) }); },
   'ex-del': (e) => { const [c, i, d] = e.dataset.k.split('|'); saveMeta('excuses', { rows: A.m.excuses.filter((x) => !(x.crn === c && x.id === i && x.date === d)) }); },
   'cal-edit': (e) => { const c = A.m.cal.find((x) => x.serial === +e.dataset.s); A.calEdit = c.serial; modal(`<h2>${c.day} ${c.hijri}هـ</h2><label>المناسبة<input type="text" id="ceE" value="${esc(c.event)}"></label><label>يوم تدريبي<select id="ceT"><option ${c.training ? 'selected' : ''}>نعم</option><option ${c.training ? '' : 'selected'}>لا</option></select></label><div class="row"><button class="btn p" data-act="cal-save">حفظ</button><button class="btn" data-act="modal-close">إغلاق</button></div>`); },
   'cal-save': () => { const rows = clone(A.raw.meta.calendar.rows), r = rows.find((x) => x[0] === A.calEdit); r[4] = $('#ceE').value.trim(); r[5] = $('#ceT').value; closeModal(); saveMeta('calendar', { rows }); },
@@ -2983,6 +3070,7 @@ const actAllowed = (a, t) => {
   return true;
 };
 const CHG = {
+  'ex-sec': (e) => { const s = $('#exDate'); if (s) s.innerHTML = exDates(A.m.secBy[e.value]); },
   'home-sel': (e) => { A.homeCrn = e.value; e.blur(); render(true); },
   date: (e) => { A.date = e.value; e.blur(); render(true); },
   'sync-mode': (e) => { A.sync.mode = e.value; e.blur(); render(true); },
@@ -3193,9 +3281,9 @@ VIEWS.dash = () => {
   const doneAll = disc.reduce((a, r) => a + r.done, 0), dueAll = disc.reduce((a, r) => a + r.due, 0), o = orgInfo();
   const worst = courses[0];
   const heat = `<div class="tw"><table class="heat"><thead><tr><th>الشعبة</th>${w.map((x, i) => `<th class="n" title="${esc(x.week)}">${i + 1}</th>`).join('')}</tr></thead><tbody>${m.sections.map((s) => `<tr><td style="white-space:nowrap">${esc(secLabel(s))}</td>${w.map((x) => { const c = x.cells[s.crn]; if (!c) return '<td class="hc none"></td>'; const v = 1 - c.rate; return `<td class="hc" data-tip="${esc(secLabel(s))} • ${esc(x.week)}: غياب وتأخير واستئذان ${Math.round(v * 100)}%" style="background:color-mix(in srgb,var(--bad) ${Math.min(95, Math.round(v * 170))}%,var(--surface))"></td>`; }).join('')}</tr>`).join('')}</tbody></table></div><div class="legend" style="margin-top:6px"><span>أقل</span><span class="ramp"></span><span>أعلى عدم انتظام</span><span class="sub">الأعمدة: الأسابيع المنفذة</span></div>`;
-  return `<div class="head hero"><div><h1>Dashboard</h1><div class="sub">${isAdmin() ? 'جميع الشعب' : 'شعبك'} • ${esc(o.dept)}${A.dashSpec ? ' • ' + esc(A.dashSpec) : ''}</div></div>
+  return `<div class="head hero"><div><h1>مؤشرات التحضير</h1><div class="sub">${isAdmin() ? 'جميع الشعب' : 'شعبك'} • ${esc(o.dept)}${A.dashSpec ? ' • ' + esc(A.dashSpec) : ''}</div></div>
     ${isAdmin() ? `<label class="row">التخصص <select id="dashSp" data-change="dash-spec"><option value="">كل التخصصات</option>${o.specs.map((x) => `<option ${x === A.dashSpec ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></label>` : ''}</div>
-  <div class="tiles kpi"><div class="tile bad"><b>${pct(dash.absRate)}</b><span>نسبة الغياب العامة</span><small>${worst ? 'الأعلى: ' + esc(worst.course) : ''}</small></div><div class="tile ok"><b>${pct(dash.attRate)}</b><span>نسبة الحضور</span><small>حضور + تأخير ضمن الحد</small></div><div class="tile"><b>${dueAll ? pct(doneAll / dueAll) : '—'}</b><span>انضباط التحضير</span><small>${doneAll} من ${dueAll} محاضرة مستحقة</small></div><div class="tile warn"><b>${dash.warn}</b><span>إنذار</span><small>في الشعب</small></div><div class="tile bad"><b>${dash.dep}</b><span>حرمان</span><small>في الشعب</small></div></div>
+  <div class="tiles kpi"><div class="tile bad"><b>${pct(dash.absRate)}</b><span>نسبة الغياب العامة</span><small>${worst ? 'الأعلى: ' + esc(worst.course) : ''}</small></div><div class="tile ok"><b>${pct(dash.attRate)}</b><span>نسبة الحضور</span><small>حضور + تأخير ضمن الحد</small></div><div class="tile"><b>${dueAll ? pct(doneAll / dueAll) : '—'}</b><span>انضباط التحضير</span><small>${doneAll} من ${dueAll} محاضرة مستحقة</small></div><div class="tile warn"><b>${dash.warn}</b><span>إنذار</span><small>حالة في الشعب، دون المحرومين</small></div><div class="tile bad"><b>${dash.dep}</b><span>حرمان</span><small>حالة في الشعب</small></div></div>
   <div class="two"><section class="panel"><h2>نسب الغياب لكل مقرر</h2><div class="courses">${courses.map((c) => `<div class="course"><div class="row between"><b>${esc(c.course)}</b><b class="val ${c.rate >= 0.2 ? 'v-bad' : c.rate >= 0.15 ? 'v-warn' : ''}">${pct(c.rate)}</b></div>${rateBar(c.rate)}<div class="secrows">${c.secs.map((r) => `<button class="sr" data-act="open-roll" data-crn="${r.sec.crn}"><span>${esc(secLabel(r.sec))}</span>${rateBar(r.absRate)}<span class="sv">${pct(r.absRate)}</span></button>`).join('')}</div></div>`).join('') || '<div class="sub">لا توجد شعب.</div>'}</div><div class="legend"><span><i class="tick warmt"></i>تجاوز 15%</span><span><i class="tick hott"></i>بلغ 20%</span><span class="sub">الشريط يمثل المدى من 0 إلى 50%</span></div></section>
   <section class="panel"><h2>انتظام الشعب أسبوعياً</h2>${heat}</section></div>
   <section class="panel"><h2>انضباط المدرب في التحضير اليومي</h2>${disciplineTable(disc)}<div class="sub" style="margin-top:6px">النسبة = المحاضرات المكتملة ÷ المحاضرات التي حلّ موعدها، ولا تشمل الإجازات والملغاة. قياس «في يوم المحاضرة» يبدأ من أول تحضير على المنصة لأن الملف السابق لا يحفظ وقت الإدخال.</div></section>`;
@@ -3208,7 +3296,7 @@ VIEWS.reports = () => {
   const tr = A.rpId && ids[A.rpId] ? A.rpId : '';
   const card = (v, t, d) => `<a class="rcard" href="#${v}"><b>${t}</b><span>${d}</span></a>`;
   return `<div class="head hero"><div><h1>التقارير</h1><div class="sub">كل تقرير يُحسب مباشرة من بيانات التحضير الحالية.</div></div>${dl && can('export') ? '<button class="btn" data-act="xlsx">تنزيل المنصة كملف Excel</button>' : ''}</div>
-  <div class="rcards">${card('report', 'تقرير الغياب', 'الحرمان والإنذار دون تكرار، للرفع إلى رئيس القسم')}${card('notice', 'نموذج الإنذار', 'إشعار المتدرب، مع تصدير Word والطباعة')}${card('weekly', 'الملخص الأسبوعي', 'الغياب والحضور لكل شعبة ومقارنة النظري بالعملي')}${card('excuses', 'سجل الاستئذان', 'حالات الاستئذان وأسبابها')}${card('dash', 'Dashboard', 'نسب المقررات وانتظام الشعب وانضباط التحضير')}</div>
+  <div class="rcards">${card('report', 'تقرير الغياب', 'الحرمان والإنذار دون تكرار، للرفع إلى رئيس القسم')}${card('notice', 'نموذج الإنذار', 'إشعار المتدرب، مع تصدير Word والطباعة')}${card('weekly', 'الملخص الأسبوعي', 'الغياب والحضور لكل شعبة ومقارنة النظري بالعملي')}${card('excuses', 'سجل الاستئذان', 'حالات الاستئذان وأسبابها')}${card('dash', 'مؤشرات التحضير', 'نسب المقررات وانتظام الشعب وانضباط التحضير')}</div>
   <section class="panel"><h2>كشف متدرب</h2><label>المتدرب <select id="rpSel" data-change="rp-id"><option value="">اختر المتدرب</option>${list.map(([i, n]) => `<option value="${i}" ${i === tr ? 'selected' : ''}>${i} — ${esc(n)}</option>`).join('')}</select></label>${tr ? traineeStatement(tr) : '<div class="sub" style="margin-top:6px">يعرض غياب المتدرب وتواريخه في كل شعبه.</div>'}</section>
   <section class="panel"><div class="row between"><h2 style="margin:0">تقرير انضباط التحضير</h2>${dl && can('export') ? '<button class="btn s" data-act="disc-html">تنزيل للطباعة</button>' : ''}</div><div style="margin-top:9px">${disciplineTable(disciplineRows(m))}</div></section>`;
 };
@@ -7412,9 +7500,17 @@ if (window.HAADER_WEB) (() => {
     closeModal(); toast('تغيّرت كلمة المرور، وسُجّل التغيير في سجل المنصة. استخدمها في الدخول القادم.');
   };
   const baseLogout = logout;
-  logout = function () { W.sstore.set('haader.asTrainer', null); try { if (A.me) logLogin(A.me.username, true, 'خروج'); } catch (e) { /* */ } A.me = null; W.signOut(); };
+  logout = async function (force) {
+    /* لا يخرج وفي الصفحة تعديلات لم تُرسل إلا بعد تأكيده */
+    if (force !== true && Q.length && A.me && A.me.active !== false) {
+      for (let i = 0; i < 20 && Q.length && !qLate; i++) await new Promise((r) => setTimeout(r, 150));
+      if (Q.length) { modal('<h2>تعديلات لم تُرسل بعد</h2><p class="sub">في هذه الصفحة تعديلات تنتظر عودة الاتصال. إن خرجت الآن فُقدت.</p><div class="row"><button class="btn p" data-act="modal-close">البقاء حتى تُرسل</button><button class="btn" data-act="logout-force">الخروج دون حفظها</button></div>'); return; }
+    }
+    qLeave = true; W.sstore.set('haader.asTrainer', null); try { if (A.me) logLogin(A.me.username, true, 'خروج'); } catch (e) { /* */ } A.me = null; W.signOut();
+  };
   Object.assign(ACT, {
     logout: () => logout(),
+    'logout-force': () => logout(true),
     'web-out': () => W.signOut(),
     'web-reload': () => location.reload(),
   });
@@ -7430,6 +7526,16 @@ if (window.HAADER_WEB) (() => {
       if (W.takeQr()) toast('رمز QR للمتدربين: يسجّل المتدرب دخوله برقمه التدريبي من جواله.');
     }
   };
+
+  /* ---------- انقطاع الاتصال: شريط ثابت. تعديلات الصف تبقى في الصفحة وتُرسل عند عودته (pump) ---------- */
+  const netBar = () => {
+    let e = document.getElementById('webnet'); const off = navigator.onLine === false;
+    if (!off && !qLate) { if (e) e.remove(); return; }
+    if (!e) { e = document.createElement('div'); e.id = 'webnet'; e.dir = 'rtl'; e.setAttribute('role', 'alert'); document.body.appendChild(e); }
+    const t = (off ? 'لا يوجد اتصال بالإنترنت. ' : 'تعذر الوصول إلى الخادم. ') + (W.phase === 'trainee' ? 'أعد المحاولة بعد عودته.' : qLate && Q.length ? 'تعديلاتك محفوظة في هذه الصفحة وتُرسل تلقائياً عند عودته، فلا تغلقها.' : 'تعديلات التحضير والملاحظات تُرسل تلقائياً عند عودته، فلا تغلق الصفحة.');
+    if (e.textContent !== t) e.textContent = t;
+  };
+  window.addEventListener('offline', netBar); window.addEventListener('online', netBar); document.addEventListener('haader-queue', netBar); netBar();
 
   /* ---------- نقل البيانات من نسخة Claude (نسخة احتياطية شاملة) ---------- */
   const IMP_COLS = ['accounts', 'sections', 'marks', 'notes', 'meta', 'qrs', 'warnlog', 'bosla', 'bviol', 'bcase', 'bforms', 'gcfg', 'gsec', 'gmarks', 'gsnap', 'gops', 'glog', 'glogs', 'tacc'];
@@ -7803,7 +7909,7 @@ if (document.getElementById('shell')) (() => {
     const partTot = cols.map((c) => { const cs = [c.work, c.fin].concat(c.other).filter(Boolean); const max = cs.reduce((a, x) => a + (+x.max || 0), 0), got = cs.filter((x) => gnum(g[x.k])); return { max, v: got.length ? got.reduce((a, x) => a + g[x.k], 0) : null, full: got.length === cs.length, hid: H.has('total') || workHid(c) || cs.some((x) => H.has('c:' + x.k)) }; });
     if (cols.length > 1) rows.push(`<tr class="sum tot"><th>مجموع الجزء</th>${partTot.map((t) => (t.hid ? hc(t.max) : cell(t.v, t.max))).join('')}</tr>`);
     const max = comps.reduce((a, c) => a + (+c.max || 0), 0), got = comps.filter((c) => gnum(g[c.k])), tot = got.reduce((a, c) => a + g[c.k], 0);
-    return { cols, rows, max, tot, n: got.length, need: comps.length, hid: H.size > 0, hidTot: H.has('total') };
+    return { cols, rows, max, tot, n: got.length, need: comps.length, hid: H.size > 0, hidTot: H.has('total'), some: cols.some((c) => !workHid(c) && workVal(c) !== null) };
   }
   function gradesCards() {
     const G0 = P.data && P.data.grades; if (!G0) return '';
@@ -7814,14 +7920,14 @@ if (document.getElementById('shell')) (() => {
   function gradeCard(gr) {
     {
       const m = gradeModel(gr), el = !gr.row || gr.row.el !== false;
-      const chip = m.hidTot || m.hid ? [m.hidTot ? 'المجموع غير متاح حالياً' : 'بعض الدرجات غير متاحة حالياً', ''] : !m.n ? ['لم تُرصد بعد', ''] : m.n === m.need ? [`${gfmt(m.tot)} من ${gfmt(m.max)}`, 'ok'] : [`المرصود ${gfmt(m.tot)}`, 'info'];
+      const chip = m.hidTot || m.hid ? [m.hidTot ? 'المجموع غير متاح حالياً' : 'بعض الدرجات غير متاحة حالياً', ''] : !m.n ? (m.some ? ['رُصد جزء من الدرجات', 'info'] : ['لم تُرصد بعد', '']) : m.n === m.need ? [`${gfmt(m.tot)} من ${gfmt(m.max)}`, 'ok'] : [`المرصود ${gfmt(m.tot)}`, 'info'];
       const ex = gr.exam || {}, exTxt = [ex.date, ex.time, ex.place].filter(Boolean).map(esc).join(' • ');
       return `<section class="tp-card tp-grades"><div class="tp-ch"><div><h2>درجاتي — ${esc(gr.name)}</h2><p class="sub">${esc(gr.code)} • شعبة الرصد ${esc(gr.crn)}${gr.pair ? ` (العملي في الشعبة ${esc(gr.pair)})` : ''}${gr.term ? ' • ' + esc(gr.term) : ''}</p></div><span class="chip ${chip[1]}">${chip[0]}</span></div>
         ${el ? '' : `<div class="tp-gnote warn">حالتك في رايات «${esc((gr.row && gr.row.st) || '')}»، فلا تُرصد لك درجات في هذه الشعبة. راجع مدرب المقرر.</div>`}
         <div class="tw"><table class="tp-gt"><thead><tr><th>البند</th>${m.cols.map((c) => `<th class="n">${esc(c.p)}</th>`).join('')}</tr></thead><tbody>${m.rows.join('')}</tbody></table></div>
         ${typeof gToneKeyP === 'string' ? `<div class="sub" style="margin-top:4px">${gToneKeyP}</div>` : ''}
         ${exTxt ? `<p class="sub">موعد الاختبار النهائي: ${exTxt}</p>` : ''}
-        <p class="sub">${m.n ? `رُصد ${m.n} من ${m.need} مكوّنات. ` : 'لم يرصد المدرب درجاتك في هذا المقرر بعد، والجدول يبيّن توزيع الدرجات المعتمد. '}${m.hid ? 'بعض الدرجات لم يُتحها مدرب المقرر بعد. ' : ''}الدرجات كما رصدها مدرب المقرر في المنصة، والمعتمد النهائي ما يُرصد في رايات.</p></section>`;
+        <p class="sub">${m.n ? `رُصد ${m.n} من ${m.need} مكوّنات. ` : m.some ? 'رُصد بعض بنود أعمال السنة، ولم يكتمل أي جزء بعد. ' : 'لم يرصد المدرب درجاتك في هذا المقرر بعد، والجدول يبيّن توزيع الدرجات المعتمد. '}${m.hid ? 'بعض الدرجات لم يُتحها مدرب المقرر بعد. ' : ''}الدرجات كما رصدها مدرب المقرر في المنصة، والمعتمد النهائي ما يُرصد في رايات.</p></section>`;
     }
   }
   window.HAADER_TPG = { card: (gr) => gradeCard(gr) };
@@ -8002,7 +8108,8 @@ if (document.getElementById('shell')) (() => {
   function bar(doc, where) {
     if (!doc || doc.show === false || !(doc.tl || []).length) return '';
     const p = picks(doc), list = p.now.concat(p.soon);
-    const min = ss.get('haader.tlMin') === (doc.at || '1');
+    /* كاملاً في الرئيسية وبوابة المتدرب، وسطراً واحداً في بقية الواجهات حتى يطلبه المستخدم */
+    const inner = where === 'staff' && A.view !== 'home', min = inner ? ss.get('haader.tlOpen') !== '1' : ss.get('haader.tlMin') === (doc.at || '1');
     /* الهوية الجديدة تعرض الجاري الآن (وبندين على الأقل)، والباقي بزر واحد. المظهر السابق يعرض الكل كما كان */
     const cut = (x, i) => i >= 2 && x.s.k !== 'now', nCut = list.filter(cut).length, open = ss.get('haader.tlAll') === '1';
     const head = `<div class="tlh"><span class="tli">${ICON}</span><div class="tlt"><b>${esc(doc.title || 'الخط الزمني لأعمال الفصل التدريبي')}</b><small>اليوم ${showD(days().day)}${doc.source ? ' • ' + esc(doc.source) : ''}</small></div><div class="tlb"><button class="btn s" data-tl="all">الخط الزمني كاملاً</button>${nCut && !min ? `<button class="btn s tl-more" data-tl="more" aria-expanded="${open}">${open ? 'عرض الأقرب فقط' : `عرض القادم (${nCut})`}</button>` : ''}<button class="btn s" data-tl="${min ? 'max' : 'min'}" aria-expanded="${!min}">${min ? 'إظهار' : 'تصغير'}</button></div></div>`;
@@ -8036,6 +8143,7 @@ if (document.getElementById('shell')) (() => {
     if (k === 'all') full(d);
     else if (k === 'close') { const o = b.closest('.tl-ov'); if (o) o.remove(); }
     else if (k === 'more') { ss.set('haader.tlAll', ss.get('haader.tlAll') === '1' ? '' : '1'); refresh(); }
+    else if ((k === 'min' || k === 'max') && b.closest('#tlBar') && A.view !== 'home') { ss.set('haader.tlOpen', k === 'max' ? '1' : ''); refresh(); }
     else if (k === 'min' || k === 'max') { ss.set('haader.tlMin', k === 'min' ? ((d && d.at) || '1') : ''); refresh(); }
   });
   document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') { const o = document.querySelector('.tl-ov'); if (o) { o.remove(); ev.stopPropagation(); } } }, true);
@@ -10542,12 +10650,13 @@ if (document.getElementById('shell')) (() => {
     const by = { pri: (a, b) => clock(a).rank - clock(b).rank || String(a.at).localeCompare(String(b.at)), at: (a, b) => String(b.at).localeCompare(String(a.at)), crs: (a, b) => String(a.course).localeCompare(String(b.course), 'ar') || String(a.crn).localeCompare(String(b.crn)), rsn: (a, b) => String(a.reason).localeCompare(String(b.reason), 'ar') };
     R = R.sort(by[D.sort] || by.pri);
     const crns = [...new Set(L.map((r) => r.crn))].sort();
-    const sel = (k, opts, v) => `<select data-change="dq-f" data-k="${k}">${opts.map(([x, t]) => `<option value="${esc(x)}"${x === v ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select>`;
+    const LB = { crn: 'تصفية حسب الشعبة', st: 'تصفية حسب الحالة', rsn: 'تصفية حسب السبب', sort: 'ترتيب الطلبات' };
+    const sel = (k, opts, v) => `<select data-change="dq-f" data-k="${k}" aria-label="${LB[k] || ''}">${opts.map(([x, t]) => `<option value="${esc(x)}"${x === v ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select>`;
     const bar = `<div class="row dq-bar">${sel('crn', [['', 'كل الشعب']].concat(crns.map((c) => [c, `${c} — ${(A.raw.sections[c] || {}).course || (L.find((r) => r.crn === c) || {}).course || ''}`])), F.crn)}
       ${sel('st', [['', 'كل الحالات']].concat(Object.entries(ST).map(([k, v]) => [k, v[0]])).concat([['over', 'المتأخرة']]), F.st)}
       ${sel('rsn', [['', 'كل الأسباب']].concat(C.reasons.map((x) => [x, x])), F.rsn)}
       ${sel('sort', [['pri', 'الترتيب: الأولوية الزمنية'], ['at', 'الترتيب: تاريخ التقديم'], ['crs', 'الترتيب: المقرر والشعبة'], ['rsn', 'الترتيب: سبب الغياب']], D.sort)}
-      <input type="search" id="dqQ" placeholder="بحث بالاسم أو الرقم التدريبي أو رقم الطلب" value="${esc(F.q)}">${F.crn || F.st || F.rsn || q ? '<button class="btn s" data-act="dq-clear">مسح التصفية</button>' : ''}</div>`;
+      <input type="search" id="dqQ" aria-label="بحث في الطلبات" placeholder="بحث بالاسم أو الرقم التدريبي أو رقم الطلب" value="${esc(F.q)}">${F.crn || F.st || F.rsn || q ? '<button class="btn s" data-act="dq-clear">مسح التصفية</button>' : ''}</div>`;
     if (!L.length) return `${bar}<div class="panel empty"><h2>لا طلبات بعد</h2><div class="sub">${seeAll() ? 'لم يقدّم أي متدرب طلب رفع حرمان.' : 'لم يقدّم متدربو شعبك طلبات رفع حرمان.'}</div></div>`;
     return `${bar}<div class="sub">كل طلب يُفتح ويُقرَّر وحده؛ لا اعتماد جماعي. المهلة ${C.deadline} أيام من تاريخ التقديم، ولا تتوقف أثناء انتظار المستندات.</div>
     <div class="tw"><table class="dq-t"><thead><tr><th>رقم الطلب</th><th>المتدرب</th><th>المقرر والشعبة</th><th>سبب الغياب</th><th class="n">اللقاءات</th><th>التقديم</th><th>المهلة</th><th>الحالة</th><th></th></tr></thead><tbody>${R.map((r) => { const k = clock(r); return `<tr class="${k.over ? 'dq-over' : ''}">
@@ -12964,7 +13073,7 @@ if (document.getElementById('shell')) (() => {
     const ok = rows.filter((x) => x.k === 'ok'), vs = ok.map((x) => x.v), s = gLvSet(secs[0] && secs[0].code), one = new Set(ok.map((x) => x.max)).size <= 1, of = one && m.max ? `<small>من ${G.fmt(m.max)}</small>` : '';
     const avg = vs.length ? Math.round((vs.reduce((a, b) => a + b, 0) / vs.length) * 100) / 100 : null, tot = m.kind === 'total', hi = ok.filter((x) => x.l <= 1).length, lo = ok.filter((x) => x.l === 3).length, ps = s.p == null ? null : ok.filter((x) => x.p >= s.p).length;
     const c = (cls, v, t, sm, tip) => `<div class="gk ${cls}"${tip ? ` title="${esc(tip)}"` : ''}><span>${t}</span><b>${v}</b>${sm || ''}</div>`;
-    return `<div class="gks">${c('', rows.length, 'إجمالي المتدربين', `<small>${ok.length} لهم مركز</small>`, 'يشمل من لم تكتمل درجاتهم وغير القابلين للرصد')}${c('', vs.length ? G.fmt(Math.max(...vs)) : '—', 'أعلى درجة', vs.length ? of : '')}${c('', vs.length ? G.fmt(Math.min(...vs)) : '—', 'أقل درجة', vs.length ? of : '')}${c('', avg === null ? '—' : G.fmt(avg), 'متوسط الدرجات', avg !== null && one && m.max ? `<small>${ptx(pc(avg, m.max))}</small>` : '', 'من اكتملت درجاتهم فقط')}${c('up', hi, 'درجات مرتفعة', `<small>${s.b}% فأعلى</small>`)}${c('dn', lo, 'يحتاجون إلى تحسين', `<small>أقل من ${s.c}%</small>`)}${!tot ? '' : s.p == null ? c('mt', 'غير محدد', 'نسبة النجاح', '<small>لم يُحدَّد حد النجاح</small>', 'يحدده مسؤول المنصة من «حدود المستويات»') : c('', ok.length ? ptx(pc(ps, ok.length)) : '—', 'نسبة النجاح', `<small>${ps} من ${ok.length}، الحد ${s.p}%</small>`, m.later.length ? 'محسوبة من المرصود حتى الآن، وليست نتيجة نهائية' : '')}</div>`;
+    return `<div class="gks">${c('', rows.length, 'إجمالي المتدربين', `<small>${ok.length} لهم مركز</small>`, 'يشمل من لم تكتمل درجاتهم وغير القابلين للرصد')}${c('', vs.length ? G.fmt(Math.max(...vs)) : '—', 'أعلى درجة', vs.length ? of : '')}${c('', vs.length ? G.fmt(Math.min(...vs)) : '—', 'أقل درجة', vs.length ? of : '')}${c('', avg === null ? '—' : G.fmt(avg), 'متوسط الدرجات', avg !== null && one && m.max ? `<small>${ptx(pc(avg, m.max))}</small>` : '', 'من اكتملت درجاتهم فقط')}${c('hi', hi, 'درجات مرتفعة', `<small>${s.b}% فأعلى</small>`)}${c('dn', lo, 'يحتاجون إلى تحسين', `<small>أقل من ${s.c}%</small>`)}${!tot ? '' : s.p == null ? c('mt', 'غير محدد', 'نسبة النجاح', '<small>لم يُحدَّد حد النجاح</small>', 'يحدده مسؤول المنصة من «حدود المستويات»') : c('', ok.length ? ptx(pc(ps, ok.length)) : '—', 'نسبة النجاح', `<small>${ps} من ${ok.length}، الحد ${s.p}%</small>`, m.later.length ? 'محسوبة من المرصود حتى الآن، وليست نتيجة نهائية' : '')}</div>`;
   }
   function detail(x) {
     const M = gMarks(x.crn), sec = x.sec, line = (t, v, max, big) => `<li class="${big ? 'b' : ''}"><span>${esc(t)}</span><b>${G.isNum(v) ? `${G.fmt(v)} <small>/ ${G.fmt(max)}</small>` : '<em>لم تُرصد</em>'}</b>${G.isNum(v) && max > 0 ? bar(pc(v, max), gLevel(v, max, sec.code)) : bar(0)}</li>`;
@@ -13688,6 +13797,7 @@ if (document.getElementById('shell')) (() => {
     const on = document.querySelector('#nav a.on'); let grp = '';
     if (on) { let p = on.previousElementSibling; while (p && !p.classList.contains('grp')) p = p.previousElementSibling; grp = p ? p.textContent : ''; }
     const title = on ? on.textContent.replace(/\d+$/, '').trim() : 'منصة حاضر';
+    document.title = on ? `${title} — منصة حاضر` : title;
     const ib = document.querySelector('#nav a[data-v="inbox"] i'), nIn = ib && !ib.hidden ? ib.textContent.trim() : '';
     const key = [title, grp, A.me.name, A.asTrainer ? 1 : 0, new Date().toDateString(), nIn, isDark() ? 1 : 0].join('|');
     if (top.dataset.k === key) return; top.dataset.k = key;
@@ -13939,8 +14049,80 @@ if (document.getElementById('shell')) (() => {
   regroup();
   /* أي رابط يُضاف بعد التحميل يُرتّب قبل رسم القائمة */
   const base = buildNav;
-  buildNav = function () { regroup(); return base.apply(this, arguments); };
+  buildNav = function () {
+    regroup(); const r = base.apply(this, arguments);
+    /* واجهتان لا تُفتحان لحساب الاطلاع أصلاً: لا يُعرض رابطهما */
+    if (A.me && isViewer()) document.querySelectorAll('#nav a[data-v="svc"], #nav a[data-v="rein"]').forEach((x) => x.remove());
+    return r;
+  };
   window.HAADER_NAV = { GROUPS, regroup };
+})();
+
+/* ====================================================================
+   منصة حاضر على الويب — اختصار القائمة الجانبية والصفحات الطويلة
+   1) مجموعات القائمة تُطوى وتُفتح بعنوانها. تبقى كل الروابط، ومجموعة الصفحة
+      المعروضة مفتوحة دائماً، وشارات المجموعة المطوية تُجمع على عنوانها.
+   2) الجداول الطويلة تعرض أول 25 صفاً، ثم زر «عرض الكل». الطباعة والتصدير كاملان.
+   ==================================================================== */
+if (document.getElementById('shell')) (() => {
+  const KEY = 'haader.nav.open', FIRST = 'الحضور والغياب';
+  let st = {}; try { st = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { st = {}; }
+  const nav = $('#nav');
+
+  /* بعد بناء القائمة: كل عنوان زر، وكل رابط يعرف مجموعته */
+  function dress() {
+    let g = '', n = 0;
+    [...nav.children].forEach((x) => {
+      if (x.classList.contains('grp')) {
+        g = x.textContent.trim(); n++;
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'grp'; b.dataset.navg = g;
+        b.innerHTML = `<span>${esc(g)}</span><i hidden></i><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5l3-3"/></svg>`; x.replaceWith(b);
+      } else if (x.matches('a')) { if (g) x.dataset.g = g; }
+    });
+    /* عنوان بلا روابط (حُذفت لصلاحية الحساب) لا يُعرض */
+    nav.querySelectorAll('.grp').forEach((b) => { if (!links(b.dataset.navg).length) b.remove(); });
+  }
+  const links = (g) => [...nav.querySelectorAll('a[data-g]')].filter((a) => a.dataset.g === g);
+  function fold() {
+    nav.querySelectorAll('button.grp').forEach((b) => {
+      const g = b.dataset.navg, L = links(g), here = L.some((a) => a.classList.contains('on'));
+      const open = here || (g in st ? !!st[g] : g === FIRST);
+      b.setAttribute('aria-expanded', String(open));
+      L.forEach((a) => a.classList.toggle('navoff', !open));
+      const sum = L.reduce((t, a) => { const i = a.querySelector('i'); return t + (i && !i.hidden ? parseInt(i.textContent, 10) || 0 : 0); }, 0), i = b.querySelector('i');
+      i.hidden = open || !sum; i.textContent = sum;
+    });
+  }
+  nav.addEventListener('click', (e) => {
+    const b = e.target.closest('button.grp'); if (!b) return;
+    e.stopPropagation();
+    if (links(b.dataset.navg).some((a) => a.classList.contains('on'))) return;   // مجموعة الصفحة المعروضة
+    st[b.dataset.navg] = b.getAttribute('aria-expanded') === 'true' ? 0 : 1;
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (x) { /* يبقى لهذه الجلسة */ }
+    fold();
+  });
+  const baseNav = buildNav; buildNav = function () { const r = baseNav.apply(this, arguments); dress(); fold(); return r; };
+
+  /* ---------- الجداول الطويلة ---------- */
+  const N = 25, SKIP = new Set(['roll', 'gentry', 'calendar']); let shown = new Set(), at = '';
+  function trim() {
+    if (at !== A.view) { at = A.view; shown = new Set(); }
+    if (SKIP.has(A.view)) return;
+    [...document.querySelectorAll('#main table')].forEach((t, i) => {
+      const b = t.tBodies[0]; if (!b || t.tBodies.length > 1 || b.rows.length < N + 10 || t.classList.contains('cut') || shown.has(i)) return;
+      if (b.querySelector('input:not([type=checkbox]),select,textarea,[rowspan]')) return;    // إدخال أو خلايا مدموجة
+      const box = t.closest('.tw') || t; if (box.offsetHeight < 1400) return;                   // له تمرير داخلي
+      t.classList.add('cut');
+      const w = document.createElement('div'); w.className = 'cutbar';
+      w.innerHTML = `<span class="sub">أول ${N} من ${b.rows.length}</span><button type="button" class="btn s">عرض الكل</button>`;
+      w.querySelector('button').onclick = () => { shown.add(i); t.classList.remove('cut'); w.remove(); };
+      box.insertAdjacentElement('afterend', w);
+    });
+  }
+  /* التصفية داخل الجدول تبحث في كل الصفوف لا في المعروض منها */
+  document.addEventListener('input', (e) => { if (e.target.closest && e.target.closest('#main')) document.querySelectorAll('#main table.cut').forEach((t) => { t.classList.remove('cut'); const w = (t.closest('.tw') || t).nextElementSibling; if (w && w.classList.contains('cutbar')) w.remove(); }); });
+  const baseRender = render;
+  render = function () { const r = baseRender.apply(this, arguments); if (A.me) { fold(); trim(); } return r; };
 })();
 
 boot();

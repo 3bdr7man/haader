@@ -64,7 +64,7 @@ const URL0 = 'http://127.0.0.1:8080/haader/?sb=' + encodeURIComponent(L.BASE);
     if (name !== 'الحاسب') {
       const tb = await p.evaluate(() => [...document.querySelectorAll('#v3tabs button')].map((x) => x.textContent.trim())); check(`${name}: الشريط السفلي`, tb.length === 5 && /القائمة/.test(tb[4]), tb);
       await p.click('#v3tabs [data-v3menu]'); await p.waitForTimeout(150); check(`${name}: القائمة الكاملة تفتح`, await p.evaluate(() => { const n = document.getElementById('nav'); return getComputedStyle(n).display === 'grid' && n.querySelectorAll('a').length > 20; }));
-      await p.click('#nav a[data-v="reports"]'); await p.waitForTimeout(250); check(`${name}: اختيار صفحة يغلق القائمة`, await p.evaluate(() => A.view === 'reports' && getComputedStyle(document.getElementById('nav')).display === 'none'));
+      await p.evaluate(() => document.querySelector('#nav a[data-v="reports"]').click()); await p.waitForTimeout(250); check(`${name}: اختيار صفحة يغلق القائمة`, await p.evaluate(() => A.view === 'reports' && getComputedStyle(document.getElementById('nav')).display === 'none'));
       await p.click('#v3tabs [data-v3go="roll"]'); await p.waitForTimeout(250); check(`${name}: الشريط السفلي ينقل`, await p.evaluate(() => A.view === 'roll' && document.querySelector('#v3tabs [aria-current]').dataset.v3go === 'roll'));
     }
     if (name === 'الهاتف') {

@@ -56,7 +56,8 @@ if (document.getElementById('shell')) (() => {
   function bar(doc, where) {
     if (!doc || doc.show === false || !(doc.tl || []).length) return '';
     const p = picks(doc), list = p.now.concat(p.soon);
-    const min = ss.get('haader.tlMin') === (doc.at || '1');
+    /* كاملاً في الرئيسية وبوابة المتدرب، وسطراً واحداً في بقية الواجهات حتى يطلبه المستخدم */
+    const inner = where === 'staff' && A.view !== 'home', min = inner ? ss.get('haader.tlOpen') !== '1' : ss.get('haader.tlMin') === (doc.at || '1');
     /* الهوية الجديدة تعرض الجاري الآن (وبندين على الأقل)، والباقي بزر واحد. المظهر السابق يعرض الكل كما كان */
     const cut = (x, i) => i >= 2 && x.s.k !== 'now', nCut = list.filter(cut).length, open = ss.get('haader.tlAll') === '1';
     const head = `<div class="tlh"><span class="tli">${ICON}</span><div class="tlt"><b>${esc(doc.title || 'الخط الزمني لأعمال الفصل التدريبي')}</b><small>اليوم ${showD(days().day)}${doc.source ? ' • ' + esc(doc.source) : ''}</small></div><div class="tlb"><button class="btn s" data-tl="all">الخط الزمني كاملاً</button>${nCut && !min ? `<button class="btn s tl-more" data-tl="more" aria-expanded="${open}">${open ? 'عرض الأقرب فقط' : `عرض القادم (${nCut})`}</button>` : ''}<button class="btn s" data-tl="${min ? 'max' : 'min'}" aria-expanded="${!min}">${min ? 'إظهار' : 'تصغير'}</button></div></div>`;
@@ -90,6 +91,7 @@ if (document.getElementById('shell')) (() => {
     if (k === 'all') full(d);
     else if (k === 'close') { const o = b.closest('.tl-ov'); if (o) o.remove(); }
     else if (k === 'more') { ss.set('haader.tlAll', ss.get('haader.tlAll') === '1' ? '' : '1'); refresh(); }
+    else if ((k === 'min' || k === 'max') && b.closest('#tlBar') && A.view !== 'home') { ss.set('haader.tlOpen', k === 'max' ? '1' : ''); refresh(); }
     else if (k === 'min' || k === 'max') { ss.set('haader.tlMin', k === 'min' ? ((d && d.at) || '1') : ''); refresh(); }
   });
   document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') { const o = document.querySelector('.tl-ov'); if (o) { o.remove(); ev.stopPropagation(); } } }, true);

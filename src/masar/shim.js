@@ -115,11 +115,13 @@
   const SUB = new Map(); let sigT = null, sigBusy = false;
   const load = (k) => (k.indexOf('/') > 0 && !/\/p$/.test(k) ? rpc('masar_get', { p_path: k }).then((d) => dsnap(k.split('/').pop(), d)) : rpc('masar_list', { p_col: k }).then(lsnap));
   async function fire(k) { const L = SUB.get(k); if (!L) return; let s; try { s = await load(k); } catch (e) { L.sig = undefined; L.fns.forEach((x) => { try { if (x.err) x.err(e); } catch (er) { console.error(er); } }); return; } L.fns.forEach((x) => { try { x.fn(s); } catch (er) { console.error(er); } }); }
+  // الاختبارات والمراقبة كل 5 ثوانٍ، وبقية الصفحات أبطأ، والنافذة المخفية أبطأ منها. ويُسأل فوراً عند العودة إليها
+  const live = () => document.body.classList.contains('xm-on') || /^#?exams/.test(location.hash), pace = () => (live() ? 4700 : document.hidden ? 60000 : 15000);
   async function poll() {   // يُسأل عن بصمة التغير فقط، ثم يُنزَّل ما تغير
     clearTimeout(sigT); sigT = null; if (!SUB.size || S.out) return;
-    if (!sigBusy && !(document.hidden && Math.random() < .7)) { sigBusy = true;
+    if (!sigBusy) { sigBusy = true;
       try { const keys = Array.from(SUB.keys()).slice(0, 30), g = await rpc('masar_sig', { p_keys: keys }); for (const k of keys) { const L = SUB.get(k); if (!L) continue; const v = String(g[k]); if (L.sig === undefined || L.sig !== v) { L.sig = v; await fire(k); } } } catch (e) { /* انقطاع مؤقت */ } sigBusy = false; }
-    if (!sigT && SUB.size) sigT = setTimeout(poll, 4000 + Math.random() * 1500);
+    if (!sigT && SUB.size) sigT = setTimeout(poll, pace() * (.85 + Math.random() * .3));
   }
   function watch(k, fn, err) { let L = SUB.get(k); if (!L) SUB.set(k, L = { fns: new Set(), sig: undefined }); const x = { fn, err }; L.fns.add(x); L.sig = undefined; clearTimeout(sigT); sigT = setTimeout(poll, 30); return () => { L.fns.delete(x); if (!L.fns.size) SUB.delete(k); }; }
   const touched = (p) => { for (const k of SUB.keys()) if (k === p || k === p.replace(/\/[^/]+$/, '')) { SUB.get(k).sig = undefined; clearTimeout(sigT); sigT = setTimeout(poll, 30); } };
@@ -156,6 +158,7 @@
     async boot() { const m = await rpc('masar_boot', { p_build: window.MASAR_BUILD }); S.u = m.uid; if (m.key && !m.temp) { const raw = Uint8Array.from(atob(m.key), (c) => c.charCodeAt(0)); CK = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']); } delete m.key; return m; },
     start(m) { S.me = m; } };
   // كتابة الصفحة فوق صفحة الدخول تزيل المستمعات، فتعاد من داخل الصفحة نفسها
-  W.wake = () => { window.addEventListener('storage', onStorage); document.addEventListener('visibilitychange', () => { if (document.hidden) push().catch(() => {}); else if (SUB.size) { clearTimeout(sigT); sigT = setTimeout(poll, 50); } }); window.addEventListener('online', () => push().catch(() => {})); };
+  W.wake = () => { window.addEventListener('storage', onStorage); document.addEventListener('visibilitychange', () => { if (document.hidden) push().catch(() => {}); else if (SUB.size) { clearTimeout(sigT); sigT = setTimeout(poll, 50); } }); window.addEventListener('online', () => push().catch(() => {}));
+    window.addEventListener('hashchange', () => { if (live() && sigT) { clearTimeout(sigT); sigT = setTimeout(poll, 50); } }); };
   window.claude = { use: async (n) => (n === 'db' ? DB : n === 'user' ? USER : n === 'downloads' ? DL : n === 'room' ? rooms() : null) };
 })();

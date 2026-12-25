@@ -1,6 +1,18 @@
 <!doctype html>
 <html lang="ar" dir="rtl" data-pal="leaf"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>/*move*//* التحويل من الاستضافة السابقة إلى الرابط الجديد (hosting/old-site/move.js). لا يعمل إلا على 3bdr7man.github.io.
+   يُسأل الرابط الجديد أولاً: إن أجاب انتقلت الصفحة بالمسار و?… و#… كما هي (رموز QR وروابط الاستعادة)، وإن تعذر (شبكة تحجبه أو عطل)
+   بقيت هذه النسخة تعمل كما كانت. ?stay=1 يبقي هذا التبويب هنا. للرجوع عن التحويل: ON = false ثم إعادة البناء والنشر. */
+(() => {
+  const ON = true, NEW = 'https://haader-masar.pages.dev';
+  if (!ON || location.hostname !== '3bdr7man.github.io') return;
+  try { if (/[?&]stay=1\b/.test(location.search)) sessionStorage.setItem('haader.stay', '1'); if (sessionStorage.getItem('haader.stay')) return; } catch (e) { /* يستمر */ }
+  const to = NEW + location.pathname + location.search + location.hash, c = new AbortController(), t = setTimeout(() => c.abort(), 4000);
+  fetch(NEW + '/haader/version.json?t=' + Date.now(), { cache: 'no-store', credentials: 'omit', signal: c.signal })
+    .then((r) => (r.ok ? r.json() : null)).then((v) => { clearTimeout(t); if (v && v.build) location.replace(to); }).catch(() => { /* تبقى النسخة الحالية */ });
+})();
+/*end*/</script>
 <title>مسار — المعمل الافتراضي لتخصص الشبكات</title>
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0a3f3d"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com blob:; worker-src blob: https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src data: blob:; connect-src 'self' data: blob: https://urtdulwbpabslicxtsoa.supabase.co https://cdnjs.cloudflare.com; frame-src blob: data:; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com">

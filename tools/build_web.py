@@ -10,7 +10,7 @@ index.html هو المنصة نفسها كما تعمل داخل Claude. هذا 
 
 الاستخدام: python3 tools/build_web.py
 """
-import hashlib, json, pathlib, subprocess, sys, datetime
+import hashlib, json, pathlib, re, subprocess, sys, datetime
 
 R = pathlib.Path(__file__).resolve().parent.parent
 s = (R / 'index.html').read_text(encoding='utf8')
@@ -43,13 +43,22 @@ rep("const isAdmin = () => !!(A.me && A.me.role === 'admin');", "const isAdmin =
 rep("if (!A.me || A.me.role === 'admin' || A.me.role === 'viewer'", "if (!A.me || (A.me.role === 'admin' && !A.asTrainer) || A.me.role === 'viewer'")
 
 # 3) ربط الدخول وبوابة المتدرب: قبل إقلاع المنصة
-post = web('post.js') + '\n' + web('pwrules.js') + '\n' + web('shared.js') + '\n' + web('portal.js') + '\n' + web('timeline.js') + '\n' + web('advisor.js') + '\n' + web('pwreset.js') + '\n' + web('grades-web.js') + '\n' + web('grades-xl.js') + '\n' + web('gvis.js') + '\n' + web('roster.js') + '\n' + web('ctl.js') + '\n' + web('dreq.js') + '\n' + web('svc.js') + '\n' + web('rein.js') + '\n' + web('acct.js') + '\n' + web('seccenter.js') + '\n' + web('exc.js') + '\n' + web('terms.js') + '\n' + web('msync.js') + '\n' + web('att.js') + '\n' + web('gboard.js') + '\n' + web('gedit.js') + '\n' + web('gesync.js') + '\n' + web('gray.js') + '\n' + web('theme-v2.js') + '\n' + web('skins.js') + '\n' + web('home-v3.js') + '\n' + web('nav.js')
+post = web('post.js') + '\n' + web('pwrules.js') + '\n' + web('shared.js') + '\n' + web('portal.js') + '\n' + web('timeline.js') + '\n' + web('advisor.js') + '\n' + web('pwreset.js') + '\n' + web('grades-web.js') + '\n' + web('grades-xl.js') + '\n' + web('gvis.js') + '\n' + web('roster.js') + '\n' + web('ctl.js') + '\n' + web('dreq.js') + '\n' + web('svc.js') + '\n' + web('rein.js') + '\n' + web('acct.js') + '\n' + web('seccenter.js') + '\n' + web('exc.js') + '\n' + web('terms.js') + '\n' + web('msync.js') + '\n' + web('att.js') + '\n' + web('gboard.js') + '\n' + web('gedit.js') + '\n' + web('gesync.js') + '\n' + web('gray.js') + '\n' + web('theme-v2.js') + '\n' + web('skins.js') + '\n' + web('home-v3.js') + '\n' + web('nav.js') + '\n' + web('compact.js')
 assert '</script' not in post
 rep('\nboot();\n', '\n' + post + '\nboot();\n')
 
 # شعار المنصة في الواجهات
 import brand
 s = brand.apply(s)
+
+# التحويل إلى الاستضافة الجديدة: أول ما ينفَّذ في الصفحتين، قبل أن يُنزع رمز QR من الرابط وقبل سياسة المحتوى في مسار
+move = '<script>/*move*/' + (R / 'hosting/old-site/move.js').read_text(encoding='utf8') + '/*end*/</script>'
+rep('<title>منصة حاضر</title>', move + '\n<title>منصة حاضر</title>')
+mp = R / 'docs/masar/index.html'
+ms = mp.read_text(encoding='utf8')
+ms = re.sub(r'<script>/\*move\*/.*?/\*end\*/</script>\n', '', ms, flags=re.S)
+assert ms.count('<title>') == 1 and ms.index('<title>') < ms.index('Content-Security-Policy')
+mp.write_text(ms.replace('<title>', move + '\n<title>', 1), encoding='utf8')
 
 # 4) طبقة الاتصال: قبل كل شيفرة المنصة
 shim = web('shim.js')

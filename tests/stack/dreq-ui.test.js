@@ -84,7 +84,7 @@ const shellUp = (p) => p.waitForFunction(() => typeof A !== 'undefined' && A.me 
   await t.waitForSelector('#nav a[data-v="dreq"]');
   const badge = await t.$eval('#nav a[data-v="dreq"] i', (i) => (i.hidden ? 0 : +i.textContent));
   check('شارة الطلبات الجديدة في القائمة', badge >= 1, badge);
-  await t.click('#nav a[data-v="dreq"]');
+  await t.evaluate(() => document.querySelector('#nav a[data-v="dreq"]').click());
   await t.waitForFunction((x) => document.body.textContent.includes(x), id, { timeout: 15000 });
   const pg = await t.textContent('#main, main, body');
   check('بطاقات الإحصاءات وقائمة الطلبات', /إجمالي الطلبات/.test(pg) && /المحرومون دون معالجة/.test(pg));
@@ -119,7 +119,7 @@ const shellUp = (p) => p.waitForFunction(() => typeof A !== 'undefined' && A.me 
   console.log('\n— رئيس القسم —');
   const h = await page(browser);
   await login(h, 'head1', PW.head); await shellUp(h);
-  await h.click('#nav a[data-v="dreq"]');
+  await h.evaluate(() => document.querySelector('#nav a[data-v="dreq"]').click());
   await h.waitForFunction((x) => document.body.textContent.includes(x), id, { timeout: 15000 });
   await h.click(`[data-act="dq-open"][data-id="${id}"]`); await h.waitForSelector('#modal .dq-m');
   check('رئيس القسم يطلع دون أزرار قرار', !(await h.$('[data-act="dq-dec"]')) && !(await h.$('[data-act="dq-rein"]')) && !(await h.$('[data-act="dq-rein-x"]')));

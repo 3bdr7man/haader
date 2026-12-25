@@ -88,14 +88,14 @@ const shellUp = (page) => page.waitForFunction(() => typeof A !== 'undefined' &&
   [c, p] = await mk();
   await loginUI(p, 'aalkhathami', PW.admin); await shellUp(p);
   check('المسؤول يدخل مباشرة إلى المنصة (بلا شاشة دخول ثانية)', await p.evaluate(() => A.me.role === 'admin' && document.querySelector('#gate').hidden));
-  check('القائمة تُظهر أدوات الإدارة', await p.isVisible('#nav a[data-v="users"]'));
+  check('القائمة تُظهر أدوات الإدارة', !!(await p.$('#nav a[data-v="users"]')));
   await p.waitForFunction(() => A.m && A.m.sections.length === 2, null, { timeout: 15000 });
   check('المسؤول يرى كل الشعب', await p.evaluate(() => A.m.sections.length) === 2);
   // الدخول بحسابه كمدرب (لصاحب المنصة وحده)
   check('زر «الدخول بحسابي كمدرب» يظهر لحساب aalkhathami', await p.isVisible('#who [data-act="as-trainer"]'));
   await p.click('#who [data-act="as-trainer"]');
   await p.waitForFunction(() => A.asTrainer === true && !document.querySelector('#nav a[data-v="users"]'));
-  check('وضع المدرب: أدوات الإدارة مخفية', !(await p.isVisible('#nav a[data-v="users"]')) && await p.evaluate(() => !isAdmin()));
+  check('وضع المدرب: أدوات الإدارة مخفية', !(!!(await p.$('#nav a[data-v="users"]'))) && await p.evaluate(() => !isAdmin()));
   check('…والشعب المعروضة شعبه وحده', await p.evaluate((id) => A.m.sections.every((s) => s.trainer === id), IDS.admin));
   await p.evaluate(() => { location.hash = 'users'; }); await p.waitForTimeout(500);
   check('…وصفحات الإدارة لا تُفتح فيه', await p.evaluate(() => A.view) === 'home');
@@ -104,7 +104,7 @@ const shellUp = (page) => page.waitForFunction(() => typeof A !== 'undefined' &&
   check('…ويبقى الوضع بعد إعادة التحميل', await p.evaluate(() => A.asTrainer === true));
   await p.click('#who [data-act="as-trainer"]');
   await p.waitForFunction(() => A.asTrainer === false && A.m.sections.length === 2);
-  check('العودة لحساب المسؤول تعيد الإدارة وكل الشعب', await p.isVisible('#nav a[data-v="users"]'));
+  check('العودة لحساب المسؤول تعيد الإدارة وكل الشعب', !!(await p.$('#nav a[data-v="users"]')));
   await p.reload(); await shellUp(p);
   check('إعادة تحميل الصفحة تحافظ على الجلسة', await p.evaluate(() => A.me && A.me.username) === 'aalkhathami');
   await p.screenshot({ path: OUT + '/admin-home.png' });
@@ -155,7 +155,7 @@ const shellUp = (page) => page.waitForFunction(() => typeof A !== 'undefined' &&
   check('المدرب يرى شعبته وحدها', await p.evaluate(() => A.m.sections.map((s) => s.crn).join()) === '63854');
   check('اسم قسم المدرب تحت شعار المؤسسة', (await p.textContent('#sidedept')) === 'قسم الحاسب وتقنية المعلومات' && await p.evaluate(() => document.querySelector('#side .lgplate').nextElementSibling.id === 'sidedept'));
   check('زر الدخول كمدرب لا يظهر لغير صاحب المنصة', (await p.$$('#who [data-act="as-trainer"]')).length === 0);
-  check('أدوات الإدارة مخفية عن المدرب', !(await p.isVisible('#nav a[data-v="users"]')));
+  check('أدوات الإدارة مخفية عن المدرب', !(!!(await p.$('#nav a[data-v="users"]'))));
   await p.evaluate(() => { location.hash = 'users'; }); await p.waitForTimeout(600);
   check('فتح صفحة الإدارة برابط مباشر يُعاد إلى الرئيسية', await p.evaluate(() => A.view) === 'home');
   await p.evaluate((d) => setMarks([{ crn: '63854', id: '446000004', d, code: 'ح' }], 'اختبار'), S.today);

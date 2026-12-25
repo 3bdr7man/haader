@@ -6,3 +6,17 @@
 
 /* استيراد الدرجات من Excel */
 #webnet{position:fixed;inset-inline:0;top:0;z-index:10000;background:#8A1C13;color:#fff;text-align:center;font-size:14px;font-weight:600;padding:8px 16px}
+/* مجموعات القائمة المطوية، والجداول الطويلة (compact.js) */
+#nav button.grp{all:unset;box-sizing:border-box;cursor:pointer;display:flex!important;align-items:center;gap:8px;min-height:38px;font-weight:700;border-radius:8px}
+#nav button.grp>span{flex:1}#nav button.grp::after{content:none!important}
+#nav button.grp:hover{background:rgba(255,255,255,.06)}#nav button.grp:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+#nav button.grp svg{width:12px;height:12px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+#nav button.grp[aria-expanded=false] svg{transform:rotate(90deg)}
+#nav button.grp i{font-style:normal;font-size:12px;font-weight:700;line-height:20px;min-width:22px;text-align:center;border-radius:99px;padding-inline:6px;background:rgba(255,255,255,.16);color:#fff}
+#nav button.grp i[hidden]{display:none}
+#nav a.navoff{display:none!important}
+@media (min-width:861px){:root[data-mini="1"] #nav button.grp{display:none!important}:root[data-mini="1"] #nav a.navoff{display:flex!important}}
+table.cut>tbody>tr:nth-child(n+26):not(.tot){display:none}
+.cutbar{display:flex;align-items:center;justify-content:center;gap:12px;padding:10px}
+@media print{table.cut>tbody>tr:nth-child(n+26):not(.tot){display:table-row}.cutbar{display:none}}
+@media (prefers-reduced-motion:reduce){#nav button.grp svg{transition:none}}

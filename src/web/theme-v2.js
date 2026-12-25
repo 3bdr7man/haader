@@ -82,7 +82,7 @@ if (document.getElementById('shell')) (() => {
   function paintTop() {
     if (!A.me || shell.hidden) return;
     const on = document.querySelector('#nav a.on'); let grp = '';
-    if (on) { let p = on.previousElementSibling; while (p && !p.classList.contains('grp')) p = p.previousElementSibling; grp = p ? p.textContent : ''; }
+    if (on) { let p = on.previousElementSibling; while (p && !p.classList.contains('grp')) p = p.previousElementSibling; grp = p ? (p.querySelector('span') || p).textContent : ''; }
     const title = on ? on.textContent.replace(/\d+$/, '').trim() : 'منصة حاضر';
     document.title = on ? `${title} — منصة حاضر` : title;
     const ib = document.querySelector('#nav a[data-v="inbox"] i'), nIn = ib && !ib.hidden ? ib.textContent.trim() : '';

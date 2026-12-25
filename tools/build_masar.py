@@ -208,7 +208,7 @@ for x in re.findall(r'<script>([\s\S]*?)</script>', s):
     r = subprocess.run(['node', '--check', f.name], capture_output=True, text=True); assert r.returncode == 0, r.stderr[:600]
 
 # 12) التشفير وصفحة الدخول
-csp = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com blob:; worker-src blob: https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src data: blob:; connect-src 'self' data: blob: %s https://cdnjs.cloudflare.com; frame-src blob: data:; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com"
+csp = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src data: blob:; connect-src 'self' data: blob: %s https://cdnjs.cloudflare.com; frame-src blob: data:; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com"
 CSP = csp % cfg['url']
 s = s.replace('<meta charset=utf8>', '<meta charset=utf8><meta name="robots" content="noindex,nofollow">', 1)
 shim = (R / 'src/masar/shim.js').read_text(encoding='utf8')

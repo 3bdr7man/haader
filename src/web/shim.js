@@ -288,7 +288,11 @@
   }
   async function afterAuth(fresh) {
     let who;
-    try { who = await rpc('whoami', {}); } catch (e) { clearSession(); throw new HErr('تعذر التحقق من الحساب. أعد المحاولة.', e.status); }
+    try { who = await rpc('whoami', {}); } catch (e) {
+      /* انقطاع الشبكة أو تعطل الخادم لا ينهي الجلسة المحفوظة */
+      if (!fresh && (!e.status || e.status >= 500)) throw new HErr('لا يوجد اتصال بالخادم. دخولك محفوظ، وتُفتح المنصة عند عودة الاتصال.', e.status || 0, 'offline');
+      clearSession(); throw new HErr('تعذر التحقق من الحساب. أعد المحاولة.', e.status);
+    }
     if (!who || who.kind === 'none' || (who.kind === 'staff' && !who.active)) {
       await signOut(true);
       throw new HErr('هذا الحساب غير مرتبط بالمنصة أو معطّل. راجع مسؤول المنصة.', 403);
@@ -299,7 +303,10 @@
       catch (e) { if (e && e.ctl) { await signOut(true); throw new HErr(e.message, e.status || 403); } }
     }
     S.me = who;
-    if (who.kind === 'staff') {
+    if (who.kind === 'staff' && who.role === 'guide') {   // مشرف وحدة التوجيه والإرشاد: صفحته وحدها، ولا تُحمَّل بيانات المنصة
+      S.phase = 'guide';
+      if (window.HAADER_GUIDE) window.HAADER_GUIDE.start(who, fresh);
+    } else if (who.kind === 'staff') {
       S.phase = 'staff';
       if (fresh) { try { await api('doc', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ col: 'logins', id: newId(), data: { at: new Date().toISOString(), username: who.username, ok: true, note: 'دخول', ua: (navigator.userAgent.match(/(Edg|Chrome|Firefox|Safari)\/[\d]+/) || ['متصفح'])[0] } }) }); } catch (e) { /* السجل لا يمنع الدخول */ } }
       S.done(true);
@@ -351,6 +358,11 @@
       S.refresh = saved.r; S.token = saved.a; S.exp = saved.e || 0; S.uid = saved.u;
       const ok = S.exp - Date.now() > 90000 ? true : await refresh();
       if (ok) { try { await afterAuth(false); return; } catch (e) { S.flash = e.message; } }
+      if (store.get(KEY)) {   // الجلسة باقية والخادم لا يجيب: إعادة الفتح عند عودته، ما لم يبدأ المستخدم الكتابة
+        if (!S.flash) S.flash = 'لا يوجد اتصال بالخادم. دخولك محفوظ، وتُفتح المنصة عند عودة الاتصال.';
+        const again = () => { const u = document.getElementById('liU'); if (S.phase === 'login' && !S.me && store.get(KEY) && !(u && u.value)) location.reload(); };
+        window.addEventListener('online', again);
+      }
     }
     S.phase = 'login';
     if (window.HAADER_WEB_RENDER) window.HAADER_WEB_RENDER();

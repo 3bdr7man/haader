@@ -13,7 +13,7 @@ if (document.getElementById('shell')) (() => {
     ['طلبات المتدربين', ['svc', 'dreq', 'rein', 'exc']],
     ['المتدربون والشعب', ['roster', 'secadmin', 'taccs', 'pwreq', 'advq']],
     ['الاختبارات والدرجات', ['gdash', 'gresults', 'gsecs', 'gexams', 'gentry', 'gvis', 'greview', 'msync', 'gsched', 'gsync', 'greports', 'glog', 'gcfg']],
-    ['الإرشاد والسلوك', ['bdash', 'binbox', 'bviol', 'bcases', 'bpeople', 'bforms', 'breports']],
+    ['الإرشاد والسلوك', ['gdn', 'bdash', 'binbox', 'bviol', 'bcases', 'bpeople', 'bforms', 'breports']],
     ['التقارير والإحصائيات', ['rephub', 'reports', 'notice', 'tcompare']],
     ['إدارة الفصول التدريبية', ['terms', 'termdash', 'termsecs', 'calendar', 'termfind', 'termadmin']],
     ['الإعدادات وإدارة المنصة', ['users', 'seccenter', 'logins', 'org', 'prefs', 'theme', 'ctlops', 'ctlsync', 'taqni', 'log', 'devcenter']],

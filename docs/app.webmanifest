@@ -1,0 +1,80 @@
+{
+ "id": "/haader/",
+ "name": "منصة حاضر",
+ "short_name": "حاضر",
+ "description": "التحضير والإرشاد والدرجات. الكلية التقنية ببيشة",
+ "icons": [
+  {
+   "src": "icons/haader-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/haader-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/haader-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "التحضير",
+   "url": "./#roll",
+   "icons": [
+    {
+     "src": "icons/haader-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "التحضير عبر QR",
+   "url": "./#qr",
+   "icons": [
+    {
+     "src": "icons/haader-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "الإنذار المبكر",
+   "url": "./#alerts",
+   "icons": [
+    {
+     "src": "icons/haader-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "منصة مسار",
+   "url": "./masar/",
+   "icons": [
+    {
+     "src": "icons/masar-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ],
+ "lang": "ar",
+ "dir": "rtl",
+ "display": "standalone",
+ "start_url": "./",
+ "scope": "./",
+ "background_color": "#0a3f3d",
+ "theme_color": "#0a3f3d",
+ "categories": [
+  "education"
+ ]
+}

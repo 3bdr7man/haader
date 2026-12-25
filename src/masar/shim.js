@@ -159,6 +159,6 @@
     start(m) { S.me = m; } };
   // كتابة الصفحة فوق صفحة الدخول تزيل المستمعات، فتعاد من داخل الصفحة نفسها
   W.wake = () => { window.addEventListener('storage', onStorage); document.addEventListener('visibilitychange', () => { if (document.hidden) push().catch(() => {}); else if (SUB.size) { clearTimeout(sigT); sigT = setTimeout(poll, 50); } }); window.addEventListener('online', () => push().catch(() => {}));
-    window.addEventListener('hashchange', () => { if (live() && sigT) { clearTimeout(sigT); sigT = setTimeout(poll, 50); } }); };
+    window.addEventListener('hashchange', () => { if (live() && sigT) { clearTimeout(sigT); sigT = setTimeout(poll, 50); } }); if (window.HM_PLUS) window.HM_PLUS.start(true); };
   window.claude = { use: async (n) => (n === 'db' ? DB : n === 'user' ? USER : n === 'downloads' ? DL : n === 'room' ? rooms() : null) };
 })();

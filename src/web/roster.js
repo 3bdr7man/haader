@@ -45,7 +45,7 @@ if (document.getElementById('shell')) (() => {
   const datesOf = (meets) => { const days = meets.map((x) => x.day); return ((A.m && A.m.cal) || []).filter((c) => days.includes(c.day) && c.week !== 'إجازة منتصف العام').map((c) => c.hijri); };
   const termOf = (v) => { const s = clean(v); if (!s) return ''; if (/صيف|ثالث|3/.test(s)) return TERMS[2]; if (/ثان|2/.test(s)) return TERMS[1]; if (/أول|اول|1/.test(s)) return TERMS[0]; return s; };
   const yearOf = (v) => (clean(v).match(/(1[34]\d\d)/) || [])[1] || clean(v);
-  const matchTrainer = (nm) => { const n = normName(String(nm || '').replace(/^(م|أ|د)\s*\.\s*/, '')); if (!n) return ''; const a = accList().filter((u) => u.role !== 'viewer' && u.active !== false).find((u) => { const x = normName(String(u.name || '').replace(/^(م|أ|د)\s*\.\s*/, '')); return x && (x === n || x.includes(n) || n.includes(x)); }); return a ? a.id : ''; };
+  const matchTrainer = (nm) => { const n = normName(String(nm || '').replace(/^(م|أ|د)\s*\.\s*/, '')); if (!n) return ''; const a = accList().filter((u) => !['viewer', 'guide'].includes(u.role) && u.active !== false).find((u) => { const x = normName(String(u.name || '').replace(/^(م|أ|د)\s*\.\s*/, '')); return x && (x === n || x.includes(n) || n.includes(x)); }); return a ? a.id : ''; };
 
   /* ---------- التحقق ---------- */
   function evalAll() {
@@ -519,7 +519,7 @@ if (document.getElementById('shell')) (() => {
   const inp = (o, f, attrs) => `<input type="text" data-change="rs-f" data-f="${f}" ${o.k ? `data-k="${o.k}"` : `data-i="${o.i}"`} value="${esc(o.v[f] == null ? '' : o.v[f])}" ${attrs || ''}>`;
   const sel = (o, f, list, blank) => `<select data-change="rs-f" data-f="${f}" ${o.k ? `data-k="${o.k}"` : `data-i="${o.i}"`}>${blank ? '<option value="">—</option>' : ''}${list.map((x) => { const [v, t] = Array.isArray(x) ? x : [x, x]; return `<option value="${esc(v)}" ${String(o.v[f]) === String(v) ? 'selected' : ''}>${esc(t)}</option>`; }).join('')}</select>`;
   function secForm(s, i, review) {
-    const o = { i, v: s }, ex = A.raw.sections[crnOf(s.crn)], st = review ? SST[s.st] : null, ts = accList().filter((u) => u.role !== 'viewer' && u.active !== false);
+    const o = { i, v: s }, ex = A.raw.sections[crnOf(s.crn)], st = review ? SST[s.st] : null, ts = accList().filter((u) => !['viewer', 'guide'].includes(u.role) && u.active !== false);
     const fixed = review && ex;
     return `<div class="rs-sec ${review && s.err && s.err.length ? 'bad' : ''}"><div class="row between"><b>الشعبة ${esc(s.crn || 'الجديدة')}</b><span class="row">${st ? `<span class="chip ${st[0]}">${st[1]}</span>` : ''}${review ? '' : `<button class="lnk small" data-act="rs-sec-del" data-i="${i}">حذف الشعبة</button>`}</span></div>
       ${fixed ? `<div class="sub">${esc(ex.course || '')}${ex.code ? ' — ' + esc(ex.code) : ''} • ${esc(ex.kind || '')} • المدرب: ${esc(trainerName(ex.trainer) || '—')} • ${(ex.rows || []).length} متدرب${(s.code && !ex.code) || (s.term && !ex.term) || (s.year && !ex.year) ? ' • تُكمَّل الحقول الفارغة فقط' : ''}</div>`

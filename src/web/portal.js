@@ -122,7 +122,7 @@ if (document.getElementById('shell')) (() => {
     const partTot = cols.map((c) => { const cs = [c.work, c.fin].concat(c.other).filter(Boolean); const max = cs.reduce((a, x) => a + (+x.max || 0), 0), got = cs.filter((x) => gnum(g[x.k])); return { max, v: got.length ? got.reduce((a, x) => a + g[x.k], 0) : null, full: got.length === cs.length, hid: H.has('total') || workHid(c) || cs.some((x) => H.has('c:' + x.k)) }; });
     if (cols.length > 1) rows.push(`<tr class="sum tot"><th>مجموع الجزء</th>${partTot.map((t) => (t.hid ? hc(t.max) : cell(t.v, t.max))).join('')}</tr>`);
     const max = comps.reduce((a, c) => a + (+c.max || 0), 0), got = comps.filter((c) => gnum(g[c.k])), tot = got.reduce((a, c) => a + g[c.k], 0);
-    return { cols, rows, max, tot, n: got.length, need: comps.length, hid: H.size > 0, hidTot: H.has('total') };
+    return { cols, rows, max, tot, n: got.length, need: comps.length, hid: H.size > 0, hidTot: H.has('total'), some: cols.some((c) => !workHid(c) && workVal(c) !== null) };
   }
   function gradesCards() {
     const G0 = P.data && P.data.grades; if (!G0) return '';
@@ -133,14 +133,14 @@ if (document.getElementById('shell')) (() => {
   function gradeCard(gr) {
     {
       const m = gradeModel(gr), el = !gr.row || gr.row.el !== false;
-      const chip = m.hidTot || m.hid ? [m.hidTot ? 'المجموع غير متاح حالياً' : 'بعض الدرجات غير متاحة حالياً', ''] : !m.n ? ['لم تُرصد بعد', ''] : m.n === m.need ? [`${gfmt(m.tot)} من ${gfmt(m.max)}`, 'ok'] : [`المرصود ${gfmt(m.tot)}`, 'info'];
+      const chip = m.hidTot || m.hid ? [m.hidTot ? 'المجموع غير متاح حالياً' : 'بعض الدرجات غير متاحة حالياً', ''] : !m.n ? (m.some ? ['رُصد جزء من الدرجات', 'info'] : ['لم تُرصد بعد', '']) : m.n === m.need ? [`${gfmt(m.tot)} من ${gfmt(m.max)}`, 'ok'] : [`المرصود ${gfmt(m.tot)}`, 'info'];
       const ex = gr.exam || {}, exTxt = [ex.date, ex.time, ex.place].filter(Boolean).map(esc).join(' • ');
       return `<section class="tp-card tp-grades"><div class="tp-ch"><div><h2>درجاتي — ${esc(gr.name)}</h2><p class="sub">${esc(gr.code)} • شعبة الرصد ${esc(gr.crn)}${gr.pair ? ` (العملي في الشعبة ${esc(gr.pair)})` : ''}${gr.term ? ' • ' + esc(gr.term) : ''}</p></div><span class="chip ${chip[1]}">${chip[0]}</span></div>
         ${el ? '' : `<div class="tp-gnote warn">حالتك في رايات «${esc((gr.row && gr.row.st) || '')}»، فلا تُرصد لك درجات في هذه الشعبة. راجع مدرب المقرر.</div>`}
         <div class="tw"><table class="tp-gt"><thead><tr><th>البند</th>${m.cols.map((c) => `<th class="n">${esc(c.p)}</th>`).join('')}</tr></thead><tbody>${m.rows.join('')}</tbody></table></div>
         ${typeof gToneKeyP === 'string' ? `<div class="sub" style="margin-top:4px">${gToneKeyP}</div>` : ''}
         ${exTxt ? `<p class="sub">موعد الاختبار النهائي: ${exTxt}</p>` : ''}
-        <p class="sub">${m.n ? `رُصد ${m.n} من ${m.need} مكوّنات. ` : 'لم يرصد المدرب درجاتك في هذا المقرر بعد، والجدول يبيّن توزيع الدرجات المعتمد. '}${m.hid ? 'بعض الدرجات لم يُتحها مدرب المقرر بعد. ' : ''}الدرجات كما رصدها مدرب المقرر في المنصة، والمعتمد النهائي ما يُرصد في رايات.</p></section>`;
+        <p class="sub">${m.n ? `رُصد ${m.n} من ${m.need} مكوّنات. ` : m.some ? 'رُصد بعض بنود أعمال السنة، ولم يكتمل أي جزء بعد. ' : 'لم يرصد المدرب درجاتك في هذا المقرر بعد، والجدول يبيّن توزيع الدرجات المعتمد. '}${m.hid ? 'بعض الدرجات لم يُتحها مدرب المقرر بعد. ' : ''}الدرجات كما رصدها مدرب المقرر في المنصة، والمعتمد النهائي ما يُرصد في رايات.</p></section>`;
     }
   }
   window.HAADER_TPG = { card: (gr) => gradeCard(gr) };

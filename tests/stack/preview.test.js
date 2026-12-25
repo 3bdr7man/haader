@@ -46,6 +46,8 @@ const URL0 = 'http://127.0.0.1:8080/haader/?sb=' + encodeURIComponent(L.BASE);
   await p.screenshot({ path: '/tmp/claude-0/-home-claude/da2fea53-9caa-5476-bb95-529d935e4850/scratchpad/web-timeline.png' });
   await p.keyboard.press('Escape');
   check('Esc يغلق نافذة الخط الزمني', await p.evaluate(() => !document.querySelector('.tl-ov')));
+  check('التنبيه مختصر خارج الرئيسية حتى يُطلب', await p.evaluate(() => { const b = document.getElementById('tlBar'); return b.classList.contains('min') && !b.querySelector('.tll'); }));
+  await p.click('#tlBar [data-tl="max"]');
   await p.click('#tlBar [data-tl="min"]');
   check('تصغير التنبيه يبقيه سطراً واحداً بزر «إظهار»', await p.evaluate(() => { const b = document.getElementById('tlBar'); return b.classList.contains('min') && !b.querySelector('.tll') && !!b.querySelector('[data-tl="max"]'); }));
   await p.click('#tlBar [data-tl="max"]');

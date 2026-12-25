@@ -93,6 +93,7 @@ node tests/stack/dreq-ew.test.js     # 30 اختباراً لمتابعة الم
 node tests/stack/dreq-ui.test.js     # 26 اختباراً لواجهتها في المتصفح
 node tests/stack/terms.test.js       # 76 اختباراً للفصول والنسخ الاحتياطي ومزامنة مسار (الخادم)
 node tests/stack/terms-ui.test.js    # 34 اختباراً لواجهتها في المتصفح
+node tests/stack/fixes1.test.js      # 16 اختباراً لإصلاحات المراجعة: رقم الإنذار، ونموذج الاستئذان، وحالة الدرجات في البوابة، والرابط الخاطئ
 node tests/stack/mirror-rpc.test.js  # 25 اختباراً لدوال نسخة Claude
 ```
 

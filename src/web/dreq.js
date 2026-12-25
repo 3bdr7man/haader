@@ -261,12 +261,13 @@ if (document.getElementById('shell')) (() => {
     const by = { pri: (a, b) => clock(a).rank - clock(b).rank || String(a.at).localeCompare(String(b.at)), at: (a, b) => String(b.at).localeCompare(String(a.at)), crs: (a, b) => String(a.course).localeCompare(String(b.course), 'ar') || String(a.crn).localeCompare(String(b.crn)), rsn: (a, b) => String(a.reason).localeCompare(String(b.reason), 'ar') };
     R = R.sort(by[D.sort] || by.pri);
     const crns = [...new Set(L.map((r) => r.crn))].sort();
-    const sel = (k, opts, v) => `<select data-change="dq-f" data-k="${k}">${opts.map(([x, t]) => `<option value="${esc(x)}"${x === v ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select>`;
+    const LB = { crn: 'تصفية حسب الشعبة', st: 'تصفية حسب الحالة', rsn: 'تصفية حسب السبب', sort: 'ترتيب الطلبات' };
+    const sel = (k, opts, v) => `<select data-change="dq-f" data-k="${k}" aria-label="${LB[k] || ''}">${opts.map(([x, t]) => `<option value="${esc(x)}"${x === v ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select>`;
     const bar = `<div class="row dq-bar">${sel('crn', [['', 'كل الشعب']].concat(crns.map((c) => [c, `${c} — ${(A.raw.sections[c] || {}).course || (L.find((r) => r.crn === c) || {}).course || ''}`])), F.crn)}
       ${sel('st', [['', 'كل الحالات']].concat(Object.entries(ST).map(([k, v]) => [k, v[0]])).concat([['over', 'المتأخرة']]), F.st)}
       ${sel('rsn', [['', 'كل الأسباب']].concat(C.reasons.map((x) => [x, x])), F.rsn)}
       ${sel('sort', [['pri', 'الترتيب: الأولوية الزمنية'], ['at', 'الترتيب: تاريخ التقديم'], ['crs', 'الترتيب: المقرر والشعبة'], ['rsn', 'الترتيب: سبب الغياب']], D.sort)}
-      <input type="search" id="dqQ" placeholder="بحث بالاسم أو الرقم التدريبي أو رقم الطلب" value="${esc(F.q)}">${F.crn || F.st || F.rsn || q ? '<button class="btn s" data-act="dq-clear">مسح التصفية</button>' : ''}</div>`;
+      <input type="search" id="dqQ" aria-label="بحث في الطلبات" placeholder="بحث بالاسم أو الرقم التدريبي أو رقم الطلب" value="${esc(F.q)}">${F.crn || F.st || F.rsn || q ? '<button class="btn s" data-act="dq-clear">مسح التصفية</button>' : ''}</div>`;
     if (!L.length) return `${bar}<div class="panel empty"><h2>لا طلبات بعد</h2><div class="sub">${seeAll() ? 'لم يقدّم أي متدرب طلب رفع حرمان.' : 'لم يقدّم متدربو شعبك طلبات رفع حرمان.'}</div></div>`;
     return `${bar}<div class="sub">كل طلب يُفتح ويُقرَّر وحده؛ لا اعتماد جماعي. المهلة ${C.deadline} أيام من تاريخ التقديم، ولا تتوقف أثناء انتظار المستندات.</div>
     <div class="tw"><table class="dq-t"><thead><tr><th>رقم الطلب</th><th>المتدرب</th><th>المقرر والشعبة</th><th>سبب الغياب</th><th class="n">اللقاءات</th><th>التقديم</th><th>المهلة</th><th>الحالة</th><th></th></tr></thead><tbody>${R.map((r) => { const k = clock(r); return `<tr class="${k.over ? 'dq-over' : ''}">

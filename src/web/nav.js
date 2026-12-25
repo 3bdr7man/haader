@@ -61,6 +61,11 @@ if (document.getElementById('shell')) (() => {
   regroup();
   /* أي رابط يُضاف بعد التحميل يُرتّب قبل رسم القائمة */
   const base = buildNav;
-  buildNav = function () { regroup(); return base.apply(this, arguments); };
+  buildNav = function () {
+    regroup(); const r = base.apply(this, arguments);
+    /* واجهتان لا تُفتحان لحساب الاطلاع أصلاً: لا يُعرض رابطهما */
+    if (A.me && isViewer()) document.querySelectorAll('#nav a[data-v="svc"], #nav a[data-v="rein"]').forEach((x) => x.remove());
+    return r;
+  };
   window.HAADER_NAV = { GROUPS, regroup };
 })();

@@ -57,7 +57,7 @@ assert '</script' not in shim
 build = hashlib.sha256((s + shim).encode('utf8')).hexdigest()[:12]
 head = (
     f'<script>window.HAADER_CFG={json.dumps({"url": cfg["url"], "key": cfg["publishable_key"]})};window.HAADER_BUILD="{build}";</script>\n'
-    '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" crossorigin="anonymous"></script>\n'
+    '<script src="vendor/supabase-2.45.4.js"></script>\n'
     f'<script>\n{shim}\n</script>\n'
 )
 rep('<script type="text/plain" id="bridge-src">', head + '<script type="text/plain" id="bridge-src">')

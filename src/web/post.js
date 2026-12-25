@@ -97,6 +97,14 @@ if (window.HAADER_WEB) (() => {
     }
   };
 
+  /* ---------- انقطاع الإنترنت: شريط ثابت، لأن ما يُعدَّل أثناءه لا يصل إلى الخادم ---------- */
+  const netBar = () => {
+    let e = document.getElementById('webnet');
+    if (navigator.onLine !== false) { if (e) e.remove(); return; }
+    if (!e) { e = document.createElement('div'); e.id = 'webnet'; e.dir = 'rtl'; e.setAttribute('role', 'alert'); document.body.appendChild(e); e.textContent = 'لا يوجد اتصال بالإنترنت. لا تُدخل تعديلات حتى يعود الاتصال، فقد لا تُحفظ.'; }
+  };
+  window.addEventListener('offline', netBar); window.addEventListener('online', netBar); netBar();
+
   /* ---------- نقل البيانات من نسخة Claude (نسخة احتياطية شاملة) ---------- */
   const IMP_COLS = ['accounts', 'sections', 'marks', 'notes', 'meta', 'qrs', 'warnlog', 'bosla', 'bviol', 'bcase', 'bforms', 'gcfg', 'gsec', 'gmarks', 'gsnap', 'gops', 'glog', 'glogs', 'tacc'];
   const IMP_NAMES = { accounts: 'الحسابات', sections: 'الشعب', marks: 'التحضير', notes: 'الملاحظات', meta: 'الإعدادات والتقويم والسجلات', qrs: 'جلسات QR', warnlog: 'سجل الإنذارات', bosla: 'الإرشاد (المتدربون والمرشدون)', bviol: 'المخالفات', bcase: 'الحالات الإرشادية', bforms: 'النماذج', gcfg: 'إعدادات الدرجات', gsec: 'شعب الدرجات', gmarks: 'الدرجات', gsnap: 'نسخ الدرجات', gops: 'عمليات الرفع', glog: 'سجل التدقيق', glogs: 'سجل التدقيق', tacc: 'حسابات المتدربين' };

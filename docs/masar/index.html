@@ -95,7 +95,7 @@ window.HM_PLUS = (() => {
   <noscript><div class="err">تحتاج المنصة إلى تفعيل JavaScript في المتصفح.</div></noscript>
   <footer><p>المعمل متاح للمتدربين المدرجين في كشوف الشعب وللمدربين المصرَّح لهم فقط.</p><p>منصة مسار © 2026 جميع الحقوق محفوظة — م. عبدالرحمن حاضر الخثعمي، الكلية التقنية ببيشة. يُمنع نسخ المعمل أو إعادة نشره أو تعديله أو استخدامه تجاريًا دون إذن كتابي من المؤلف.</p></footer>
 </main></div>
-<script>window.MASAR_CFG={"url": "https://urtdulwbpabslicxtsoa.supabase.co", "key": "sb_publishable_6VS8qehDCUIjjOOgB6hchg_w9J-4ubi"};window.MASAR_BUILD="65102edfed87";</script>
+<script>window.MASAR_CFG={"url": "https://urtdulwbpabslicxtsoa.supabase.co", "key": "sb_publishable_6VS8qehDCUIjjOOgB6hchg_w9J-4ubi"};window.MASAR_BUILD="2c0e11804fd8";</script>
 <script>
 /* ====================================================================
    منصة مسار على الويب: طبقة الاتصال بالخادم نفسه الذي تعمل عليه حاضر.
@@ -183,10 +183,16 @@ window.HM_PLUS = (() => {
   /* ---------- تقدم المستخدم: نسخة في المتصفح ونسخة في الخادم ---------- */
   const PG = { term: '', v: null, get: null, on: null, t: null, last: '', key: () => 'masar-sync:' + S.u + ':' + PG.term };
   const score = (l) => (l ? Object.values(l.t || {}).filter(Boolean).length * 10 + Object.keys(l.q || {}).length * 5 + (l.doneAt ? 1000 : 0) + (l.sub ? 5000 : 0) + (l.log || []).length / 1000 : -1);
+  function mergeSt(a, b) {   // «اختبر نفسك»: لكل سؤال أكثر الجهازين محاولات، وما صح أو قُرئ شرحه يبقى
+    const o = {}; for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
+      const x = a[k] || {}, y = b[k] || {}, q = {}; for (const i of new Set([...Object.keys(x.q || {}), ...Object.keys(y.q || {})])) { const u = (x.q || {})[i] || {}, v = (y.q || {})[i] || {}; q[i] = Object.assign({ n: Math.max(u.n || 0, v.n || 0) }, u.h || v.h ? { h: Math.max(u.h || 0, v.h || 0) } : {}, u.ok || v.ok ? { ok: 1 } : {}, u.x || v.x ? { x: 1 } : {}); }
+      o[k] = Object.assign({}, y, x, { q }); if (x.runs || y.runs) o[k].runs = Math.max(x.runs || 0, y.runs || 0); if (x.at || y.at) o[k].at = String(x.at || '') > String(y.at || '') ? x.at : y.at;
+    } return o;
+  }
   function merge(a, b) {   // لا يضيع إنجاز أي من الجهازين: لكل تجربة أكثرهما تقدماً، ومن غيرها أحدثهما
     if (!a) return b; if (!b) return a; const o = Object.assign({}, b, a); o.labs = Object.assign({}, b.labs);
     for (const [k, l] of Object.entries(a.labs || {})) if (score(l) >= score(o.labs[k])) o.labs[k] = l;
-    o.badges = Array.from(new Set([].concat(a.badges || [], b.badges || []))); o.logins = Math.max(a.logins || 0, b.logins || 0); return o;
+    o.badges = Array.from(new Set([].concat(a.badges || [], b.badges || []))); o.logins = Math.max(a.logins || 0, b.logins || 0); if (a.st || b.st) o.st = mergeSt(a.st || {}, b.st || {}); return o;
   }
   async function pull(lsKey, term) {
     PG.term = term || '';

@@ -62,7 +62,7 @@
   function cxLab(l) {
     const sc = labScore(l), st = S.labs[l.id] || {}, q = Object.values(st.q || {}), rv = cxStat('l:' + l.id); const started = sc.got > 0 || Object.keys(st.t || {}).length > 0 || q.length > 0;
     const m = !started && !rv.tries ? 'no' : sc.done && (!rv.n || rv.full) ? 'yes' : 'part';
-    const d = cxDue(l), late = cxTrainee() && !ttOther() && !sc.done && !!d && Date.now() > d.t;
+    const d = cxDue(l), late = cxTrainee() && !ttOther() && !sc.done && !!d && d.t > CX_FROM && Date.now() > d.t;
     return { sc, st, done: sc.done, started, m, rv, tries: q.reduce((a, r) => a + (r.tries || 0), 0), hints: q.filter(r => r.hint).length, due: d, late };
   }
   const CXM = { yes: ['أتقنتها', 'c-ok', 'badge-check'], part: ['قيد الإتقان', 'c-info', 'repeat'], no: ['لم تبدأ', ''] };
@@ -71,7 +71,9 @@
 
   // ---------- المتأخر: من تقويم الفصل النشط وحده، فيبدأ الفصل الجديد بلا متأخرات ----------
   // المراجعة لا تُعد متأخرة إلا إذا نُشرت قبل نهاية أسبوعها، فلا يُحاسب المتدرب على ما لم يكن متاحًا له
-  const cxRevDue = p => { const c = cxCal(p.w), at = Date.parse(String(CX.since['w:' + p.key] || CX.at || '').replace(' ', 'T') + ':00+03:00'); return c && at < cxEnd(c) ? cxEnd(c) : null; };
+  // وما حلّ موعده قبل بدء التنبيه لا يُعد متأخرًا: إنجاز المتدربين قبل نقل مسار إلى الدخول الموحد (2026-12-25) محفوظ في أجهزتهم لا في المنصة، فلا يُحكم عليه منها
+  const CX_FROM = Date.parse('2027-01-17T00:00:00+03:00');
+  const cxRevDue = p => { const c = cxCal(p.w), at = Date.parse(String(CX.since['w:' + p.key] || CX.at || '').replace(' ', 'T') + ':00+03:00'); return c && at < cxEnd(c) && cxEnd(c) > CX_FROM ? cxEnd(c) : null; };
   function cxLate() {
     if (!S.student || S.student.trainer || ttOther()) return [];
     const L = ALL.filter(l => !l.exam && inCourse(l)).map(l => ({ l, x: cxLab(l) })).filter(o => o.x.late).map(o => ({ k: 'lab', l: o.l, t: o.x.due.t, set: o.x.due.set, w: (cxWeeks(o.l).pop() || {}).w || '', go: 'lab-' + o.l.id }));

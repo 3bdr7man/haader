@@ -1,5 +1,5 @@
 // مسار 3.3.0: المقرر بالأسابيع: القائمة، ودرجات اللابات، والمتأخر، و«اختبر نفسك»، واعتماد المحتوى، واستقلال الفصول. بيانات وأسئلة مصطنعة. MASAR_KEYS مثل masar-fix.
-// التشغيل: MASAR_KEYS=<مجلد العمل>/keys.sql node masar-course.test.js [جزء]  (الأجزاء: trainee late staff terms merge)
+// التشغيل: MASAR_KEYS=<مجلد العمل>/keys.sql node masar-course.test.js [جزء]  (الأجزاء: trainee since late staff terms merge)
 const fs = require('fs'), { chromium } = require('playwright'); const L = require('./lib'), { sql, check, rpc, login } = L; const { PW, N, id, seed } = require('./terms-seed');
 const OUT = process.env.OUT || '/tmp', P = 'Old-Pass-77', U = 'http://127.0.0.1:8080/haader/masar/?sb=' + encodeURIComponent(L.BASE), PG = '.modal.pg:not([hidden])';
 const j = (o) => "'" + JSON.stringify(o).replace(/'/g, "''") + "'::jsonb", put = (p, d) => sql(`insert into masar_doc (path, col, id, data) values ('${p}', '${p.split('/')[0]}', '${p.split('/')[1]}', ${j(d)}) on conflict (path) do update set data = excluded.data`);
@@ -41,7 +41,10 @@ const C = { at: '2026-08-25 08:00', qs: QS, labs: { l346: GUIDE }, weeks: { vlan
     const s2 = await enter(id(2), P, { vp: { width: 390, height: 844 } }); await go(s2, 'selftest'); check('جهاز آخر يستعيد التقدم', /درس مفهوم VLAN.*مكتملة، وكل إجاباتها صحيحة/.test((await page(s2))[1]), (await page(s2))[1].slice(0, 400));
     const ov = []; for (const h of ['home', 'lessons', 'mygrades', 'selftest', 'selftest-w_vlan', 'report']) { await go(s2, h); const w = await s2.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (w > 1) ov.push([h, w]); } check('الجوال بلا تمرير أفقي', !ov.length, ov);
   }
-  if (on('late')) {
+  if (on('since')) {   // على البناء المنشور نفسه
+    reset(); const s = await enter(id(2), P, { now: '2026-12-26T09:00:00+03:00' }), T = (await s.innerText('body')); check('الفصل الأول بلا تنبيه بالمتأخر', !(await s.locator('#cxLate, .cxnb').count()) && !/لديك متأخرات/.test(T)); await go(s, 'mygrades'); check('ولا لاب موسوم بالمتأخر', (await s.$$eval(`${PG} .cxg tr[data-id]`, (x) => x.length)) > 5 && !(await s.locator(`${PG} .cxg .xchip`, { hasText: 'متأخر' }).count())); await go(s, 'lab-l346'); check('ولا داخل اللاب', !(await s.locator('.modal.pg:not([hidden]) .cxlate').count())); await s.context().close();
+  }
+  if (on('late')) {   // بناء محلي بـ MASAR_LATE_FROM=2026-08-01T00:00:00+03:00
     reset(); const s = await enter(id(2), P, { now: '2026-09-14T09:00:00+03:00' }), T = (await s.innerText('#cxLate')).replace(/\s+/g, ' ');   // بعد الأسبوع الثالث (ينتهي 12 سبتمبر)
     check('التنبيه نص ورمز وموعد وخطوة تالية', /لديك متأخرات: لابان ومراجعة درس واحد/.test(T) && /3\.4\.6.*الأسبوع الثالث، كان موعده 12 سبتمبر/.test(T) && /الخطوة التالية/.test(T) && await s.locator('#cxLate svg').count() > 0, T);
     await s.click('#cxLate [data-go=mygrades-late]'); await s.waitForTimeout(600); check('زر المتأخر يفتح قائمته', (await s.$$eval(`${PG} .cxg tr[data-id]`, (x) => x.map((r) => r.dataset.id))).join() === 'm2,l346', (await page(s))[1].slice(0, 200));

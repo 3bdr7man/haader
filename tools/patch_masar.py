@@ -29,10 +29,12 @@ def small(m):   # أصغر خط 12 بكسل في واجهة الصفحة
 i = s.index('id="masar-build"'); head = re.sub(r'<style[^>]*>[\s\S]*?</style>', small, s[:i]); s = head + s[i:]
 j = s[:s.index('id="masar-build"')].rindex('</style>'); s = s[:j] + X.CSS + s[j:]
 core = lambda t: re.sub(r'(<script type="application/json" id="masar-(?:embed|build)">)[\s\S]*?(</script>)', r'\1\2', t).strip()
-m = re.search(r'(<script type="application/json" id="masar-build">)([\s\S]*?)(</script>)', s); B = json.loads(m.group(2)); rel = X.RELEASE
-n = max(c['n'] for c in B['changes']); eng = B['changes'][-1]['eng']
-B['changes'] += [{'id': 'c%04d' % (n + 1 + k), 'k': 'c', 'n': n + 1 + k, 'eng': eng, 'exec': B['changes'][-1]['exec'], 'g': rel['g'], 'v': rel['v'], 'st': 'review', 'prob': '', 'note': '', **c} for k, c in enumerate(X.CHANGES)]
-B['releases'].append({'k': 'r', 'eng': eng, 'id': 'r' + rel['v'], **rel, 'fix': [], 'add': [], 'imp': []})
+m = re.search(r'(<script type="application/json" id="masar-build">)([\s\S]*?)(</script>)', s); B = json.loads(m.group(2))
+eng, exe = B['changes'][-1]['eng'], B['changes'][-1]['exec']
+for rel, chs in X.RELEASES:
+    n = max(c['n'] for c in B['changes'])
+    B['changes'] += [{'id': 'c%04d' % (n + 1 + k), 'k': 'c', 'n': n + 1 + k, 'eng': eng, 'exec': exe, 'g': rel['g'], 'v': rel['v'], 'st': 'review', 'prob': '', 'note': '', **c} for k, c in enumerate(chs)]
+    B['releases'].append({'k': 'r', 'eng': eng, 'id': 'r' + rel['v'], **rel, 'fix': [], 'add': [], 'imp': []})
 B.update(v=rel['v'], name=rel['name'], g=rel['g'], hash=hashlib.sha256(core(s).encode()).hexdigest())
 s = s[:m.start(2)] + json.dumps(B, ensure_ascii=False).replace('</', '<\\/') + s[m.end(2):]
 for x in re.findall(r'<script>([\s\S]*?)</script>', s):

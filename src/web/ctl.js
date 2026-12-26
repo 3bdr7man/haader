@@ -36,7 +36,13 @@ if (document.getElementById('shell')) (() => {
   const svc = (id) => C.cfg.svc[id] || (live() && !C.noCtl && C.cfg.v ? { v: false, e: false, a: false } : { v: true, e: true, a: true });
   const vis = (id) => isAdmin() || !!svc(id).v;
   const ok = (id) => !!svc(id).e && !!svc(id).a;
-  window.HAADER_CTL = { C, load, vis, ok, svc };
+  /* المزامنة مع رايات متوقفة: كل خدمات المجموعة معطلة من مسؤول المنصة */
+  const RY = { att: ['rayat.att_push', 'rayat.att_pull'], gr: ['rayat.grades_push', 'rayat.grades_pull'] };
+  const ryOff = (g) => RY[g].every((i) => !svc(i).e);
+  const ryNote = (g) => `<div class="gnote warn" id="ryOff" role="status"><b>المزامنة مع رايات متوقفة.</b> ${g === 'gr' ? 'لا رفع للدرجات إلى رايات ولا قراءة منها. الرصد والمراجعة والاعتماد والتقارير في حاضر تعمل كالمعتاد.' : 'لا رفع للتحضير أو الحرمان إلى رايات ولا مقارنة معها. سجلات التحضير محفوظة في حاضر كما هي.'}${isAdmin() ? ' <button class="lnk" data-act="ry-ctl">إعادة الفتح من «إدارة التكامل والمزامنة»</button>' : ' يعيد فتحها مسؤول المنصة.'}</div>`;
+  ACT['ry-ctl'] = () => go('ctlsync');
+  { const r0 = render; render = function () { document.body.classList.toggle('ry-a0', ryOff('att')); document.body.classList.toggle('ry-g0', ryOff('gr')); return r0.apply(this, arguments); }; }
+  window.HAADER_CTL = { C, load, vis, ok, svc, ryOff, ryNote };
 
   /* ---------- بوابة الدخول في الويب: الإعدادات، ورابط تقني، والصيانة ---------- */
   const qs = new URLSearchParams(location.search);
@@ -92,6 +98,7 @@ if (document.getElementById('shell')) (() => {
   };
   const guard = (view, ids, label) => { const base = VIEWS[view]; if (!base) return; VIEWS[view] = function () {
     if (!ids.some(vis)) return `${gHead(label, '')}<div class="gnote info">هذه الخدمة غير متاحة حالياً. يتحكم في إتاحتها مسؤول المنصة.</div>`;
+    const g = view === 'sync' ? 'att' : 'gr'; if (ryOff(g)) return gHead(label, '') + ryNote(g);
     const h = base.apply(this, arguments), off = ids.filter((i) => vis(i) && !ok(i));
     return (off.length ? `<div class="gnote warn ctl-off">${off.map((i) => `«${esc(NAMES[i] || i)}»`).join(' و')} ${off.length > 1 ? 'معطلتان' : 'معطلة'} من مسؤول المنصة أو غير مفوَّضة لحسابك: لن تُنشأ حزمة مزامنة لها. التحضير والرصد اليدوي يعملان كالمعتاد.</div>` : '') + h; }; };
   const NAMES = { 'rayat.att_push': 'مزامنة التحضير اليومي', 'rayat.att_pull': 'مقارنة التحضير', 'rayat.grades_push': 'مزامنة إدخال الدرجات', 'rayat.grades_pull': 'مطابقة الدرجات' };

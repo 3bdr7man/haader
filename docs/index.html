@@ -63,6 +63,7 @@ window.HM_PLUS = (() => {
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
 <style>
 [hidden]{display:none!important}
+.ry-a0 [data-act=to-sync],.ry-g0 :is([data-act=g-up],[data-act=g-up-go],[data-act=g-read],[data-act=g-pkg],[data-act=g-sched-ask],[data-act=gy-br],[data-act=gy-pick],[data-act=gy-paste]){display:none!important}
 .ro [data-act=msg-copy],.ro [data-act=msg-edit],.ro .rw,.ro [data-act=fill],.ro [data-act=fill-absent],.ro [data-act=cancel],.ro [data-act=to-sync],.ro [data-act=ex-del],.ro [data-act=cal-edit],.ro [data-act=change-pw]{display:none!important}
 /* دفتر تحضير رقمي: عمود تنقّل كحلي يميناً، ومساحة عمل بلون ورق مزرق، وحروف الرموز (ح غ م س) هي العنصر البصري الأساسي. */
 :root{
@@ -1361,6 +1362,7 @@ tr.dim td{opacity:.55}
 .sv-fs{border:1px solid var(--line,#D5DEE9);border-radius:12px;padding:8px 12px;display:grid;gap:4px;margin:0}.sv-fs legend{font-size:14px;font-weight:700;padding:0 4px}.sv-fs .ck,.sv-m .ck,#svAsk .ck,.panel .ck{display:flex;gap:10px;align-items:flex-start;font-weight:400;padding:6px 0;cursor:pointer;min-height:32px}.ck input[type=checkbox],.ck input[type=radio]{width:20px;height:20px;flex:none;margin:2px 0 0;min-height:0}.sv-fs .ck small{display:block;font-size:13px;color:var(--ink2)}.sv-fs .dis{opacity:.6;cursor:default}.sv-sum{margin:0;font-weight:700;font-size:14.500px;color:var(--info,#0A5CAD)}
 .sv-fa{position:sticky;bottom:-14px;background:var(--surface,#fff);padding:10px 0;margin-bottom:-10px;display:flex;flex-wrap:wrap;gap:8px}.sv-fa .p{min-height:46px;flex:1 1 180px}.btn.bad{background:#A3312A;border-color:#A3312A;color:#fff}.btn.bad.s{background:none;color:var(--bad,#A3312A);border-color:currentColor}
 /* المدرب */
+.sv-qg{margin-bottom:18px}.sv-qg>h2{font-size:17px;margin:0 0 2px}.sv-qg>.sub{margin:0 0 8px}.sv-ql{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr));gap:12px}.sv-q{display:flex;flex-direction:column;gap:8px;margin:0}.sv-q p{margin:0}.sv-qs{font-size:14px;color:var(--ink2);overflow-wrap:anywhere}.sv-q>.row{margin-top:auto}.sv-qf{display:grid;gap:8px}.sv-qf label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--ink2)}.sv-qf :is(input,select){width:100%;min-height:42px;box-sizing:border-box;padding:6px 10px;border:1px solid var(--line,#C9D4E0);border-radius:10px;font:inherit;font-size:15px;background:var(--surface,#fff);color:var(--ink)}.sv-q .err{color:var(--bad);font-weight:700}
 .sv-ks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}.sv-k{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.sv-k:hover{border-color:var(--blue)}.sv-k:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.sv-k span{font-size:13.500px;color:var(--ink2)}.sv-k b{font-size:26px;line-height:1.350;font-variant-numeric:tabular-nums}.sv-k small{font-size:12.500px;color:var(--ink2)}.sv-k.info b{color:var(--info)}.sv-k.warn b{color:var(--warn)}.sv-k.ok b{color:var(--ok)}.sv-k.bad b{color:var(--bad)}
 .sv-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.sv-no summary{cursor:pointer}
 .sv-t{width:100%}.sv-t td{vertical-align:middle}.sv-t td small{display:block;font-size:12.500px;color:var(--ink2)}.sv-t .nm b{font-size:14.500px}.sv-t tr.un .nm b::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--info);margin-inline-end:6px}.sv-t .ac,.sv-t td[data-l="رقم الطلب"]{white-space:nowrap}.sv-t td[data-l="رقم الطلب"]{font-size:13px}.sv-t .ac .btn+.btn{margin-inline-start:6px}.panel>.sv-fl{margin-bottom:12px}
@@ -1804,7 +1806,7 @@ tr.dim td{opacity:.55}
 </div>
 <div id="toast" role="status" dir="rtl" hidden></div>
 <div id="tip" dir="rtl" hidden></div>
-<script>window.HAADER_CFG={"url": "https://urtdulwbpabslicxtsoa.supabase.co", "key": "sb_publishable_6VS8qehDCUIjjOOgB6hchg_w9J-4ubi"};window.HAADER_BUILD="3da062a1e881";</script>
+<script>window.HAADER_CFG={"url": "https://urtdulwbpabslicxtsoa.supabase.co", "key": "sb_publishable_6VS8qehDCUIjjOOgB6hchg_w9J-4ubi"};window.HAADER_BUILD="2a728b0f10ce";</script>
 <script src="vendor/supabase-2.45.4.js"></script>
 <script>
 /* ====================================================================
@@ -2623,7 +2625,7 @@ function badges() {
     if (A.m && A.m.sections.length) {
       if (a.dataset.v === 'roll') n = H.dashboard(A.m, today(), nowMin()).pending;
       if (a.dataset.v === 'alerts') { const al = alertRows(mineModel()); n = al.near.length + (isViewer() ? 0 : pendingMail(al.reached).length); }
-      if (a.dataset.v === 'sync') n = syncRows().reduce((t, r) => t + r.items.filter((x) => ['new', 'chg', 'bad'].includes(x.st)).length, 0);
+      if (a.dataset.v === 'sync') n = rayatShut() ? 0 : syncRows().reduce((t, r) => t + r.items.filter((x) => ['new', 'chg', 'bad'].includes(x.st)).length, 0);
     }
     if (NAV_BADGE[a.dataset.v]) { try { n = NAV_BADGE[a.dataset.v](); } catch (e) { n = 0; } }
     i.hidden = !n; i.textContent = n;
@@ -2665,7 +2667,10 @@ const shown = (c) => (c === 'أعيد من الحرمان' ? 'مُعاد' : c ||
 const catChip = (c) => (c === 2 ? '<span class="chip bad">حرمان</span>' : c === 1 ? '<span class="chip warn">إنذار</span>' : '');
 const nameCls = (x) => (x.excR ? 'nm-t' : x.withdrawn ? 'nm-x' : x.reinst ? 'nm-r' : x.cat === 2 || x.rate >= 0.2 ? 'nm-d' : x.rate > 0.15 ? 'nm-w' : '');
 const secLabel = (s) => `${s.kind === 'عملي' ? 'عملي' : s.course.startsWith('تطبيقات') ? 'تطبيقات' : 'نظري'} ${s.crn}`;
-const pastBtn = () => (!can('past') ? '' : A.pastOpen ? '<button class="btn s" data-act="past" data-v="0">إغلاق الأيام السابقة</button>' : '<button class="btn s" data-act="past" data-v="1">السماح بتعديل الأيام السابقة</button>');
+const attLockWhy = (crn) => (window.HAADER_ATTLOCK ? window.HAADER_ATTLOCK.why(crn) : '');
+/* رايات لا تسجل التحضير ولا الحرمان بعد إغلاق الفصل: الرفع يتوقف، والمقارنة تبقى */
+const rayatShut = () => !!((window.HAADER_ATTLOCK && window.HAADER_ATTLOCK.on()) || (window.HAADER_CTL && window.HAADER_CTL.ryOff('att')));
+const pastBtn = () => (!can('past') || attLockWhy(A.crn) ? '' : A.pastOpen ? '<button class="btn s" data-act="past" data-v="0">إغلاق الأيام السابقة</button>' : '<button class="btn s" data-act="past" data-v="1">السماح بتعديل الأيام السابقة</button>');
 /* ملكية الشعبة: لا يعمل في الشعبة إلا مدربها، ولا يُستثنى المسؤول. الشعبة دون مدرب يتولاها المسؤول إلى أن تُربط. */
 const secOwner = (crn) => { const s = A.raw.sections[crn]; return s && s.trainer && A.raw.accounts[s.trainer] ? s.trainer : ''; };
 /* A.readOnly: نسخة Claude للاطلاع (مرآة للرابط) — لا تعديل فيها، عدا صفحة «مزامنة رايات» لصاحب المنصة (A.wtOn) */
@@ -2675,6 +2680,7 @@ const mineModel = () => (isViewer() ? A.m : Object.assign({}, A.m, { sections: A
 const lockWhy = (sec, d, cur) => {
   if (isViewer()) return 'حساب للاطلاع فقط';
   if (!mayEdit(sec.crn)) return notMine(sec.crn);
+  if (attLockWhy(sec.crn)) return attLockWhy(sec.crn);
   const c = A.m.calBy[d];
   if (!c) return 'التاريخ خارج التقويم';
   if (H.HOLIDAY.has(cur) && cur !== 'إج') return 'خلية إجازة رسمية مقفلة';
@@ -2771,7 +2777,7 @@ function dayView(sec) {
   return `<section class="panel"><div class="row between"><div class="row"><label>التاريخ <select id="dateSel" data-change="date">${opts}</select></label>
     ${c ? `<span class="chip">${c.day} • ${gregText(c.serial)}م • ${esc(c.week)}</span>` : ''}${why ? `<span class="chip warn">🔒 ${esc(why)}</span>` : ''}</div>
     <div class="row"><span class="chip bad">غ ${tot.g}</span><span class="chip ok">ح ${tot.h}</span><span class="chip">نسبة الحضور ${pct(tot.rate)}</span>${st.emp && !st.noted ? `<span class="chip warn">لم يُحضَّر ${st.emp}</span>` : ''}</div></div>
-    <div class="row" style="margin-block:9px 4px"><button class="btn s p" data-act="fill" ${why ? 'disabled' : ''}>تحضير الباقين «ح»</button><button class="btn s" data-act="fill-absent" ${why ? 'disabled' : ''}>تغييب الباقين «غ»</button><button class="btn s" data-act="cancel" ${why ? 'disabled' : ''}>إلغاء المحاضرة «ملغ»</button>${mayEdit(sec.crn) ? `<button class="btn s" data-act="to-qr">التحضير بـQR</button>${pastBtn()}<button class="btn s" data-act="to-sync" data-crn="${sec.crn}" data-d="${d}">رفع هذه المحاضرة إلى رايات</button>` : ''}</div>
+    <div class="row" style="margin-block:9px 4px"><button class="btn s p" data-act="fill" ${why ? 'disabled' : ''}>تحضير الباقين «ح»</button><button class="btn s" data-act="fill-absent" ${why ? 'disabled' : ''}>تغييب الباقين «غ»</button><button class="btn s" data-act="cancel" ${why ? 'disabled' : ''}>إلغاء المحاضرة «ملغ»</button>${mayEdit(sec.crn) ? `<button class="btn s" data-act="to-qr">التحضير بـQR</button>${pastBtn()}${rayatShut() ? '' : `<button class="btn s" data-act="to-sync" data-crn="${sec.crn}" data-d="${d}">رفع هذه المحاضرة إلى رايات</button>`}` : ''}</div>
     <div class="day">${rows}</div></section>`;
 }
 function gridView(sec) {
@@ -2855,22 +2861,23 @@ function syncRows() {
   }) }));
 }
 VIEWS.sync = () => {
-  const rows = syncRows(), S = A.sync;
+  const rows = syncRows(), S = A.sync, shut = rayatShut(); if (shut) S.mode = 'pull';
   if (!S.sel) { S.sel = new Set(); rows.forEach((r) => r.items.forEach((x) => { if (['new', 'chg', 'bad'].includes(x.st)) S.sel.add(x.key); })); }
   const count = (k) => rows.reduce((t, r) => t + r.items.filter((x) => x.st === k).length, 0);
   const chips = rows.map((r) => `<tr><td style="white-space:nowrap"><b>${esc(secLabel(r.sec))}</b></td><td><div class="chipgrid">${r.items.filter((x) => x.st !== 'off').map((x) => `<button class="dchip s-${x.st} ${S.sel.has(x.key) ? 'sel' : ''}" data-act="sync-tog" data-k="${x.key}" title="${x.d}هـ — ${esc(x.why)}">${x.d.slice(0, 5)}</button>`).join('') || '<span class="sub">لا توجد محاضرات محضّرة</span>'}</div></td></tr>`).join('');
   const diffs = ((A.raw.meta.rayat && A.raw.meta.rayat.diffs) || []).map((f, i) => Object.assign({}, f, { at: i })).filter((f) => mayEdit(f.crn));
   return `<div class="head"><div><h1>مزامنة رايات</h1><div class="sub">الرفع يتم من تبويب رايات المفتوح بحسابك، وبعد مراجعتك للفروقات.</div></div></div>
+  ${shut ? '<div class="gnote warn" id="rayShut"><b>توقف رفع التحضير لهذا الفصل.</b> رايات لا تسجل التحضير ولا الحرمان بعد إغلاق الفصل. المقارنة مع رايات متاحة للاطلاع، والمحاضرات التي لم تُرفع محفوظة في حاضر.</div>' : ''}
   <div class="tiles"><div class="tile ok"><b>${count('ok')}</b><span>مطابقة لرايات</span></div><div class="tile"><b>${count('new')}</b><span>لم تُقارن بعد</span></div><div class="tile warn"><b>${count('chg')}</b><span>تغيّرت بعد المزامنة</span></div><div class="tile bad"><b>${count('bad')}</b><span>فيها خلاف</span></div></div>
   <section class="panel"><div class="row between"><h2 style="margin:0">اختر المحاضرات</h2><div class="row"><button class="btn s" data-act="sync-all">كل ما يحتاج مزامنة</button><button class="btn s" data-act="sync-today">اليوم فقط</button><button class="btn s" data-act="sync-none">مسح التحديد</button></div></div>
     <div class="tw"><table style="margin-top:8px"><tbody>${chips}</tbody></table></div>
     <div class="legend" style="margin-top:8px"><span><i class="dchip s-new">&nbsp;&nbsp;</i>لم تُقارن</span><span><i class="dchip s-ok">&nbsp;&nbsp;</i>مطابقة</span><span><i class="dchip s-chg">&nbsp;&nbsp;</i>تغيّرت</span><span><i class="dchip s-bad">&nbsp;&nbsp;</i>خلاف</span><span class="sub">المحددة: ${S.sel.size} محاضرة</span></div></section>
   <section class="steps panel">
-    <div><b>انسخ الحزمة</b><div class="row"><label class="row"><input type="radio" name="sm" data-change="sync-mode" value="push" ${S.mode === 'push' ? 'checked' : ''}> رفع إلى رايات</label><label class="row"><input type="radio" name="sm" data-change="sync-mode" value="pull" ${S.mode === 'pull' ? 'checked' : ''}> مقارنة وجلب فقط</label></div><button class="btn p" data-act="sync-copy" ${S.sel.size ? '' : 'disabled'}>نسخ حزمة ${S.sel.size} محاضرة</button></div>
+    <div><b>انسخ الحزمة</b><div class="row">${shut ? '' : `<label class="row"><input type="radio" name="sm" data-change="sync-mode" value="push" ${S.mode === 'push' ? 'checked' : ''}> رفع إلى رايات</label>`}<label class="row"><input type="radio" name="sm" data-change="sync-mode" value="pull" ${S.mode === 'pull' ? 'checked' : ''}> مقارنة وجلب فقط</label></div><button class="btn p" data-act="sync-copy" ${S.sel.size ? '' : 'disabled'}>نسخ حزمة ${S.sel.size} محاضرة</button></div>
     <div><b>شغّل الجسر في رايات</b><a class="btn" href="${RAYAT_URL}" target="_blank" rel="noopener">فتح رايات</a><span class="sub">ثم اضغط إشارة «جسر حاضر» من شريط الإشارات، والصق الحزمة، وراجع الفروقات، ثم اضغط التطبيق.</span></div>
     <div><b>الصق النتيجة هنا</b><textarea id="resT" rows="3" dir="ltr" data-change="sync-res" placeholder="نتيجة الجسر"></textarea><span class="sub">تُحدَّث حالة كل محاضرة فور اللصق.</span></div></section>
   ${diffs.length ? `<section class="panel"><div class="row between"><h2 style="margin:0">الفروقات بين حاضر ورايات — ${diffs.length}</h2><button class="btn s" data-act="diff-all">اعتماد رايات للكل</button></div>
-    <div class="tw"><table style="margin-top:8px"><thead><tr><th>المتدرب</th><th class="n">الشعبة</th><th class="n">التاريخ</th><th class="n">في حاضر</th><th class="n">في رايات</th><th></th></tr></thead><tbody>${diffs.map((f, i) => `<tr><td>${esc(f.name)}</td><td class="n">${f.crn}</td><td class="n">${f.d}</td><td class="n">${esc(f.code || 'فارغ')}</td><td class="n">${esc(rayatText(f.state))}</td><td class="row"><button class="btn s" data-act="diff-take" data-i="${f.at}">اعتماد رايات</button><button class="btn s" data-act="diff-keep" data-i="${f.at}">إبقاء حاضر</button></td></tr>`).join('')}</tbody></table></div><div class="sub" style="margin-top:6px">عند «إبقاء حاضر» تُصلَح الخلية في رايات بالرفع التالي.</div></section>` : ''}
+    <div class="tw"><table style="margin-top:8px"><thead><tr><th>المتدرب</th><th class="n">الشعبة</th><th class="n">التاريخ</th><th class="n">في حاضر</th><th class="n">في رايات</th><th></th></tr></thead><tbody>${diffs.map((f, i) => `<tr><td>${esc(f.name)}</td><td class="n">${f.crn}</td><td class="n">${f.d}</td><td class="n">${esc(f.code || 'فارغ')}</td><td class="n">${esc(rayatText(f.state))}</td><td class="row"><button class="btn s" data-act="diff-take" data-i="${f.at}">اعتماد رايات</button><button class="btn s" data-act="diff-keep" data-i="${f.at}">إبقاء حاضر</button></td></tr>`).join('')}</tbody></table></div>${shut ? '' : '<div class="sub" style="margin-top:6px">عند «إبقاء حاضر» تُصلَح الخلية في رايات بالرفع التالي.</div>'}</section>` : ''}
   ${extrasPanel()}
   <section class="panel"><h2>تثبيت الجسر مرة واحدة</h2><div class="row"><a id="bm" class="bm" href="#" draggable="true" data-act="bm-hint">جسر حاضر</a><span class="sub">اسحب الزر إلى شريط الإشارات في المتصفح.</span><button class="btn s" data-act="bm-copy">نسخ كود الجسر</button></div>
     <div class="sub" style="margin-top:6px">إن لم ينجح السحب: أنشئ إشارة جديدة باسم «جسر حاضر» والصق الكود المنسوخ في حقل الرابط. الجسر يعمل داخل تبويب رايات بجلستك أنت، ولا يقرأ كلمة المرور، ولا يكتب شيئاً قبل ضغطك زر التطبيق.</div></section>
@@ -2884,7 +2891,7 @@ const rayatText = (s) => (s === 'p' ? 'حاضر' : s === 'a' ? 'غائب' : type
 function buildPackage() {
   const m = A.m, items = [], S = A.sync;
   m.sections.filter((sec) => mayEdit(sec.crn)).forEach((sec) => sec.dates.forEach((d) => { if (S.sel.has(sec.crn + '_' + H.dk(d))) items.push(H.packageItem(m, sec, d)); }));
-  return { app: 'haader', v: 1, mode: S.mode, at: new Date().toISOString(), items };
+  return { app: 'haader', v: 1, mode: rayatShut() ? 'pull' : S.mode, at: new Date().toISOString(), items };
 }
 function takeResult(text) {
   let j; try { j = JSON.parse(text.trim()); } catch (e) { toast('النص ليس نتيجة صالحة من الجسر.'); return; }
@@ -6294,7 +6301,7 @@ const gNoticeList = (list) => (list.length ? `<ul class="gnotices">${list.map((n
 VIEWS.gsched = () => {
   if (!gHas()) return gNoData('جدولة رفع الدرجات إلى رايات');
   const now = gNow();
-  return `${gHead('جدولة رفع الدرجات إلى رايات', 'لكل شعبة موعدها المستقل، ورفع شعبة لا يرفع غيرها.')}${gLoading()}
+  return `${gHead('جدولة رفع الدرجات إلى رايات', 'لكل شعبة موعدها المستقل، ورفع شعبة لا يرفع غيرها.')}${window.HAADER_CTL && window.HAADER_CTL.ryOff('gr') ? window.HAADER_CTL.ryNote('gr') : ''}${gLoading()}
   <div class="gnote info">كيف تعمل الجدولة: عند تحديد الموعد تُحفظ نسخة ثابتة من الدرجات التي ستُرسل. وعند حلوله تنبهك المنصة، ثم تنفّذ الرفع أنت من تبويب رايات بجلستك. المنصة لا ترفع في غيابك، لأن رايات لا يقبل الدخول إلا منك ولا تُخزَّن كلمة مرورك هنا.</div>
   <section class="panel"><h2>الإشعارات</h2>${gNoticeList(gNotices())}</section>
   <section class="panel"><h2>لوحة الجدولة</h2><div class="tw"><table><thead><tr><th>اسم المقرر</th><th class="n">رقم الشعبة</th><th class="n">عدد المتدربين</th><th class="n">الدرجات المكتملة</th><th>نسبة اكتمال الرصد</th><th>الموعد المحدد</th><th class="n">حالة الجدولة</th><th>الإجراءات</th></tr></thead><tbody>${gSecs().map((sec) => {
@@ -10202,7 +10209,13 @@ if (document.getElementById('shell')) (() => {
   const svc = (id) => C.cfg.svc[id] || (live() && !C.noCtl && C.cfg.v ? { v: false, e: false, a: false } : { v: true, e: true, a: true });
   const vis = (id) => isAdmin() || !!svc(id).v;
   const ok = (id) => !!svc(id).e && !!svc(id).a;
-  window.HAADER_CTL = { C, load, vis, ok, svc };
+  /* المزامنة مع رايات متوقفة: كل خدمات المجموعة معطلة من مسؤول المنصة */
+  const RY = { att: ['rayat.att_push', 'rayat.att_pull'], gr: ['rayat.grades_push', 'rayat.grades_pull'] };
+  const ryOff = (g) => RY[g].every((i) => !svc(i).e);
+  const ryNote = (g) => `<div class="gnote warn" id="ryOff" role="status"><b>المزامنة مع رايات متوقفة.</b> ${g === 'gr' ? 'لا رفع للدرجات إلى رايات ولا قراءة منها. الرصد والمراجعة والاعتماد والتقارير في حاضر تعمل كالمعتاد.' : 'لا رفع للتحضير أو الحرمان إلى رايات ولا مقارنة معها. سجلات التحضير محفوظة في حاضر كما هي.'}${isAdmin() ? ' <button class="lnk" data-act="ry-ctl">إعادة الفتح من «إدارة التكامل والمزامنة»</button>' : ' يعيد فتحها مسؤول المنصة.'}</div>`;
+  ACT['ry-ctl'] = () => go('ctlsync');
+  { const r0 = render; render = function () { document.body.classList.toggle('ry-a0', ryOff('att')); document.body.classList.toggle('ry-g0', ryOff('gr')); return r0.apply(this, arguments); }; }
+  window.HAADER_CTL = { C, load, vis, ok, svc, ryOff, ryNote };
 
   /* ---------- بوابة الدخول في الويب: الإعدادات، ورابط تقني، والصيانة ---------- */
   const qs = new URLSearchParams(location.search);
@@ -10258,6 +10271,7 @@ if (document.getElementById('shell')) (() => {
   };
   const guard = (view, ids, label) => { const base = VIEWS[view]; if (!base) return; VIEWS[view] = function () {
     if (!ids.some(vis)) return `${gHead(label, '')}<div class="gnote info">هذه الخدمة غير متاحة حالياً. يتحكم في إتاحتها مسؤول المنصة.</div>`;
+    const g = view === 'sync' ? 'att' : 'gr'; if (ryOff(g)) return gHead(label, '') + ryNote(g);
     const h = base.apply(this, arguments), off = ids.filter((i) => vis(i) && !ok(i));
     return (off.length ? `<div class="gnote warn ctl-off">${off.map((i) => `«${esc(NAMES[i] || i)}»`).join(' و')} ${off.length > 1 ? 'معطلتان' : 'معطلة'} من مسؤول المنصة أو غير مفوَّضة لحسابك: لن تُنشأ حزمة مزامنة لها. التحضير والرصد اليدوي يعملان كالمعتاد.</div>` : '') + h; }; };
   const NAMES = { 'rayat.att_push': 'مزامنة التحضير اليومي', 'rayat.att_pull': 'مقارنة التحضير', 'rayat.grades_push': 'مزامنة إدخال الدرجات', 'rayat.grades_pull': 'مطابقة الدرجات' };
@@ -10836,7 +10850,7 @@ if (document.getElementById('shell')) (() => {
     const log = (r.log || []).slice().reverse();
     const files = Object.values(r.files || {}).length ? r.files : null;
     const acts = own(r) ? (PENDING.includes(r.status) ? `<button class="btn p" data-act="dq-dec" data-d="accept">قبول العذر</button><button class="btn" data-act="dq-dec" data-d="docs">طلب استكمال مستندات</button><button class="btn bad" data-act="dq-dec" data-d="reject">رفض الطلب</button>`
-      : r.status === 'accepted' ? `<button class="btn p" data-act="dq-rein">قرار الإعادة من الحرمان</button>` : r.status === 'reinstated' ? '<button class="btn" data-act="dq-rein-x">إلغاء قرار الإعادة</button>' : '') + `<button class="btn" data-act="dq-mail">إشعار المتدرب بالبريد</button>` : '';
+      : r.status === 'accepted' ? `<button class="btn p" data-act="dq-rein">قرار الإعادة من الحرمان</button>` : r.status === 'reinstated' ? '<button class="btn" data-act="dq-rein-x">إلغاء قرار الإعادة</button>' : '') + (r.decision && ['accepted', 'rejected', 'closed'].includes(r.status) ? '<button class="btn" data-act="dq-dec" data-d="fix">تصحيح القرار</button>' : '') + `<button class="btn" data-act="dq-mail">إشعار المتدرب بالبريد</button>` : '';
     return `<div class="dq-m"><div class="row between"><div><h2 style="border:0;padding:0;margin:0">طلب رفع حرمان <span dir="ltr" class="n">${esc(r.id)}</span></h2><div class="sub">${esc(r.name)} • ${esc(r.tid)} • ${esc(r.course)} — الشعبة ${esc(r.crn)}</div></div><div class="row">${chip(r.status)}${k.open ? `<span class="chip ${k.tone}">${esc(k.txt)}${k.note ? ' — ' + esc(k.note) : ''}</span>` : ''}</div></div>
     ${!W ? '<div class="gnote info">نسخة للاطلاع: القرارات وفتح المرفقات من الرابط الرسمي للمنصة.</div>' : !own(r) && PENDING.concat(['accepted']).includes(r.status) ? '<div class="gnote info">القرار في هذا الطلب لمدرب المقرر وحده.</div>' : ''}
     <div class="dq-grid"><section><h3>بيانات الطلب</h3><table class="kv"><tbody>
@@ -10856,6 +10870,7 @@ if (document.getElementById('shell')) (() => {
     </tbody></table><div id="dqCntR" class="dq-cnt"></div><div class="sub">العرض لمساعدة المدرب ولا يوصي بقرار؛ القرار لمدرب المقرر وفق اللوائح.</div></section></div>
     ${r.docsReq ? `<div class="gnote ${r.status === 'docs' ? 'warn' : 'info'}"><b>طلب استكمال المستندات</b> (${fmtAt(r.docsReq.at)}): ${esc(r.docsReq.text || '')}${r.docsReq.doneAt ? `<br>استكمل المتدرب في ${fmtAt(r.docsReq.doneAt)}${r.docsReq.note ? ': ' + esc(r.docsReq.note) : ''}` : ''}</div>` : ''}
     ${r.decision ? `<div class="gnote ${r.decision.dec === 'reject' ? 'bad' : 'ok'}"><b>${r.decision.dec === 'reject' ? 'رُفض الطلب' : 'قُبل العذر'}</b> — ${esc(r.decision.byName)} — ${fmtAt(r.decision.at)}${r.decision.text ? `<br>${esc(r.decision.text)}` : ''}${r.decision.dec === 'accept' && r.status === 'accepted' ? '<br><small>قبول العذر لا يغيّر الكشف ولا حالة الحرمان حتى يصدر قرار الإعادة.</small>' : ''}</div>` : ''}
+    ${(r.corrections || []).map((c) => `<div class="gnote"><b>صُحّح القرار</b> — ${esc(c.byName)} — ${fmtAt(c.at)}<br>كان: ${c.from.dec === 'accept' ? 'قبول العذر' : 'رفض الطلب'}. سبب التصحيح: ${esc(c.why)}</div>`).join('')}
     ${r.reinst ? `<div class="gnote ok"><b>قرار الإعادة من الحرمان</b> — ${esc(r.reinst.byName)} — ${fmtAt(r.reinst.at)}<br>المرجع: ${esc(r.reinst.ref)}${r.reinst.refDate ? ` بتاريخ ${esc(r.reinst.refDate)}` : ''}${r.reinst.rayat ? ` • رايات: ${esc(r.reinst.rayat)}` : ''}<br><small>عُدّلت ${(r.reinst.changes || []).length} خانة في الكشف.</small></div>` : ''}
     ${(r.reinstHist || []).map((x) => `<div class="gnote"><b>قرار إعادة ملغى</b> (${fmtAt(x.at)}، المرجع ${esc(x.ref)}) — أُلغي في ${fmtAt((x.cancelled || {}).at)} بواسطة ${esc((x.cancelled || {}).byName || '')}: ${esc((x.cancelled || {}).why || '')}</div>`).join('')}
     <section class="dq-prof"><h3>بطاقة التقييم قبل القرار</h3><div id="dqProf">${W ? profHtml(r) : '<div class="sub">تظهر البطاقة كاملة في الرابط الرسمي للمنصة.</div>'}</div></section>
@@ -10925,6 +10940,7 @@ if (document.getElementById('shell')) (() => {
     const s = D.sub;
     if (s === 'accept') return `<div class="gnote ok stack"><b>قبول العذر</b><div class="sub">القبول يعتمد العذر فقط، ولا يغيّر الكشف ولا حالة الحرمان. الإعادة من الحرمان قرار مستقل بعده.</div><label>ملاحظات (اختيارية)<textarea id="dqT" rows="2"></textarea></label><div class="row"><button class="btn p" data-act="dq-dec-ok" data-d="accept">تأكيد القبول</button><button class="btn" data-act="dq-sub-x">رجوع</button></div></div>`;
     if (s === 'reject') return `<div class="gnote bad stack"><b>رفض الطلب</b><label>سبب الرفض (إلزامي)<textarea id="dqT" rows="3" required></textarea></label><div class="row"><button class="btn bad" data-act="dq-dec-ok" data-d="reject">تأكيد الرفض</button><button class="btn" data-act="dq-sub-x">رجوع</button></div></div>`;
+    if (s === 'fix') { const back = r.decision.dec === 'accept'; return `<div class="gnote warn stack"><b>تصحيح القرار</b><div class="sub">القرار الحالي: ${back ? 'قبول العذر' : 'رفض الطلب'}. القرار الجديد: <b>${back ? 'رفض الطلب' : 'قبول العذر'}</b>. يبقى القرار الأول في سجل الطلب، ويصل المتدرب إشعار بالجديد. لا يتغير الكشف.</div><label>سبب التصحيح (إلزامي، ويُحفظ في السجل)<textarea id="dqW" rows="2" maxlength="500"></textarea></label><label>${back ? 'سبب الرفض (إلزامي، ويظهر للمتدرب)' : 'ملاحظة للمتدرب (اختيارية)'}<textarea id="dqT" rows="2" maxlength="1000"></textarea></label><div class="row"><button class="btn p" data-act="dq-fix-ok" data-d="${back ? 'reject' : 'accept'}">اعتماد التصحيح</button><button class="btn" data-act="dq-sub-x">رجوع</button></div></div>`; }
     if (s === 'docs') return `<div class="gnote warn stack"><b>طلب استكمال المستندات</b><div class="sub">يعود الطلب للمتدرب ليستكمل دون رفضه. المهلة لا تتوقف.</div><label>المستندات المطلوبة (إلزامي)<textarea id="dqT" rows="3" required></textarea></label><div class="row"><button class="btn p" data-act="dq-dec-ok" data-d="docs">إرسال الطلب للمتدرب</button><button class="btn" data-act="dq-sub-x">رجوع</button></div></div>`;
     if (s === 'rein') {
       const sec = A.m && A.m.secBy && A.m.secBy[r.crn], now = current(r);
@@ -10961,6 +10977,8 @@ if (document.getElementById('shell')) (() => {
   }
   ACT['dq-dec-ok'] = (e) => { const d = e.dataset.d, t = ($('#dqT') || {}).value || ''; if (d !== 'accept' && t.trim().length < 3) { toast(d === 'reject' ? 'سبب الرفض إلزامي.' : 'حدد المستندات المطلوبة.'); return; }
     run(e, 'dreq_decide', { p_id: D.cur, p_dec: d, p_text: t }, d === 'accept' ? 'قُبل العذر. قرار الإعادة من الحرمان خطوة مستقلة.' : d === 'reject' ? 'رُفض الطلب.' : 'أُرسل طلب الاستكمال للمتدرب.'); };
+  ACT['dq-fix-ok'] = (e) => { const d = e.dataset.d, w = $('#dqW').value.trim(), t = $('#dqT').value.trim(); if (w.length < 3) { toast('سبب التصحيح إلزامي.'); return; } if (d === 'reject' && t.length < 3) { toast('سبب الرفض إلزامي.'); return; }
+    run(e, 'svc_correct', { p_id: D.cur, p: { dec: d, why: w, text: t } }, 'صُحّح القرار، والقرار الأول محفوظ في السجل.'); };
   ACT['dq-rein-ok'] = (e) => { const ref = $('#dqRef').value.trim(); if (ref.length < 2) { toast('مرجع الإجراء النظامي إلزامي.'); return; }
     const dates = [...document.querySelectorAll('input[name="dqD"]:checked')].map((x) => x.value);
     run(e, 'dreq_reinstate', { p_id: D.cur, p_ref: ref, p_ref_date: $('#dqRefD').value.trim(), p_rayat: $('#dqRay').value.trim(), p_dates: dates, p_note: $('#dqNt').value.trim() }, 'صدر قرار الإعادة من الحرمان وحُدّث الكشف.'); };
@@ -11422,27 +11440,29 @@ if (document.getElementById('shell')) (() => {
      ==================================================================== */
   ['sreq', 'lead'].forEach((c) => { A.raw[c] = A.raw[c] || {}; try { if (Array.isArray(HCOLS) && !HCOLS.includes(c)) HCOLS.push(c); } catch (e) { /* */ } });
   { const o = boot; boot = async function () { await o(); if (typeof db !== 'undefined' && db) { try { gWatch('sreq'); gWatch('lead'); } catch (e) { /* */ } } }; }
-  const S = { tab: 'all', f: { q: '', crn: '', st: '', code: '' }, sort: 'new', x: null, err: '', busy: false, at: 0, log: null, conv: null, sub: '', files: {}, n: 60 };
+  const S = { tab: '', q: null, qErr: '', f: { q: '', crn: '', st: '', code: '' }, sort: 'new', x: null, err: '', busy: false, at: 0, log: null, conv: null, sub: '', files: {}, n: 60 };
   const head2 = () => !!(A.me && A.me.role === 'head'), own = (crn) => !!(A.me && !isViewer() && secOwner(crn) === A.me.id), act = (crn) => own(crn) && !!W && !PAST, all = () => isAdmin() || head2();
   const rowsS = () => Object.values(A.raw.sreq || {}).concat(Object.values(A.raw.dreq || {})).filter((r) => r && r.id && (all() || own(r.crn)));
   const live = () => !!(W && !PAST && A.me && !isViewer());
   async function loadS(force) {
-    if (!live() || S.busy || (!force && S.x && Date.now() - S.at < 40000)) return; S.busy = true; const was = JSON.stringify(S.x);
-    try { S.x = await RPC('svc_staff'); S.err = ''; } catch (e) { S.err = errMsg(e, 'تعذر تحميل الرسائل والإشعارات.'); } S.busy = false; S.at = Date.now();
-    if (JSON.stringify(S.x) !== was || S.err) { if (A.view === 'svc' && !(document.activeElement && document.activeElement.closest && document.activeElement.closest('#main') && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) render(true); else try { badges(); } catch (e) { /* */ } }
+    if (!live() || S.busy || (!force && S.x && Date.now() - S.at < 40000)) return; S.busy = true; const was = JSON.stringify([S.x, S.q]);
+    try { S.x = await RPC('svc_staff'); S.err = ''; if (!head2() || rowsS().some((r) => own(r.crn))) await loadQ(); } catch (e) { S.err = errMsg(e, 'تعذر تحميل الرسائل والإشعارات.'); } S.busy = false; S.at = Date.now();
+    if (JSON.stringify([S.x, S.q]) !== was || S.err) { if (A.view === 'svc' && !(document.activeElement && document.activeElement.closest && document.activeElement.closest('#main') && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) render(true); else try { badges(); } catch (e) { /* */ } }
   }
+  async function loadQ() { try { S.q = Object.fromEntries((await RPC('svc_queue')).map((x) => [x.id, x])); S.qErr = ''; } catch (e) { S.qErr = errMsg(e, 'تعذر تصنيف الطلبات.'); } }
   const xN = (k, f) => (S.x ? S.x[k].filter(f).length : 0), msgN = () => (S.x ? S.x.convs.reduce((a, c) => a + c.unread, 0) : 0);
   const newN = () => rowsS().filter((r) => own(r.crn) && r.status === 'new').length;
-  const TABS = [['all', 'كل الطلبات'], ['dreq', 'طلبات رفع الحرمان'], ['leave', 'طلبات الإذن عن المحاضرات'], ['abs', 'اعتراضات الغياب'], ['grade', 'اعتراضات الدرجات'], ['msg', 'رسائل قادة الشعب'], ['blk', 'حالات إيقاف التواصل'], ['lead', 'قادة الشعب'], ['log', 'سجل العمليات']];
+  const TABS = [['need', 'تحتاج قراراً'], ['all', 'كل الطلبات'], ['dreq', 'طلبات رفع الحرمان'], ['leave', 'طلبات الإذن عن المحاضرات'], ['abs', 'اعتراضات الغياب'], ['grade', 'اعتراضات الدرجات'], ['msg', 'رسائل قادة الشعب'], ['blk', 'حالات إيقاف التواصل'], ['lead', 'قادة الشعب'], ['log', 'سجل العمليات']];
   const TO = '<div class="gnote info">الرسائل وحالات الإيقاف والسجل من الرابط الرسمي للمنصة.</div>';
   VIEWS.svc = () => {
     if (isViewer()) return `${gHead('إدارة طلبات المتدربين', '')}<section class="panel empty"><h2>غير متاح لحساب الاطلاع</h2><p>طلبات المتدربين ومرفقاتهم خاصة بمدرب الشعبة.</p></section>`;
     if (live()) setTimeout(() => loadS(), 0);
+    if (!S.tab) S.tab = pendR().length ? 'need' : 'all';
     const R = rowsS(), c = (f) => R.filter(f).length, obj = (r) => ['abs', 'grade'].includes(kindOf(r)), tile = (k, v, t, s, f) => `<button class="sv-k ${k}" data-act="sv-f" data-v="${f}" ${f === '-' ? 'disabled' : ''}><span>${t}</span><b>${v}</b><small>${s}</small></button>`;
     const K = `<div class="sv-ks">${tile('', R.length, 'إجمالي الطلبات', 'في هذا الفصل', '')}${tile('info', c((r) => r.status === 'new'), 'الطلبات الجديدة', 'لم تُفتح بعد', 'new')}${tile('warn', c((r) => r.status === 'review'), 'قيد المراجعة', 'تنتظر قرارك', 'review')}${tile('warn', c((r) => r.status === 'docs'), 'تحتاج إلى استكمال', 'عند المتدرب', 'docs')}${tile('ok', c((r) => ['accepted', 'reinstated'].includes(r.status) || r.final === 'accepted'), 'الموافق عليها', 'كلياً أو جزئياً', 'yes')}${tile('bad', c((r) => r.status === 'rejected' || r.final === 'rejected'), 'المرفوضة', 'بأسبابها', 'no')}${tile('info', c((r) => obj(r) && r.status === 'new'), 'الاعتراضات الجديدة', 'غياب ودرجات', 'obj')}${tile('info', live() ? msgN() : '—', 'الرسائل غير المقروءة', 'من قادة الشعب', 'msg')}</div>`;
-    const tabN = { all: 0, dreq: c((r) => kindOf(r) === 'dreq' && r.status === 'new'), leave: c((r) => kindOf(r) === 'leave' && r.status === 'new'), abs: c((r) => kindOf(r) === 'abs' && r.status === 'new'), grade: c((r) => kindOf(r) === 'grade' && r.status === 'new'), msg: msgN(), blk: xN('blocks', (b) => b.on) };
+    const need = pendR(), tabN = { need: need.length, all: 0, dreq: c((r) => kindOf(r) === 'dreq' && r.status === 'new'), leave: c((r) => kindOf(r) === 'leave' && r.status === 'new'), abs: c((r) => kindOf(r) === 'abs' && r.status === 'new'), grade: c((r) => kindOf(r) === 'grade' && r.status === 'new'), msg: msgN(), blk: xN('blocks', (b) => b.on) };
     const tabs = `<div class="tabs sv-tabs" role="tablist">${TABS.concat(isAdmin() ? [['cfg', 'إعدادات الخدمات']] : []).map(([k, t]) => `<button class="tab ${S.tab === k ? 'on' : ''}" role="tab" aria-selected="${S.tab === k}" data-act="sv-tab" data-k="${k}">${t}${tabN[k] ? ` <i class="sv-dot">${tabN[k]}</i>` : ''}</button>`).join('')}</div>`;
-    return `${gHead('إدارة طلبات المتدربين', all() && !R.some((r) => own(r.crn)) ? 'للمتابعة. القرار في كل طلب لمدرب المقرر.' : 'كل الطلبات والاعتراضات ورسائل قادة الشعب في مكان واحد. القرار لك، ولا يتغير حضور ولا درجة إلا بقرارك.')}${W ? '' : '<div class="gnote info">نسخة للاطلاع: القرارات والمرفقات والرسائل من الرابط الرسمي للمنصة.</div>'}${K}${notifHtml()}${tabs}<div role="tabpanel">${['all', 'dreq', 'leave', 'abs', 'grade'].includes(S.tab) ? listHtml(R) : S.tab === 'msg' ? msgHtml() : S.tab === 'blk' ? blkHtml() : S.tab === 'lead' ? leadHtml() : S.tab === 'log' ? logHtml() : cfgHtml()}</div>`;
+    return `${gHead('إدارة طلبات المتدربين', all() && !R.some((r) => own(r.crn)) ? 'للمتابعة. القرار في كل طلب لمدرب المقرر.' : 'كل الطلبات والاعتراضات ورسائل قادة الشعب في مكان واحد. القرار لك، ولا يتغير حضور ولا درجة إلا بقرارك.')}${W ? '' : '<div class="gnote info">نسخة للاطلاع: القرارات والمرفقات والرسائل من الرابط الرسمي للمنصة.</div>'}${K}${notifHtml()}${tabs}<div role="tabpanel">${S.tab === 'need' ? needHtml(need) : ['all', 'dreq', 'leave', 'abs', 'grade'].includes(S.tab) ? listHtml(R) : S.tab === 'msg' ? msgHtml() : S.tab === 'blk' ? blkHtml() : S.tab === 'lead' ? leadHtml() : S.tab === 'log' ? logHtml() : cfgHtml()}</div>`;
   };
   function notifHtml() { const L = S.x ? S.x.notifs : [], u = L.filter((n) => !n.read_at).length; if (!L.length) return ''; return `<details class="panel sv-no" ${S.no ? 'open' : ''}><summary data-act="sv-no"><b>الإشعارات</b> ${u ? `<span class="chip info">${u} جديد</span>` : '<span class="sub">لا جديد</span>'}</summary><ul class="sv-nt">${L.slice(0, u ? Math.max(u, 5) : 8).slice(0, 20).map((n) => `<li class="${n.read_at ? '' : 'un'}"><button data-act="sv-nt" data-id="${n.id}" data-ref="${esc(n.ref || '')}" data-t="${esc(n.type)}"><span>${esc(n.body)}</span><small>${at(n.at)}</small></button></li>`).join('')}</ul>${u ? '<button class="btn s" data-act="sv-read">تعليم الكل مقروءاً</button>' : ''}</details>`; }
   const ok2 = (r) => ['accepted', 'reinstated'].includes(r.status) || r.final === 'accepted';
@@ -11451,6 +11471,42 @@ if (document.getElementById('shell')) (() => {
     const L = R.filter((r) => (S.tab === 'all' || kindOf(r) === S.tab) && (!F.crn || r.crn === F.crn) && (!F.code || r.course === F.code) && (!q || G.normName(r.name).includes(q) || r.tid.includes(q) || r.id.toLowerCase().includes(String(F.q).trim().toLowerCase())) && (!F.st || (F.st === 'yes' ? ok2(r) : F.st === 'no' ? r.status === 'rejected' || r.final === 'rejected' : F.st === 'obj' ? ['abs', 'grade'].includes(kindOf(r)) && r.status === 'new' : r.status === F.st)));
     return L.sort((a, b) => (S.sort === 'pri' ? (PEND.includes(b.status) - PEND.includes(a.status)) || String(a.at).localeCompare(String(b.at)) : S.sort === 'old' ? String(a.at).localeCompare(String(b.at)) : String(b.at).localeCompare(String(a.at))));
   }
+  /* ---------- صف «تحتاج قراراً»: التصنيف من الخادم (svc_queue)، والقرار دائماً من المدرب ---------- */
+  const pendR = () => rowsS().filter((r) => own(r.crn) && PEND.includes(r.status)).sort((a, b) => String(a.at).localeCompare(String(b.at)));
+  const QS = { ready: ['جاهزة للقرار', 'ok', 'مكتملة البيانات، والسجل لم يتغير بعد تقديمها.'], review: ['تحتاج مراجعة', 'warn', 'فيها ما يستدعي فتح التفاصيل قبل القرار.'], miss: ['ناقصة', 'mute', 'بياناتها غير مكتملة، أو تنتظر المتدرب.'], '': ['جارٍ التصنيف', 'mute', ''] };
+  const WHY_OK = ['استوفى المطلوب', 'ثبتت صحة الطلب من السجل'], WHY_NO = ['لا يوجد ما يثبت السبب', 'السجل صحيح بعد المراجعة'];
+  function needHtml(L) {
+    if (!live()) return TO;
+    const left = rowsS().filter((r) => own(r.crn) && r.status === 'accepted' && !r.apply), g = { ready: [], review: [], miss: [], '': [] };
+    L.forEach((r) => g[(S.q && S.q[r.id] || {}).state || ''].push(r));
+    const card = (r) => {
+      const q = (S.q || {})[r.id] || { why: [], info: [], files: 0 }, k = kindOf(r), id = esc(r.id), rdy = q.state === 'ready' && act(r.crn);
+      const fx = k === 'abs' ? `<label>الحالة الصحيحة<select data-qf="code"><option value="">اختر</option><option value="ح">حاضر</option><option value="س">مستأذن</option></select></label>` : k === 'grade' ? `<label>الدرجة الجديدة من ${num(r.max)}<input type="text" inputmode="decimal" dir="ltr" data-qf="value"></label>` : '';
+      return `<article class="panel sv-q" data-q="${id}"><div class="sv-rh"><div><b>${esc(r.name)}</b><small>${KD[k][0]}، ${esc(r.course)}، الشعبة <span class="n">${esc(r.crn)}</span></small></div><small>${at(r.at)}</small></div>
+        <p class="sv-ab">${esc(about(r))}</p><p class="sv-qs">${esc(r.reason || '')}${r.other ? `: ${esc(r.other)}` : ''}${r.detail ? `. ${esc(r.detail.length > 160 ? r.detail.slice(0, 160) + '…' : r.detail)}` : ''}</p>
+        <div class="sv-tg">${q.why.map((t) => `<span class="chip ${q.state === 'miss' ? 'mute' : 'warn'}">${esc(t)}</span>`).join('')}${q.files ? `<span class="chip info">${q.files === 1 ? 'مرفق واحد' : `${q.files} مرفقات`}</span>` : q.info.map((t) => `<span class="chip">${esc(t)}</span>`).join('')}</div>
+        ${rdy ? `<div class="sv-qf">${fx}<label>السبب المختصر (يظهر للمتدرب)<input type="text" maxlength="300" data-qf="text" list="svWhy"></label></div><div class="err" role="alert" hidden></div>` : ''}
+        <div class="row">${rdy ? `<button class="btn p" data-act="sv-q" data-k="accept" data-id="${id}">${k === 'leave' ? (r.count === 1 ? 'موافقة' : 'موافقة على كل اللقاءات') : k === 'dreq' ? 'قبول العذر' : k === 'abs' ? 'قبول وتصحيح الكشف' : 'قبول وتعديل الدرجة'}</button><button class="btn bad s" data-act="sv-q" data-k="reject" data-id="${id}">رفض</button>` : ''}<button class="btn ${rdy ? 's' : ''}" data-act="sv-open" data-id="${id}">التفاصيل${rdy ? '' : ' والقرار'}</button></div></article>`;
+    };
+    const sec = (k) => (g[k].length ? `<section class="sv-qg"><h2>${QS[k][0]} <span class="chip ${QS[k][1]}">${g[k].length}</span></h2>${QS[k][2] ? `<p class="sub">${QS[k][2]}</p>` : ''}<div class="sv-ql">${g[k].map(card).join('')}</div></section>` : '');
+    return `<datalist id="svWhy">${WHY_OK.concat(WHY_NO).map((t) => `<option value="${t}">`).join('')}</datalist>${S.qErr ? `<div class="gnote warn">${esc(S.qErr)}</div>` : ''}${L.length ? ['ready', 'review', 'miss', ''].map(sec).join('') : '<section class="panel empty"><h2>لا طلبات تنتظر قرارك</h2><p>يظهر هنا كل طلب جديد من متدربي شعبك مصنفاً: جاهز للقرار، أو يحتاج مراجعة، أو ناقص.</p></section>'}
+      ${left.length ? `<section class="panel"><h2>قرارات بقي تنفيذ أثرها <span class="chip warn">${left.length}</span></h2><p class="sub">الموافقة مسجلة، ولم يصدر بعدها قرار الإعادة أو لم يتغير الكشف أو الدرجة.</p><ul class="sv-ls">${left.map((r) => `<li><div><b>${esc(r.name)}</b><small>${KD[kindOf(r)][0]}، الشعبة ${esc(r.crn)}، ${esc(stText(r))}</small></div><button class="btn s" data-act="sv-open" data-id="${esc(r.id)}">فتح الطلب</button></li>`).join('')}</ul></section>` : ''}`;
+  }
+  ACT['sv-q'] = async (b) => {
+    const r = getR(b.dataset.id), k = kindOf(r), box = b.closest('.sv-q'), v = (n) => { const x = box.querySelector(`[data-qf="${n}"]`); return x ? x.value.trim() : ''; }, e = box.querySelector('.err'), s = b.dataset.k, tx = v('text');
+    const fail = (t, f) => { e.hidden = false; e.textContent = t; box.querySelectorAll('.btn').forEach((x) => { x.disabled = false; }); const i = f && box.querySelector(`[data-qf="${f}"]`); if (i) i.focus(); };
+    if (tx.length < 3) return fail(s === 'reject' ? 'اكتب سبب الرفض.' : 'اكتب سبباً مختصراً للموافقة.', 'text');
+    const val = v('value').replace(/[٠-٩]/g, (c) => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace('٫', '.');
+    if (s === 'accept' && k === 'abs' && !v('code')) return fail('اختر الحالة الصحيحة للقاء.', 'code');
+    if (s === 'accept' && k === 'grade' && (val === '' || isNaN(+val) || +val < 0 || +val > r.max)) return fail(`اكتب درجة بين 0 و${num(r.max)}.`, 'value');
+    box.querySelectorAll('.btn').forEach((x) => { x.disabled = true; });
+    try {
+      const p = { dec: s, text: tx }; if (s === 'accept') { if (k === 'leave') p.items = Object.fromEntries(r.items.map((i) => [i.d, 'ok'])); p.apply = k === 'abs' ? { code: v('code'), why: tx } : k === 'grade' ? { value: val, why: tx } : {}; }
+      const d = k === 'dreq' ? await RPC('dreq_decide', { p_id: r.id, p_dec: s, p_text: tx }) : await RPC('svc_decide', { p_id: r.id, p });
+      A.raw[k === 'dreq' ? 'dreq' : 'sreq'][r.id] = d; S.log = null; if (W.bump) [k === 'dreq' ? 'dreq' : 'sreq'].concat(d.apply ? ['marks', 'notes', 'meta', 'gmarks'] : []).forEach((c) => W.bump(c));
+      toast(s === 'reject' ? 'رُفض الطلب، ووصل السبب إلى المتدرب.' : k === 'dreq' ? 'قُبل العذر. قرار الإعادة من الحرمان خطوة مستقلة.' : 'اعتُمد القرار ونُفّذ أثره.'); render(true); loadS(true);
+    } catch (x) { fail(errMsg(x, 'تعذر الحفظ. لم يتغير شيء.')); loadQ(); }
+  };
   function listHtml(R) {
     const F = S.f, o = (v, t, c) => `<option value="${esc(v)}" ${c === v ? 'selected' : ''}>${esc(t)}</option>`, crs = [...new Set(R.map((r) => r.course))].sort(), sec = [...new Set(R.filter((r) => !F.code || r.course === F.code).map((r) => r.crn))].sort(), L = pickR(R);
     const bar = `<div class="sv-fl"><label class="q">بحث<input type="search" id="svQ" value="${esc(F.q)}" placeholder="الاسم أو الرقم التدريبي أو رقم الطلب"></label><label>المقرر<select data-change="sv-f" data-k="code">${o('', 'كل المقررات', F.code)}${crs.map((x) => o(x, x, F.code)).join('')}</select></label><label>الشعبة<select data-change="sv-f" data-k="crn">${o('', 'كل الشعب', F.crn)}${sec.map((x) => o(x, x, F.crn)).join('')}</select></label><label>الحالة<select data-change="sv-f" data-k="st">${o('', 'كل الحالات', F.st)}${['new', 'review', 'docs'].map((k) => o(k, ST[k][0], F.st)).join('')}${o('yes', 'تمت الموافقة', F.st)}${o('no', 'مرفوض', F.st)}${o('cancelled', 'ملغي', F.st)}${o('closed', 'مغلق', F.st)}${o('obj', 'الاعتراضات الجديدة', F.st)}</select></label><label>الترتيب<select data-change="sv-sort">${o('new', 'الأحدث تقديماً', S.sort)}${o('old', 'الأقدم تقديماً', S.sort)}${o('pri', 'ما ينتظر القرار أولاً', S.sort)}</select></label></div>`;
@@ -11470,7 +11526,7 @@ if (document.getElementById('shell')) (() => {
     const L = Object.values(A.raw.sections || {}).filter((s) => all() || own(s.crn)).sort((a, b) => String(a.crn).localeCompare(String(b.crn)));
     return `<section class="panel"><p class="sub">القائد من متدربي الشعبة، ويظهر اسمه ورقمه التدريبي لزملائه فيها. يرد على الاستفسارات ولا يطلع على الطلبات الرسمية ولا يقرر فيها.</p><div class="tw"><table class="sv-t"><thead><tr><th>الشعبة</th><th>القائد الحالي</th><th>منذ</th><th>السابقون</th><th>الإجراء</th></tr></thead><tbody>${L.map((s) => { const l = (A.raw.lead || {})[s.crn] || {}, r = l.tid && (s.rows || []).find((x) => x.id === l.tid), may = (isAdmin() || own(s.crn)) && W && !PAST; return `<tr><td class="nm"><b>${esc(s.course || s.title || '')}</b><small>${esc(s.kind || '')}، الشعبة ${esc(s.crn)}</small></td><td data-l="القائد الحالي">${r ? `<b>${esc(r.name)}</b><br><small class="n">${esc(r.id)}</small>` : l.tid ? '<span class="chip warn">القائد لم يعد في الشعبة</span>' : '<span class="sub">لم يُعيَّن</span>'}</td><td data-l="منذ">${r ? at(l.at) : '—'}</td><td data-l="السابقون">${(l.hist || []).map((h) => `<small>${esc(h.name)}، إلى ${at(h.to)}</small>`).join('<br>') || '—'}</td><td class="ac">${may ? `<button class="btn s ${r ? '' : 'p'}" data-act="sv-lead" data-crn="${esc(s.crn)}">${r ? 'تغيير القائد' : 'تعيين قائد'}</button>${l.tid ? `<button class="btn s" data-act="sv-lead0" data-crn="${esc(s.crn)}">إنهاء التكليف</button>` : ''}` : ''}</td></tr>`; }).join('')}</tbody></table></div></section>`;
   }
-  const ACTN = { submit: 'تقديم طلب', complete: 'استكمال بيانات', cancel: 'إلغاء من المتدرب', accept: 'موافقة', reject: 'رفض', docs: 'طلب استكمال', check: 'مراجعة السجل', mark: 'تعديل الحضور', grade: 'تعديل درجة', 'note-in': 'ملاحظة داخلية', 'note-out': 'رد للمتدرب', close: 'إغلاق طلب', leader: 'تكليف قائد', block: 'إيقاف التواصل', unblock: 'إعادة التواصل', 'conv-review': 'مراجعة محادثة', 'conv-closed': 'إغلاق محادثة', 'conv-open': 'فتح محادثة', cfg: 'إعدادات الخدمات', reinstate: 'قرار إعادة من الحرمان', 'reinst-cancel': 'إلغاء قرار إعادة' };
+  const ACTN = { submit: 'تقديم طلب', complete: 'استكمال بيانات', cancel: 'إلغاء من المتدرب', accept: 'موافقة', reject: 'رفض', docs: 'طلب استكمال', check: 'مراجعة السجل', mark: 'تعديل الحضور', grade: 'تعديل درجة', 'note-in': 'ملاحظة داخلية', 'note-out': 'رد للمتدرب', close: 'إغلاق طلب', leader: 'تكليف قائد', block: 'إيقاف التواصل', unblock: 'إعادة التواصل', 'conv-review': 'مراجعة محادثة', 'conv-closed': 'إغلاق محادثة', 'conv-open': 'فتح محادثة', cfg: 'إعدادات الخدمات', correct: 'تصحيح قرار', reinstate: 'قرار إعادة من الحرمان', 'reinst-cancel': 'إلغاء قرار إعادة' };
   function logHtml() {
     if (!live()) return TO; if (!S.log) { if (!S.logB) { S.logB = true; RPC('svc_log_list', { p: {} }).then((x) => { S.log = x; }).catch((e) => { S.log = []; toast(errMsg(e, 'تعذر تحميل السجل.')); }).finally(() => { S.logB = false; if (S.tab === 'log' && A.view === 'svc') render(true); }); } return wait(); }
     return `<section class="panel"><p class="sub">كل تقديم وقرار وتعديل وإيقاف باسم من نفّذه ووقته. لا يُعدَّل ولا يُحذف.</p>${S.log.length ? `<div class="tw"><table class="sv-t"><thead><tr><th>الوقت</th><th>العملية</th><th>المنفّذ</th><th class="n">المتدرب</th><th class="n">الشعبة</th><th>السابق</th><th>الجديد</th><th>التفاصيل</th></tr></thead><tbody>${S.log.map((x) => { const a = String(x.act).replace(/^(svc|dreq)-/, ''); return `<tr><td data-l="الوقت">${at(x.at)}</td><td class="nm"><b>${esc(ACTN[a] || a)}</b></td><td data-l="المنفّذ">${esc(x.by_name || '')}</td><td class="n" data-l="المتدرب">${esc(x.trainee_id || '—')}</td><td class="n" data-l="الشعبة">${esc(x.crn || '—')}</td><td data-l="السابق">${esc(a === 'cfg' ? '' : x.old_val || '—')}</td><td data-l="الجديد">${esc(a === 'cfg' ? '' : (ST[x.new_val] || [x.new_val || '—'])[0])}</td><td data-l="التفاصيل">${esc(x.det || '')}</td></tr>`; }).join('')}</tbody></table></div>` : '<div class="gemp"><b>لا عمليات بعد</b></div>'}</section>`;
@@ -11493,29 +11549,40 @@ if (document.getElementById('shell')) (() => {
     const st = (() => { try { const sec = A.m.secBy[r.crn], row = sec.rows.find((x) => x.id === r.tid), s = H.stat(A.m, sec, row), [w, d] = H.limits(A.m, sec); return { s, w, d }; } catch (e) { return null; } })(), L = rowsS().filter((x) => x.tid === r.tid && x.id !== r.id), same = L.filter((x) => x.crn === r.crn);
     return `<dl class="sv-dl">${st ? `<dt>الغياب في الشعبة الآن</dt><dd>${st.s.absent} من حد الحرمان ${st.d} (${(st.s.rate * 100).toFixed(1)}%)</dd><dt>الحضور والتأخير</dt><dd>${st.s.pres} حضور، ${st.s.late} تأخير، ${st.s.exc} استئذان</dd>` : ''}${r.kind === 'abs' ? `<dt>حالة اللقاء في الكشف الآن</dt><dd>${esc(codeT(nowCode(r, r.date)))}</dd>` : ''}${r.kind === 'grade' ? `<dt>الدرجة المحفوظة الآن</dt><dd>${num(gNow2(r))} من ${num(r.max)}</dd>` : ''}<dt>طلبات أخرى له</dt><dd>${L.length ? `${L.length}${same.length ? `، منها ${same.length} في هذه الشعبة` : ''}` : 'لا يوجد'}</dd></dl><div class="row"><button class="btn s" data-act="sv-att" data-crn="${esc(r.crn)}" data-id="${esc(r.tid)}">سجل حضور المتدرب</button><button class="btn s" data-act="sv-gr" data-crn="${esc(r.crn)}" data-id="${esc(r.tid)}">سجل درجاته</button></div>`;
   }
+  const fixes = (r) => (r.corrections || []).map((c) => `<div class="gnote"><b>صُحّح القرار</b>، ${esc(c.byName)}، ${at(c.at)}. كان: ${c.from.dec === 'accept' ? 'موافقة' : 'رفض'}${c.from.text ? ` (${esc(c.from.text)})` : ''}.<br>سبب التصحيح: ${nl(c.why)}${c.note ? `<br>${esc(c.note)}.` : ''}</div>`).join('');
   function openR() {
     const r = getR(S.cur); if (!r) { toast('الطلب غير متاح.'); return; } const k = r.kind, pend = PEND.includes(r.status), me = act(r.crn), log = (r.log || []).slice();
     const info = `<dl class="sv-dl"><dt>${k === 'grade' ? 'نوع الاعتراض' : 'السبب'}</dt><dd>${esc(r.reason)}</dd>${r.detail ? `<dt>الشرح</dt><dd>${nl(r.detail)}</dd>` : ''}${r.again ? `<dt>مبرر إعادة النظر</dt><dd>${nl(r.again)} <small>(بعد ${esc(r.prev)})</small></dd>` : ''}${k === 'abs' ? `<dt>الغياب المعترَض عليه</dt><dd>${esc(r.day || '')} <b class="n">${esc(r.date)}</b>، ${esc(r.week || '')}، مسجل «${esc(codeT(r.code))}»</dd>` : ''}${k === 'grade' ? `<dt>الاختبار أو الواجب</dt><dd>${esc(r.title)}${r.part ? `، ${esc(r.part)}` : ''}</dd><dt>الدرجة عند التقديم</dt><dd>${r.cur === null || r.cur === undefined ? 'لم تُرصد' : num(r.cur)} من ${num(r.max)}</dd><dt>تاريخ الرصد</dt><dd>${r.gradeAt ? at(r.gradeAt) : 'غير مسجل'}</dd>` : ''}${k === 'leave' ? `<dt>نوع الطلب</dt><dd>${r.count === 1 ? 'لقاء واحد' : `عدة لقاءات (${r.count})، من ${esc(r.from)} إلى ${esc(r.to)}`}</dd>` : ''}<dt>قُدّم</dt><dd>${at(r.at)}</dd></dl>`;
-    const D = r.decision, acts = me ? (pend ? `<button class="btn p" data-act="sv-sub" data-k="accept">${k === 'leave' ? 'الموافقة على كل اللقاءات أو بعضها' : 'قبول الاعتراض'}</button><button class="btn" data-act="sv-sub" data-k="docs">${k === 'leave' ? 'طلب استكمال البيانات' : 'طلب مستندات إضافية'}</button>${k === 'leave' ? '' : '<button class="btn" data-act="sv-sub" data-k="check">مراجعة السجل</button>'}<button class="btn bad" data-act="sv-sub" data-k="reject">رفض الطلب</button>` : `${D && D.dec === 'accept' && !r.apply && r.status !== 'closed' ? `<button class="btn p" data-act="sv-sub" data-k="apply">${k === 'leave' ? 'تسجيل الاستئذان في الكشف' : k === 'abs' ? 'تصحيح سجل الحضور' : 'تعديل الدرجة'}</button>` : ''}${['accepted', 'rejected'].includes(r.status) ? '<button class="btn" data-act="sv-close">إغلاق الطلب</button>' : ''}`) : '';
+    const D = r.decision, acts = me ? (pend ? `<button class="btn p" data-act="sv-sub" data-k="accept">${k === 'leave' ? 'الموافقة على كل اللقاءات أو بعضها' : 'قبول الاعتراض'}</button><button class="btn" data-act="sv-sub" data-k="docs">${k === 'leave' ? 'طلب استكمال البيانات' : 'طلب مستندات إضافية'}</button>${k === 'leave' ? '' : '<button class="btn" data-act="sv-sub" data-k="check">مراجعة السجل</button>'}<button class="btn bad" data-act="sv-sub" data-k="reject">رفض الطلب</button>` : `${D && D.dec === 'accept' && !r.apply && r.status !== 'closed' ? `<button class="btn p" data-act="sv-sub" data-k="apply">${k === 'leave' ? 'تسجيل الاستئذان في الكشف' : k === 'abs' ? 'تصحيح سجل الحضور' : 'تعديل الدرجة'}</button>` : ''}${['accepted', 'rejected'].includes(r.status) ? '<button class="btn" data-act="sv-close">إغلاق الطلب</button>' : ''}${D ? '<button class="btn" data-act="sv-sub" data-k="fix">تصحيح القرار</button>' : ''}`) : '';
     modal(`<div class="sv-m"><div class="row between"><div><h2 style="border:0;padding:0;margin:0">${KD[k][0]} <span dir="ltr" class="n">${esc(r.id)}</span></h2><div class="sub">${esc(r.name)}، <span class="n">${esc(r.tid)}</span>، ${esc(r.course)}، الشعبة ${esc(r.crn)}، المدرب: ${esc(r.trainerName || '')}</div></div>${chip(r)}</div>
       ${!me && pend ? `<div class="gnote info">${W ? 'القرار في هذا الطلب لمدرب المقرر وحده.' : 'القرار من الرابط الرسمي للمنصة.'}</div>` : ''}
       <div class="sv-g2"><section><h3>بيانات الطلب</h3>${info}${k === 'leave' && S.sub !== 'accept' ? itemsHtml(r) : ''}<h3>المرفقات</h3><div id="svFiles" data-id="${esc(r.id)}">${filesOf(r.id)}</div></section><section><h3>من سجل المتدرب</h3>${ctx(r)}</section></div>
       ${r.docsReq ? `<div class="gnote ${r.status === 'docs' ? 'warn' : 'info'}"><b>طلب الاستكمال</b> ${at(r.docsReq.at)}: ${nl(r.docsReq.text || '')}${r.docsReq.doneAt ? `<br>استكمل المتدرب ${at(r.docsReq.doneAt)}${r.docsReq.note ? ': ' + nl(r.docsReq.note) : ''}` : ''}</div>` : ''}
       ${D ? `<div class="gnote ${D.dec === 'reject' ? 'bad' : 'ok'}"><b>${D.dec === 'reject' ? 'رُفض الطلب' : D.part ? 'موافقة على بعض اللقاءات' : 'تمت الموافقة'}</b>، ${esc(D.byName)}، ${at(D.at)}${D.text ? `<br>${nl(D.text)}` : ''}</div>` : ''}
       ${r.apply ? `<div class="gnote ok"><b>${k === 'grade' ? 'عُدّلت الدرجة' : 'عُدّل الكشف'}</b>، ${esc(r.apply.byName)}، ${at(r.apply.at)}<br>${k === 'grade' ? `من ${num(r.apply.old)} إلى ${num(r.apply.new)}` : r.apply.changes.map((c) => `<span class="n">${esc(c.d)}</span>: من «${esc(codeT(c.old))}» إلى «${esc(codeT(c.new))}»`).join('، ')}${r.apply.why ? `. السبب: ${nl(r.apply.why)}` : ''}</div>` : D && D.dec === 'accept' && me ? `<div class="gnote warn">الموافقة مسجلة، و${k === 'grade' ? 'الدرجة' : 'الكشف'} لم يتغير بعد.</div>` : ''}
-      ${notesHtml(r)}<div id="svSub">${S.sub ? subForm(r) : ''}</div><details><summary>السجل الزمني (${log.length})</summary>${timeline(r)}</details><div class="row sv-acts">${S.sub ? '' : acts}<button class="btn" data-act="modal-close">إغلاق النافذة</button></div></div>`);
+      ${fixes(r)}${notesHtml(r)}<div id="svSub">${S.sub ? subForm(r) : ''}</div><details><summary>السجل الزمني (${log.length})</summary>${timeline(r)}</details><div class="row sv-acts">${S.sub ? '' : acts}<button class="btn" data-act="modal-close">إغلاق النافذة</button></div></div>`);
     const b = document.querySelector('#modal .box'); if (b) b.classList.add('wide');
   }
+  const decList = (r, keep) => `<ul class="sv-dc">${r.items.map((i) => { const c = nowCode(r, i.d); return `<li><span>${esc(i.day || '')} <b class="n">${esc(i.d)}</b>${c ? ` <small>مسجل: ${esc(codeT(c))}</small>` : ''}</span><span class="sv-sw" role="radiogroup" aria-label="قرار ${esc(i.d)}"><label><input type="radio" name="i-${esc(i.d)}" value="ok" ${keep && i.dec === 'no' ? '' : 'checked'}><span>موافقة</span></label><label><input type="radio" name="i-${esc(i.d)}" value="no" ${keep && i.dec === 'no' ? 'checked' : ''}><span>رفض</span></label></span></li>`; }).join('')}</ul>`;
+  const apBox = (r, lk, t) => `<label class="ck"><input type="checkbox" id="svAp" ${lk ? 'disabled' : 'checked'}><span>${t}${lk ? '. <b>غير متاح: تحضير الفصل مغلق</b>، ويُسجَّل القرار وحده' : ''}</span></label>`;
   function subForm(r) {
     const k = r.kind, s = S.sub, end = (t, bad) => `<div class="err" id="svE" role="alert" hidden></div><div class="row"><button class="btn ${bad ? 'bad' : 'p'}" data-act="sv-do">${t}</button><button class="btn" data-act="sv-sub" data-k="">رجوع</button></div>`;
     const fx = k === 'abs' ? `<fieldset class="sv-fs"><legend>الحالة الصحيحة للقاء ${esc(r.date)}</legend><label class="ck"><input type="radio" name="svC" value="ح" checked><span>حاضر</span></label><label class="ck"><input type="radio" name="svC" value="س"><span>مستأذن</span></label><label class="ck"><input type="radio" name="svC" value="م"><span>متأخر، بالدقائق <input type="number" id="svLm" min="1" max="200" value="10"></span></label></fieldset>` : k === 'grade' ? `<label>الدرجة الجديدة من ${num(r.max)}<input type="text" inputmode="decimal" id="svV" dir="ltr"></label><p class="sub">الدرجة المحفوظة الآن ${num(gNow2(r))}. تُحفظ القديمة والجديدة والسبب في الطلب وسجل الدرجات.</p>` : '';
     const why = k === 'leave' ? '' : `<label>سبب التعديل${k === 'grade' ? ' (إلزامي)' : ''}<textarea id="svY" rows="2" maxlength="500"></textarea></label>`;
+    const lk = k !== 'grade' && attLockWhy(r.crn);
+    if (s === 'fix') {
+      const back = r.decision.dec === 'accept', wy = '<label>سبب التصحيح (إلزامي، ويُحفظ في السجل)<textarea id="svW2" rows="2" maxlength="500"></textarea></label>', eff = r.apply ? `<p class="sub">${k === 'grade' ? 'تعود الدرجة إلى ما قبل القرار إن لم تُعدَّل بعده.' : lk ? 'التحضير مغلق، فلا يمكن إعادة الكشف إلى ما قبل القرار. يفتح مسؤول المنصة الشعبة أولاً.' : 'يعود الكشف إلى ما قبل القرار إن لم يُعدَّل بعده.'}</p>` : '';
+      const head = `<b>تصحيح القرار</b><p>القرار الحالي: ${back ? (r.decision.part ? 'موافقة على بعض اللقاءات' : 'موافقة') : 'رفض'}. يبقى في سجل الطلب، ويصل المتدرب إشعار بالقرار الجديد.</p>${eff}${wy}`;
+      if (k === 'leave') return `<div class="gnote warn stack">${head}${decList(r, true)}<label>توضيح للمتدرب (إلزامي عند الرفض)<textarea id="svX" rows="2" maxlength="1000"></textarea></label>${apBox(r, lk, 'تسجيل اللقاءات الموافق عليها «مستأذن» في الكشف الآن')}${end('اعتماد التصحيح')}</div>`;
+      return back ? `<div class="gnote warn stack">${head}<p><b>القرار الجديد: رفض.</b></p><label>سبب الرفض (إلزامي، ويظهر للمتدرب)<textarea id="svX" rows="2" maxlength="1000"></textarea></label>${end('اعتماد التصحيح')}</div>`
+        : `<div class="gnote warn stack">${head}<p><b>القرار الجديد: قبول الاعتراض.</b></p><label>توضيح للمتدرب (اختياري)<textarea id="svX" rows="2" maxlength="1000"></textarea></label>${apBox(r, lk, k === 'abs' ? 'تصحيح سجل الحضور الآن' : 'تعديل الدرجة الآن')}<div id="svFx" ${lk ? 'hidden' : ''}>${fx}</div>${end('اعتماد التصحيح')}</div>`;
+    }
     if (s === 'reject') return `<div class="gnote bad stack"><b>رفض الطلب</b><label>سبب الرفض (إلزامي، ويظهر للمتدرب)<textarea id="svX" rows="3" maxlength="1000"></textarea></label>${end('تأكيد الرفض', true)}</div>`;
     if (s === 'docs') return `<div class="gnote warn stack"><b>طلب استكمال</b><label>المطلوب من المتدرب (إلزامي)<textarea id="svX" rows="3" maxlength="1000"></textarea></label>${end('إرسال إلى المتدرب')}</div>`;
     if (s === 'check') return `<div class="gnote info stack"><b>مراجعة السجل</b><p>يبقى الطلب قيد المراجعة، ويُشعَر المتدرب بأنك تراجع السجل والأدلة.</p><label>توضيح (اختياري، يظهر للمتدرب)<textarea id="svX" rows="2" maxlength="500"></textarea></label>${end('تسجيل المراجعة')}</div>`;
     if (s === 'apply') return `<div class="gnote ok stack"><b>${k === 'leave' ? 'تسجيل الاستئذان في الكشف' : k === 'abs' ? 'تصحيح سجل الحضور' : 'تعديل الدرجة'}</b>${k === 'leave' ? '<p>تُسجَّل اللقاءات الموافق عليها «مستأذن» ما لم تكن مسجلة بحضور أو تأخير.</p>' : fx + why}${end('تنفيذ')}</div>`;
-    if (k === 'leave') return `<div class="gnote ok stack"><b>القرار في كل لقاء</b><ul class="sv-dc">${r.items.map((i) => { const c = nowCode(r, i.d); return `<li><span>${esc(i.day || '')} <b class="n">${esc(i.d)}</b>${c ? ` <small>مسجل: ${esc(codeT(c))}</small>` : ''}</span><span class="sv-sw" role="radiogroup" aria-label="قرار ${esc(i.d)}"><label><input type="radio" name="i-${esc(i.d)}" value="ok" checked><span>موافقة</span></label><label><input type="radio" name="i-${esc(i.d)}" value="no"><span>رفض</span></label></span></li>`; }).join('')}</ul><label>توضيح للمتدرب (إلزامي عند رفض بعض اللقاءات)<textarea id="svX" rows="2" maxlength="1000"></textarea></label><label class="ck"><input type="checkbox" id="svAp" checked><span>تسجيل اللقاءات الموافق عليها «مستأذن» في الكشف الآن. لا تُحتسب حضوراً ولا غياباً، ولا يُمس ما سُجّل فيه حضور.</span></label>${end('اعتماد القرار')}</div>`;
-    return `<div class="gnote ok stack"><b>قبول الاعتراض</b><label>توضيح للمتدرب (اختياري)<textarea id="svX" rows="2" maxlength="1000"></textarea></label><label class="ck"><input type="checkbox" id="svAp" checked><span>${k === 'abs' ? 'تصحيح سجل الحضور الآن' : 'تعديل الدرجة الآن'}</span></label><div id="svFx">${fx}${why}</div>${end('اعتماد القبول')}</div>`;
+    if (k === 'leave') return `<div class="gnote ok stack"><b>القرار في كل لقاء</b>${decList(r)}<label>توضيح للمتدرب (إلزامي عند رفض بعض اللقاءات)<textarea id="svX" rows="2" maxlength="1000"></textarea></label>${apBox(r, lk, 'تسجيل اللقاءات الموافق عليها «مستأذن» في الكشف الآن. لا تُحتسب حضوراً ولا غياباً، ولا يُمس ما سُجّل فيه حضور')}${end('اعتماد القرار')}</div>`;
+    return `<div class="gnote ok stack"><b>قبول الاعتراض</b><label>توضيح للمتدرب (اختياري)<textarea id="svX" rows="2" maxlength="1000"></textarea></label>${apBox(r, lk, k === 'abs' ? 'تصحيح سجل الحضور الآن' : 'تعديل الدرجة الآن')}<div id="svFx" ${lk ? 'hidden' : ''}>${fx}${why}</div>${end('اعتماد القبول')}</div>`;
   }
   ACT['sv-sub'] = (e) => { S.sub = e.dataset.k; openR(); const b = document.getElementById('svSub'); if (S.sub && b) { b.scrollIntoView({ block: 'nearest' }); const i = b.querySelector('textarea,input'); if (i) i.focus({ preventScroll: true }); } };
   document.addEventListener('change', (ev) => { if (ev.target && ev.target.id === 'svAp') { const f = document.getElementById('svFx'); if (f) f.hidden = !ev.target.checked; } });
@@ -11523,6 +11590,14 @@ if (document.getElementById('shell')) (() => {
   ACT['sv-do'] = async (b) => {
     const r = getR(S.cur), s = S.sub, e = document.getElementById('svE'), fail = (t) => { e.hidden = false; e.textContent = t; b.disabled = false; }, tx = ((document.getElementById('svX') || {}).value || '').trim(); b.disabled = true;
     if (['reject', 'docs'].includes(s) && tx.length < 3) return fail(s === 'reject' ? 'اكتب سبب الرفض.' : 'اكتب المطلوب من المتدرب.'); const ap = (document.getElementById('svAp') || {}).checked;
+    if (s === 'fix') {
+      const w2 = document.getElementById('svW2').value.trim(), p = { why: w2, text: tx }; if (w2.length < 3) return fail('اكتب سبب التصحيح.');
+      if (r.kind === 'leave') { p.items = Object.fromEntries(r.items.map((i) => [i.d, (document.querySelector(`[name="i-${i.d}"]:checked`) || {}).value])); p.dec = Object.values(p.items).includes('ok') ? 'accept' : 'reject'; if (Object.values(p.items).includes('no') && tx.length < 3) return fail('اكتب سبب الرفض، ويظهر للمتدرب.'); }
+      else { p.dec = r.decision.dec === 'accept' ? 'reject' : 'accept'; if (p.dec === 'reject' && tx.length < 3) return fail('اكتب سبب الرفض، ويظهر للمتدرب.'); }
+      if (p.dec === 'accept' && ap) { p.apply = Object.assign(effect(r), { why: w2 }); if (r.kind === 'grade' && (p.apply.value === '' || isNaN(+p.apply.value) || +p.apply.value < 0 || +p.apply.value > r.max)) return fail(`اكتب درجة بين 0 و${num(r.max)}.`); }
+      try { const d = await RPC('svc_correct', { p_id: r.id, p }); A.raw.sreq[r.id] = d; S.sub = ''; S.log = null; if (W.bump) ['sreq', 'marks', 'notes', 'meta', 'gmarks'].forEach((c) => W.bump(c)); toast('صُحّح القرار، وأُشعر المتدرب، والقرار الأول محفوظ في السجل.'); render(true); openR(); } catch (x) { fail(errMsg(x, 'تعذر الحفظ. لم يتغير شيء.')); }
+      return;
+    }
     if (r.kind === 'grade' && (s === 'apply' || (s === 'accept' && ap))) { const x = effect(r); if (x.value === '' || isNaN(+x.value) || +x.value < 0 || +x.value > r.max) return fail(`اكتب درجة بين 0 و${num(r.max)}.`); if (x.why.length < 3) return fail('اكتب سبب تعديل الدرجة.'); }
     try {
       let d; if (s === 'apply') d = await RPC('svc_apply', { p_id: r.id, p: effect(r) });
@@ -12862,7 +12937,7 @@ if (document.getElementById('shell')) (() => {
   const trainerOf = (crn) => { const o = secOwner(crn); return o ? A.raw.accounts[o].name : 'بلا مدرب'; };
   const dayTxt = (r) => `${r.c.day} ${r.d}هـ`;
   const bar = (r) => { const v = r.n ? Math.round(((r.n - r.miss) / r.n) * 100) : 0; return `<div class="at-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${v}" aria-label="نسبة اكتمال التحضير"><i class="${ST[r.k][1]}" style="width:${v}%"></i></div><small class="at-bt">اكتمل ${v}% (${r.n - r.miss} من ${r.n})</small>`; };
-  const can1 = (r) => mine(r) && live() && !PAST();
+  const can1 = (r) => mine(r) && live() && !PAST() && !attLockWhy(r.crn);
   function card(r, mix) {
     const kv = (a, b) => `<div><dt>${a}</dt><dd>${b}</dd></div>`, b = `data-crn="${esc(r.crn)}" data-d="${esc(r.d)}"`;
     return `<article class="at-card ${ST[r.k][1]}"><header><b>${r.k === 'none' ? 'لم يُسجَّل أي تحضير' : 'التحضير غير مكتمل'}</b>${chip(r.k)}</header>
@@ -12952,7 +13027,7 @@ if (document.getElementById('shell')) (() => {
     ${ed && (r.miss || F.over) ? `<section class="panel at-bulk"><h2>${part ? 'تحضير المتبقين' : 'تحضير الجميع'}</h2><p>${F.over ? `يشمل الحالات المسجلة أيضاً: <b>${trn(N)}</b>. ستظهر لك الحالات التي ستتغير قبل الحفظ.` : `يُطبَّق على غير المحضرين فقط: <b>${trn(N)}</b>. الحالات المسجلة لا تتغير.`}</p>
       <div class="at-big"><button class="btn at-h" data-act="at-all" data-c="ح" ${busy || !N ? 'disabled' : ''}>${part && !F.over ? 'تحضير المتبقين حاضر' : 'تحضير الجميع حاضر'}<small>${N}</small></button><button class="btn at-a" data-act="at-all" data-c="غ" ${busy || !N ? 'disabled' : ''}>${part && !F.over ? 'تسجيل المتبقين غائب' : 'تسجيل الجميع غائب'}<small>${N}</small></button><button class="btn" data-act="at-man">تحديد الحالات يدوياً</button></div>
       ${r.n - r.miss ? `<label class="at-ov"><input type="checkbox" data-change="at-over" ${F.over ? 'checked' : ''} ${why ? 'disabled' : ''}> تعديل الحالات المسجلة أيضاً${why ? `<small>${esc(why)}</small>` : '<small>اتركه دون اختيار ليبقى المسجل كما هو</small>'}</label>` : ''}</section>` : ''}
-    ${!ed ? `<div class="gnote info">${esc(r.k === 'off' ? `لا تدريب في هذا اليوم${r.c.event ? ': ' + r.c.event : ''}.` : PAST() ? 'تستعرض فصلاً سابقاً للقراءة فقط.' : !mine(r) ? notMine(r.crn) : !live() ? 'الاستكمال من الرابط الرسمي، أو من نسخة Claude بحساب صاحب المنصة.' : 'لم يحن هذا اليوم بعد.')}</div>` : ''}
+    ${!ed ? `<div class="gnote info">${esc(r.k === 'off' ? `لا تدريب في هذا اليوم${r.c.event ? ': ' + r.c.event : ''}.` : PAST() ? 'تستعرض فصلاً سابقاً للقراءة فقط.' : !mine(r) ? notMine(r.crn) : attLockWhy(r.crn) ? attLockWhy(r.crn) + '.' : !live() ? 'الاستكمال من الرابط الرسمي، أو من نسخة Claude بحساب صاحب المنصة.' : 'لم يحن هذا اليوم بعد.')}</div>` : ''}
     <section class="panel" id="atList"><div class="row between at-lh"><div class="tabs"><button class="tab ${F.all ? '' : 'on'}" data-act="at-show" data-v="0">غير المحضرين (${r.miss})</button><button class="tab ${F.all ? 'on' : ''}" data-act="at-show" data-v="1">الكل (${r.n})</button></div><input type="search" id="atQ" data-at-q placeholder="بحث بالاسم أو الرقم التدريبي" aria-label="بحث عن متدرب بالاسم أو الرقم التدريبي" value="${esc(F.q)}"></div>
       ${ed ? `<div class="at-selb ${sel.length ? 'on' : ''}"><label><input type="checkbox" data-change="at-selall" ${show.some((x) => !x.c) && show.filter((x) => !x.c).every((x) => F.sel.has(x.id)) ? 'checked' : ''} ${show.some((x) => !x.c) ? '' : 'disabled'}> تحديد كل غير المحضرين المعروضين</label>${sel.length ? `<span><b>المحددون: ${sel.length}</b><button class="btn s at-h" data-act="at-sel" data-c="ح" ${busy ? 'disabled' : ''}>تحضيرهم حاضر</button><button class="btn s at-a" data-act="at-sel" data-c="غ" ${busy ? 'disabled' : ''}>تسجيلهم غائبين</button></span>` : ''}</div>` : ''}
       ${show.length ? `<div class="at-l" role="table" aria-label="المتدربون"><div class="at-lr h" role="row"><span></span><span role="columnheader">اسم المتدرب</span><span role="columnheader">الرقم التدريبي</span><span role="columnheader">حالة التحضير</span><span role="columnheader">الإجراء</span></div>${show.map((x) => `<div class="at-lr" role="row"><span>${ed && !x.c ? `<input type="checkbox" data-change="at-pick" data-id="${esc(x.id)}" ${F.sel.has(x.id) ? 'checked' : ''} aria-label="تحديد ${esc(x.name)}">` : ''}</span><b role="cell">${esc(x.name)}</b><span role="cell" class="at-id">${esc(x.id)}</span><span role="cell">${st(x)}</span><span role="cell" class="at-ac">${acts(x)}</span></div>`).join('')}</div>` : `<p class="sub">${F.q ? 'لا نتيجة لهذا البحث.' : r.miss ? '' : 'سُجلت حالة كل المتدربين.'}</p>`}</section>`;
@@ -13049,7 +13124,7 @@ if (document.getElementById('shell')) (() => {
   const inbox0 = hInbox;
   hInbox = function () {
     const out = inbox0.apply(this, arguments);
-    try { if (A.m && !PAST()) { const t = today(), L = open(rows()).filter((r) => r.c.serial < t && mayEdit(r.crn)), n = L.filter((r) => r.k === 'none').length, p = L.length - n;
+    try { if (A.m && !PAST()) { const t = today(), L = open(rows()).filter((r) => r.c.serial < t && mayEdit(r.crn) && !attLockWhy(r.crn)), n = L.filter((r) => r.k === 'none').length, p = L.length - n;
       if (n) out.unshift({ p: 1, kind: 'تحضير', text: n === 1 ? 'محاضرة سابقة لم يُسجَّل تحضيرها' : `${cnt(n, '', 'محاضرتان سابقتان', 'محاضرات سابقة', 'محاضرة سابقة')} لم يُسجَّل تحضيرها`, view: 'attdue' });
       if (p) out.push({ p: 2, kind: 'تحضير', text: p === 1 ? 'محاضرة سابقة ينقصها تحضير بعض المتدربين' : `${cnt(p, '', 'محاضرتان سابقتان', 'محاضرات سابقة', 'محاضرة سابقة')} ينقصها تحضير بعض المتدربين`, view: 'attdue' }); } } catch (e) { /* لا يمنع بقية الإشعارات */ }
     return out;
@@ -13072,6 +13147,79 @@ if (document.getElementById('shell')) (() => {
     return r;
   };
   window.HAADER_ATT = { rows, open, info, F, save };
+})();
+
+/* ====================================================================
+   منصة حاضر — إغلاق تحضير الفصل وإعادة فتحه
+   المنع في الخادم (supabase/42_attlock.sql)، وهنا العرض: رسالة واضحة بدل أزرار لا تعمل،
+   ولوحة مسؤول المنصة: إغلاق الآن أو في وقت محدد، وإعادة فتح شعبة أو الكل بسبب يُحفظ في السجل.
+   ==================================================================== */
+if (document.getElementById('shell') && window.HAADER_WEB) (() => {
+  const W = window.HAADER_WEB, K = { s: null, at: 0, busy: false, err: '' };
+  const RPC = (f, a) => W.rpc(f, a || {}), errT = (e, d) => (e && /[\u0600-\u06FF]/.test(e.message || '') ? e.message : d);
+  const TM = (iso) => new Date(iso).toLocaleString('ar-SA-u-nu-latn-ca-gregory', { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Riyadh' });
+  const on = () => !!(K.s && K.s.at && !W.termView && Date.now() >= new Date(K.s.at).getTime());
+  const locked = (crn) => on() && !K.s.open.includes(String(crn));
+  const WHY = 'أُغلق تحضير الفصل. السجلات للاطلاع، ويعيد مسؤول المنصة الفتح عند الحاجة';
+  window.HAADER_ATTLOCK = { why: (crn) => (locked(crn) ? WHY : ''), locked, on, state: () => K.s, load: () => load(true) };
+
+  async function load(force) {
+    if (K.busy || !A.me || !A.fresh || W.termView || (!force && K.at && Date.now() - K.at < 180000)) return;
+    K.busy = true; const was = JSON.stringify([K.s && K.s.at, K.s && K.s.open, K.s && K.s.log]);
+    try { K.s = await RPC('att_lock_state'); K.err = ''; } catch (e) { K.err = errT(e, 'تعذر تحميل حالة إغلاق التحضير.'); }
+    K.busy = false; K.at = Date.now();
+    const f = document.activeElement, typing = f && /^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName);
+    if (JSON.stringify([K.s && K.s.at, K.s && K.s.open, K.s && K.s.log]) !== was && (force || (!typing && !document.getElementById('modal')))) render(true);
+  }
+
+  /* ---------- العرض ---------- */
+  const secs = () => (A.m ? A.m.sections.map((s) => s.crn) : []);
+  function banner() {
+    const s = K.s; if (!s || !s.at || W.termView) return '';
+    if (!on()) return `<div class="gnote warn" id="alBar"><b>يُغلق تحضير الفصل ${esc(TM(s.at))}.</b> أكمل ما ينقص من التحضير قبل هذا الموعد.</div>`;
+    const op = secs().filter((c) => s.open.includes(c));
+    return `<div class="gnote info" id="alBar"><b>أُغلق تحضير الفصل منذ ${esc(TM(s.at))}.</b> السجلات محفوظة للاطلاع والتقارير، وتوقف رفع التحضير والحرمان إلى رايات.${op.length ? ` مفتوحة استثناءً: <span class="n">${op.map(esc).join('، ')}</span>.` : ''}</div>`;
+  }
+  const ACTN = { close: 'إغلاق', open: 'إعادة فتح الكل', open_sec: 'فتح شعبة', close_sec: 'إغلاق شعبة' };
+  function adminBox() {
+    if (!isAdmin() || W.termView || !K.s) return '';
+    const s = K.s, L = secs();
+    const row = (c) => { const x = A.m.secBy[c], op = !locked(c); return `<tr><td>${esc(x.course)}</td><td class="n">${esc(c)}</td><td><span class="chip ${op ? 'warn' : 'ok'}">${op ? 'مفتوحة' : 'مغلقة'}</span></td><td><button class="btn s" data-act="al-sec" data-crn="${esc(c)}" data-k="${op ? 'close_sec' : 'open_sec'}">${op ? 'إغلاق الشعبة' : 'فتح الشعبة'}</button></td></tr>`; };
+    return `<details class="panel" id="alBox"><summary><b>إغلاق التحضير وإعادة الفتح</b> <span class="chip ${on() ? 'ok' : s.at ? 'warn' : ''}">${on() ? 'مغلق' : s.at ? 'مجدول' : 'مفتوح'}</span></summary>
+      <p class="sub">الإغلاق يمنع إضافة حالات الحضور وتعديلها وإنشاء رموز QR في الفصل الحالي، ولا يغيّر أي سجل. ويتوقف معه رفع التحضير إلى رايات. لا يشمل الدرجات، ويبدأ الفصل القادم مفتوحاً.</p>
+      <div class="row">${s.at ? '<button class="btn" data-act="al-open">إعادة فتح التحضير لكل الشعب</button>' : ''}${on() ? '' : `<button class="btn p" data-act="al-close">${s.at ? 'تغيير موعد الإغلاق' : 'إغلاق التحضير'}</button>`}</div>
+      ${on() && L.length ? `<div class="tw"><table><thead><tr><th>المقرر</th><th class="n">الشعبة</th><th>التحضير</th><th>الإجراء</th></tr></thead><tbody>${L.map(row).join('')}</tbody></table></div>` : ''}
+      ${(s.log || []).length ? `<h3>سجل الإغلاق والفتح</h3><div class="tw"><table><thead><tr><th>الوقت</th><th>العملية</th><th>المنفّذ</th><th>السبب</th></tr></thead><tbody>${s.log.map((x) => `<tr><td>${esc(TM(x.at))}</td><td>${ACTN[x.act]}${x.crns && x.crns.length ? ` <span class="n">${x.crns.map(esc).join('، ')}</span>` : ''}${x.act === 'close' && x.lock_at && new Date(x.lock_at) - new Date(x.at) > 60000 ? ` <small>يبدأ ${esc(TM(x.lock_at))}</small>` : ''}</td><td>${esc(x.by_name || '')}</td><td>${esc(x.why || '')}</td></tr>`).join('')}</tbody></table></div>` : ''}</details>`;
+  }
+  const form = (t, body, act, btn, data) => modal(`<h2>${t}</h2><div class="stack">${body}<label>السبب (إلزامي، ويُحفظ في السجل)<input type="text" id="alW" maxlength="300"></label><div class="err" id="alE" role="alert" hidden></div><div class="row"><button class="btn p" data-act="${act}" ${data || ''}>${btn}</button><button class="btn" data-act="modal-close">إلغاء</button></div></div>`);
+  ACT['al-close'] = () => { const due = K.s.due || 0; form('إغلاق تحضير الفصل', `<p>يتوقف تسجيل الحضور وتعديله في كل الشعب، ولا يتغير أي سجل.</p>${due ? `<div class="gnote warn">ما زالت ${due} من المحاضرات المنتهية ناقصة التحضير، وتبقى ناقصة كما هي بعد الإغلاق.</div>` : ''}<label>موعد الإغلاق بتوقيت الرياض (اتركه فارغاً للإغلاق الآن)<input type="datetime-local" id="alT"></label>`, 'al-do', 'تأكيد الإغلاق', 'data-k="close"'); };
+  ACT['al-open'] = () => form('إعادة فتح التحضير', '<p>يستطيع المدربون تسجيل الحضور وتعديله من جديد في كل شعبهم، حسب صلاحياتهم.</p>', 'al-do', 'إعادة الفتح', 'data-k="open"');
+  ACT['al-sec'] = (e) => { const { crn, k } = e.dataset; form(k === 'open_sec' ? `فتح تحضير الشعبة ${esc(crn)}` : `إغلاق تحضير الشعبة ${esc(crn)}`, `<p>${k === 'open_sec' ? 'تُفتح هذه الشعبة وحدها، وتبقى بقية الشعب مغلقة. أغلقها بعد الانتهاء.' : 'يتوقف تعديل الحضور في هذه الشعبة.'}</p>`, 'al-do', k === 'open_sec' ? 'فتح الشعبة' : 'إغلاق الشعبة', `data-k="${k}" data-crn="${esc(crn)}"`); };
+  ACT['al-do'] = async (b) => {
+    const w = $('#alW').value.trim(), e = $('#alE'), fail = (t) => { e.hidden = false; e.textContent = t; b.disabled = false; }, t = ($('#alT') || {}).value || '';
+    if (w.length < 3) return fail('اكتب السبب باختصار.');
+    b.disabled = true;
+    try {
+      K.s = await RPC('att_lock_set', { p: { act: b.dataset.k, why: w, at: t ? t + ':00+03:00' : '', crns: b.dataset.crn ? [b.dataset.crn] : [] } }); K.at = Date.now(); closeModal();
+      toast({ close: on() ? 'أُغلق التحضير.' : 'حُفظ موعد الإغلاق.', open: 'فُتح التحضير لكل الشعب.', open_sec: 'فُتحت الشعبة.', close_sec: 'أُغلقت الشعبة.' }[b.dataset.k]); render(true); const d = $('#alBox'); if (d) d.open = true;
+    } catch (x) { fail(errT(x, 'تعذر الحفظ. لم يتغير شيء.')); }
+  };
+
+  const base = render;
+  render = function () {
+    const box = document.getElementById('alBox'), open = box && box.open, r = base.apply(this, arguments);
+    try {
+      if (A.me && A.m) {
+        const head = document.querySelector('#main .head');
+        if (head && !document.getElementById('alBar') && ['roll', 'qr', 'attdue'].includes(A.view)) {
+          head.insertAdjacentHTML('afterend', banner() + (A.view === 'attdue' && !(window.HAADER_ATT && window.HAADER_ATT.F.fill) ? adminBox() : ''));
+          const d = document.getElementById('alBox'); if (d && open) d.open = true;
+        }
+        if (!document.hidden) load();
+      }
+    } catch (e) { /* العرض أولاً */ }
+    return r;
+  };
 })();
 
 /* ====================================================================
@@ -13641,6 +13789,7 @@ if (document.getElementById('shell') && window.HAADER_GE) (() => {
   function sum(L) { const n = {}; Object.keys(ST).forEach((k) => { n[k] = L.filter((x) => x.st === k).length; }); return n; }
 
   function view(F) {
+    const T0 = window.HAADER_CTL; if (T0 && T0.ryOff('gr')) return `<section class="panel"><h2>مزامنة الدرجات مع رايات</h2>${T0.ryNote('gr')}</section>`;
     const open = `<a class="btn" id="gyOpen" href="${RAYAT}" target="_blank" rel="noopener noreferrer">فتح سجل الدرجات في رايات</a>`;
     if (!F.u) return `<section class="panel"><h2>مزامنة الدرجات مع رايات</h2><p class="ge-hint">اختر المقرر ونوع الشعبة ورقمها من الأعلى لبدء المطابقة.</p><div class="row">${open}</div></section>`;
     const u = F.u, sec = u.sec, k0 = kOf(u), w = E.why(sec), mine = E.own(u.crn) && !E.PAST(); load(u.crn); if (mine) picker();

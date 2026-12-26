@@ -5,6 +5,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
 <style>
 [hidden]{display:none!important}
+.ry-a0 [data-act=to-sync],.ry-g0 :is([data-act=g-up],[data-act=g-up-go],[data-act=g-read],[data-act=g-pkg],[data-act=g-sched-ask],[data-act=gy-br],[data-act=gy-pick],[data-act=gy-paste]){display:none!important}
 .ro [data-act=msg-copy],.ro [data-act=msg-edit],.ro .rw,.ro [data-act=fill],.ro [data-act=fill-absent],.ro [data-act=cancel],.ro [data-act=to-sync],.ro [data-act=ex-del],.ro [data-act=cal-edit],.ro [data-act=change-pw]{display:none!important}
 /* دفتر تحضير رقمي: عمود تنقّل كحلي يميناً، ومساحة عمل بلون ورق مزرق، وحروف الرموز (ح غ م س) هي العنصر البصري الأساسي. */
 :root{
@@ -1110,7 +1111,7 @@ function badges() {
     if (A.m && A.m.sections.length) {
       if (a.dataset.v === 'roll') n = H.dashboard(A.m, today(), nowMin()).pending;
       if (a.dataset.v === 'alerts') { const al = alertRows(mineModel()); n = al.near.length + (isViewer() ? 0 : pendingMail(al.reached).length); }
-      if (a.dataset.v === 'sync') n = syncRows().reduce((t, r) => t + r.items.filter((x) => ['new', 'chg', 'bad'].includes(x.st)).length, 0);
+      if (a.dataset.v === 'sync') n = rayatShut() ? 0 : syncRows().reduce((t, r) => t + r.items.filter((x) => ['new', 'chg', 'bad'].includes(x.st)).length, 0);
     }
     if (NAV_BADGE[a.dataset.v]) { try { n = NAV_BADGE[a.dataset.v](); } catch (e) { n = 0; } }
     i.hidden = !n; i.textContent = n;
@@ -1152,7 +1153,10 @@ const shown = (c) => (c === 'أعيد من الحرمان' ? 'مُعاد' : c ||
 const catChip = (c) => (c === 2 ? '<span class="chip bad">حرمان</span>' : c === 1 ? '<span class="chip warn">إنذار</span>' : '');
 const nameCls = (x) => (x.excR ? 'nm-t' : x.withdrawn ? 'nm-x' : x.reinst ? 'nm-r' : x.cat === 2 || x.rate >= 0.2 ? 'nm-d' : x.rate > 0.15 ? 'nm-w' : '');
 const secLabel = (s) => `${s.kind === 'عملي' ? 'عملي' : s.course.startsWith('تطبيقات') ? 'تطبيقات' : 'نظري'} ${s.crn}`;
-const pastBtn = () => (!can('past') ? '' : A.pastOpen ? '<button class="btn s" data-act="past" data-v="0">إغلاق الأيام السابقة</button>' : '<button class="btn s" data-act="past" data-v="1">السماح بتعديل الأيام السابقة</button>');
+const attLockWhy = (crn) => (window.HAADER_ATTLOCK ? window.HAADER_ATTLOCK.why(crn) : '');
+/* رايات لا تسجل التحضير ولا الحرمان بعد إغلاق الفصل: الرفع يتوقف، والمقارنة تبقى */
+const rayatShut = () => !!((window.HAADER_ATTLOCK && window.HAADER_ATTLOCK.on()) || (window.HAADER_CTL && window.HAADER_CTL.ryOff('att')));
+const pastBtn = () => (!can('past') || attLockWhy(A.crn) ? '' : A.pastOpen ? '<button class="btn s" data-act="past" data-v="0">إغلاق الأيام السابقة</button>' : '<button class="btn s" data-act="past" data-v="1">السماح بتعديل الأيام السابقة</button>');
 /* ملكية الشعبة: لا يعمل في الشعبة إلا مدربها، ولا يُستثنى المسؤول. الشعبة دون مدرب يتولاها المسؤول إلى أن تُربط. */
 const secOwner = (crn) => { const s = A.raw.sections[crn]; return s && s.trainer && A.raw.accounts[s.trainer] ? s.trainer : ''; };
 /* A.readOnly: نسخة Claude للاطلاع (مرآة للرابط) — لا تعديل فيها، عدا صفحة «مزامنة رايات» لصاحب المنصة (A.wtOn) */
@@ -1162,6 +1166,7 @@ const mineModel = () => (isViewer() ? A.m : Object.assign({}, A.m, { sections: A
 const lockWhy = (sec, d, cur) => {
   if (isViewer()) return 'حساب للاطلاع فقط';
   if (!mayEdit(sec.crn)) return notMine(sec.crn);
+  if (attLockWhy(sec.crn)) return attLockWhy(sec.crn);
   const c = A.m.calBy[d];
   if (!c) return 'التاريخ خارج التقويم';
   if (H.HOLIDAY.has(cur) && cur !== 'إج') return 'خلية إجازة رسمية مقفلة';
@@ -1258,7 +1263,7 @@ function dayView(sec) {
   return `<section class="panel"><div class="row between"><div class="row"><label>التاريخ <select id="dateSel" data-change="date">${opts}</select></label>
     ${c ? `<span class="chip">${c.day} • ${gregText(c.serial)}م • ${esc(c.week)}</span>` : ''}${why ? `<span class="chip warn">🔒 ${esc(why)}</span>` : ''}</div>
     <div class="row"><span class="chip bad">غ ${tot.g}</span><span class="chip ok">ح ${tot.h}</span><span class="chip">نسبة الحضور ${pct(tot.rate)}</span>${st.emp && !st.noted ? `<span class="chip warn">لم يُحضَّر ${st.emp}</span>` : ''}</div></div>
-    <div class="row" style="margin-block:9px 4px"><button class="btn s p" data-act="fill" ${why ? 'disabled' : ''}>تحضير الباقين «ح»</button><button class="btn s" data-act="fill-absent" ${why ? 'disabled' : ''}>تغييب الباقين «غ»</button><button class="btn s" data-act="cancel" ${why ? 'disabled' : ''}>إلغاء المحاضرة «ملغ»</button>${mayEdit(sec.crn) ? `<button class="btn s" data-act="to-qr">التحضير بـQR</button>${pastBtn()}<button class="btn s" data-act="to-sync" data-crn="${sec.crn}" data-d="${d}">رفع هذه المحاضرة إلى رايات</button>` : ''}</div>
+    <div class="row" style="margin-block:9px 4px"><button class="btn s p" data-act="fill" ${why ? 'disabled' : ''}>تحضير الباقين «ح»</button><button class="btn s" data-act="fill-absent" ${why ? 'disabled' : ''}>تغييب الباقين «غ»</button><button class="btn s" data-act="cancel" ${why ? 'disabled' : ''}>إلغاء المحاضرة «ملغ»</button>${mayEdit(sec.crn) ? `<button class="btn s" data-act="to-qr">التحضير بـQR</button>${pastBtn()}${rayatShut() ? '' : `<button class="btn s" data-act="to-sync" data-crn="${sec.crn}" data-d="${d}">رفع هذه المحاضرة إلى رايات</button>`}` : ''}</div>
     <div class="day">${rows}</div></section>`;
 }
 function gridView(sec) {
@@ -1342,22 +1347,23 @@ function syncRows() {
   }) }));
 }
 VIEWS.sync = () => {
-  const rows = syncRows(), S = A.sync;
+  const rows = syncRows(), S = A.sync, shut = rayatShut(); if (shut) S.mode = 'pull';
   if (!S.sel) { S.sel = new Set(); rows.forEach((r) => r.items.forEach((x) => { if (['new', 'chg', 'bad'].includes(x.st)) S.sel.add(x.key); })); }
   const count = (k) => rows.reduce((t, r) => t + r.items.filter((x) => x.st === k).length, 0);
   const chips = rows.map((r) => `<tr><td style="white-space:nowrap"><b>${esc(secLabel(r.sec))}</b></td><td><div class="chipgrid">${r.items.filter((x) => x.st !== 'off').map((x) => `<button class="dchip s-${x.st} ${S.sel.has(x.key) ? 'sel' : ''}" data-act="sync-tog" data-k="${x.key}" title="${x.d}هـ — ${esc(x.why)}">${x.d.slice(0, 5)}</button>`).join('') || '<span class="sub">لا توجد محاضرات محضّرة</span>'}</div></td></tr>`).join('');
   const diffs = ((A.raw.meta.rayat && A.raw.meta.rayat.diffs) || []).map((f, i) => Object.assign({}, f, { at: i })).filter((f) => mayEdit(f.crn));
   return `<div class="head"><div><h1>مزامنة رايات</h1><div class="sub">الرفع يتم من تبويب رايات المفتوح بحسابك، وبعد مراجعتك للفروقات.</div></div></div>
+  ${shut ? '<div class="gnote warn" id="rayShut"><b>توقف رفع التحضير لهذا الفصل.</b> رايات لا تسجل التحضير ولا الحرمان بعد إغلاق الفصل. المقارنة مع رايات متاحة للاطلاع، والمحاضرات التي لم تُرفع محفوظة في حاضر.</div>' : ''}
   <div class="tiles"><div class="tile ok"><b>${count('ok')}</b><span>مطابقة لرايات</span></div><div class="tile"><b>${count('new')}</b><span>لم تُقارن بعد</span></div><div class="tile warn"><b>${count('chg')}</b><span>تغيّرت بعد المزامنة</span></div><div class="tile bad"><b>${count('bad')}</b><span>فيها خلاف</span></div></div>
   <section class="panel"><div class="row between"><h2 style="margin:0">اختر المحاضرات</h2><div class="row"><button class="btn s" data-act="sync-all">كل ما يحتاج مزامنة</button><button class="btn s" data-act="sync-today">اليوم فقط</button><button class="btn s" data-act="sync-none">مسح التحديد</button></div></div>
     <div class="tw"><table style="margin-top:8px"><tbody>${chips}</tbody></table></div>
     <div class="legend" style="margin-top:8px"><span><i class="dchip s-new">&nbsp;&nbsp;</i>لم تُقارن</span><span><i class="dchip s-ok">&nbsp;&nbsp;</i>مطابقة</span><span><i class="dchip s-chg">&nbsp;&nbsp;</i>تغيّرت</span><span><i class="dchip s-bad">&nbsp;&nbsp;</i>خلاف</span><span class="sub">المحددة: ${S.sel.size} محاضرة</span></div></section>
   <section class="steps panel">
-    <div><b>انسخ الحزمة</b><div class="row"><label class="row"><input type="radio" name="sm" data-change="sync-mode" value="push" ${S.mode === 'push' ? 'checked' : ''}> رفع إلى رايات</label><label class="row"><input type="radio" name="sm" data-change="sync-mode" value="pull" ${S.mode === 'pull' ? 'checked' : ''}> مقارنة وجلب فقط</label></div><button class="btn p" data-act="sync-copy" ${S.sel.size ? '' : 'disabled'}>نسخ حزمة ${S.sel.size} محاضرة</button></div>
+    <div><b>انسخ الحزمة</b><div class="row">${shut ? '' : `<label class="row"><input type="radio" name="sm" data-change="sync-mode" value="push" ${S.mode === 'push' ? 'checked' : ''}> رفع إلى رايات</label>`}<label class="row"><input type="radio" name="sm" data-change="sync-mode" value="pull" ${S.mode === 'pull' ? 'checked' : ''}> مقارنة وجلب فقط</label></div><button class="btn p" data-act="sync-copy" ${S.sel.size ? '' : 'disabled'}>نسخ حزمة ${S.sel.size} محاضرة</button></div>
     <div><b>شغّل الجسر في رايات</b><a class="btn" href="${RAYAT_URL}" target="_blank" rel="noopener">فتح رايات</a><span class="sub">ثم اضغط إشارة «جسر حاضر» من شريط الإشارات، والصق الحزمة، وراجع الفروقات، ثم اضغط التطبيق.</span></div>
     <div><b>الصق النتيجة هنا</b><textarea id="resT" rows="3" dir="ltr" data-change="sync-res" placeholder="نتيجة الجسر"></textarea><span class="sub">تُحدَّث حالة كل محاضرة فور اللصق.</span></div></section>
   ${diffs.length ? `<section class="panel"><div class="row between"><h2 style="margin:0">الفروقات بين حاضر ورايات — ${diffs.length}</h2><button class="btn s" data-act="diff-all">اعتماد رايات للكل</button></div>
-    <div class="tw"><table style="margin-top:8px"><thead><tr><th>المتدرب</th><th class="n">الشعبة</th><th class="n">التاريخ</th><th class="n">في حاضر</th><th class="n">في رايات</th><th></th></tr></thead><tbody>${diffs.map((f, i) => `<tr><td>${esc(f.name)}</td><td class="n">${f.crn}</td><td class="n">${f.d}</td><td class="n">${esc(f.code || 'فارغ')}</td><td class="n">${esc(rayatText(f.state))}</td><td class="row"><button class="btn s" data-act="diff-take" data-i="${f.at}">اعتماد رايات</button><button class="btn s" data-act="diff-keep" data-i="${f.at}">إبقاء حاضر</button></td></tr>`).join('')}</tbody></table></div><div class="sub" style="margin-top:6px">عند «إبقاء حاضر» تُصلَح الخلية في رايات بالرفع التالي.</div></section>` : ''}
+    <div class="tw"><table style="margin-top:8px"><thead><tr><th>المتدرب</th><th class="n">الشعبة</th><th class="n">التاريخ</th><th class="n">في حاضر</th><th class="n">في رايات</th><th></th></tr></thead><tbody>${diffs.map((f, i) => `<tr><td>${esc(f.name)}</td><td class="n">${f.crn}</td><td class="n">${f.d}</td><td class="n">${esc(f.code || 'فارغ')}</td><td class="n">${esc(rayatText(f.state))}</td><td class="row"><button class="btn s" data-act="diff-take" data-i="${f.at}">اعتماد رايات</button><button class="btn s" data-act="diff-keep" data-i="${f.at}">إبقاء حاضر</button></td></tr>`).join('')}</tbody></table></div>${shut ? '' : '<div class="sub" style="margin-top:6px">عند «إبقاء حاضر» تُصلَح الخلية في رايات بالرفع التالي.</div>'}</section>` : ''}
   ${extrasPanel()}
   <section class="panel"><h2>تثبيت الجسر مرة واحدة</h2><div class="row"><a id="bm" class="bm" href="#" draggable="true" data-act="bm-hint">جسر حاضر</a><span class="sub">اسحب الزر إلى شريط الإشارات في المتصفح.</span><button class="btn s" data-act="bm-copy">نسخ كود الجسر</button></div>
     <div class="sub" style="margin-top:6px">إن لم ينجح السحب: أنشئ إشارة جديدة باسم «جسر حاضر» والصق الكود المنسوخ في حقل الرابط. الجسر يعمل داخل تبويب رايات بجلستك أنت، ولا يقرأ كلمة المرور، ولا يكتب شيئاً قبل ضغطك زر التطبيق.</div></section>
@@ -1371,7 +1377,7 @@ const rayatText = (s) => (s === 'p' ? 'حاضر' : s === 'a' ? 'غائب' : type
 function buildPackage() {
   const m = A.m, items = [], S = A.sync;
   m.sections.filter((sec) => mayEdit(sec.crn)).forEach((sec) => sec.dates.forEach((d) => { if (S.sel.has(sec.crn + '_' + H.dk(d))) items.push(H.packageItem(m, sec, d)); }));
-  return { app: 'haader', v: 1, mode: S.mode, at: new Date().toISOString(), items };
+  return { app: 'haader', v: 1, mode: rayatShut() ? 'pull' : S.mode, at: new Date().toISOString(), items };
 }
 function takeResult(text) {
   let j; try { j = JSON.parse(text.trim()); } catch (e) { toast('النص ليس نتيجة صالحة من الجسر.'); return; }
@@ -4781,7 +4787,7 @@ const gNoticeList = (list) => (list.length ? `<ul class="gnotices">${list.map((n
 VIEWS.gsched = () => {
   if (!gHas()) return gNoData('جدولة رفع الدرجات إلى رايات');
   const now = gNow();
-  return `${gHead('جدولة رفع الدرجات إلى رايات', 'لكل شعبة موعدها المستقل، ورفع شعبة لا يرفع غيرها.')}${gLoading()}
+  return `${gHead('جدولة رفع الدرجات إلى رايات', 'لكل شعبة موعدها المستقل، ورفع شعبة لا يرفع غيرها.')}${window.HAADER_CTL && window.HAADER_CTL.ryOff('gr') ? window.HAADER_CTL.ryNote('gr') : ''}${gLoading()}
   <div class="gnote info">كيف تعمل الجدولة: عند تحديد الموعد تُحفظ نسخة ثابتة من الدرجات التي ستُرسل. وعند حلوله تنبهك المنصة، ثم تنفّذ الرفع أنت من تبويب رايات بجلستك. المنصة لا ترفع في غيابك، لأن رايات لا يقبل الدخول إلا منك ولا تُخزَّن كلمة مرورك هنا.</div>
   <section class="panel"><h2>الإشعارات</h2>${gNoticeList(gNotices())}</section>
   <section class="panel"><h2>لوحة الجدولة</h2><div class="tw"><table><thead><tr><th>اسم المقرر</th><th class="n">رقم الشعبة</th><th class="n">عدد المتدربين</th><th class="n">الدرجات المكتملة</th><th>نسبة اكتمال الرصد</th><th>الموعد المحدد</th><th class="n">حالة الجدولة</th><th>الإجراءات</th></tr></thead><tbody>${gSecs().map((sec) => {

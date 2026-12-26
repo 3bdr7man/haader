@@ -84,6 +84,7 @@ if (document.getElementById('shell') && window.HAADER_GE) (() => {
   function sum(L) { const n = {}; Object.keys(ST).forEach((k) => { n[k] = L.filter((x) => x.st === k).length; }); return n; }
 
   function view(F) {
+    const T0 = window.HAADER_CTL; if (T0 && T0.ryOff('gr')) return `<section class="panel"><h2>مزامنة الدرجات مع رايات</h2>${T0.ryNote('gr')}</section>`;
     const open = `<a class="btn" id="gyOpen" href="${RAYAT}" target="_blank" rel="noopener noreferrer">فتح سجل الدرجات في رايات</a>`;
     if (!F.u) return `<section class="panel"><h2>مزامنة الدرجات مع رايات</h2><p class="ge-hint">اختر المقرر ونوع الشعبة ورقمها من الأعلى لبدء المطابقة.</p><div class="row">${open}</div></section>`;
     const u = F.u, sec = u.sec, k0 = kOf(u), w = E.why(sec), mine = E.own(u.crn) && !E.PAST(); load(u.crn); if (mine) picker();

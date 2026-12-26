@@ -237,75 +237,8 @@ if (document.getElementById('shell')) (() => {
   function fillSecs() { [...new Set(R.rows.map((r) => crnOf(r.crn)).filter((c) => /^\d{5}$/.test(c)))].forEach((c) => { if (!R.secs.some((s) => crnOf(s.crn) === c)) { const ex = A.raw.sections[c]; R.secs.push(newSec(ex ? { crn: c, course: ex.course || '', code: ex.code || '', term: ex.term || '', year: ex.year || '', kind: ex.kind || 'نظري', src: 'المنصة' } : { crn: c, src: 'من بيانات المتدربين' })); } }); }
 
   /* ---------- قراءة PDF (نصي، أو ممسوح ضوئياً بالتعرف الضوئي) ---------- */
-  const loadPdf = async () => { await loadScript('vendor/pdfjs/pdf.min.js', () => !!window.pdfjsLib); window.pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('vendor/pdfjs/pdf.worker.min.js', location.href).href; return window.pdfjsLib; };
-  const loadOcr = () => loadScript('vendor/tess/tesseract.min.js', () => !!window.Tesseract);
   const prog = (t) => { const b = document.getElementById('rsProg'); if (b) b.textContent = t; };
-  async function pdfLines(buf) {
-    const pdfjs = await loadPdf(), doc = await pdfjs.getDocument({ data: new Uint8Array(buf), isEvalSupported: false }).promise, out = [];
-    let ocr = 0, worker = null, dworker = null;
-    try {
-      for (let p = 1; p <= doc.numPages; p++) {
-        prog(`قراءة الصفحة ${p} من ${doc.numPages}…`);
-        const page = await doc.getPage(p), tc = await page.getTextContent(), items = tc.items.filter((x) => x.str && x.str.trim());
-        const chars = items.reduce((a, x) => a + x.str.trim().length, 0);
-        let own = null; if (chars >= 40) try { own = await opLines(pdfjs, page); } catch (e) { own = null; }
-        const nId = (arr) => arr.reduce((a, t) => a + ((digits(t).match(/(?<!\d)\d{9}(?!\d)/g) || []).length), 0);
-        if (own && own.length && nId(own) >= nId(items.map((x) => x.str)) && own.some((t) => /[\u0621-\u064A]/.test(t))) { own.forEach((t) => out.push({ p, t: t.normalize('NFKC') })); continue; }
-        if (chars >= 40) {
-          const L = []; items.forEach((x) => { const y = x.transform[5], h = Math.abs(x.transform[3]) || x.height || 8; let l = L.find((q) => Math.abs(q.y - y) < Math.max(3, h * 0.45)); if (!l) { l = { y, it: [] }; L.push(l); } l.it.push({ x: x.transform[4], w: x.width, s: x.str, h }); });
-          L.sort((a, b) => b.y - a.y).forEach((l) => { l.it.sort((a, b) => b.x + b.w - (a.x + a.w)); let s = '', prev = null; l.it.forEach((q) => { if (prev) { const gap = prev.x - (q.x + q.w); s += gap > q.h * 1.5 ? ' | ' : gap > q.h * 0.12 ? ' ' : ''; } s += q.s; prev = q; }); out.push({ p, t: fixLig(s.normalize('NFKC')) }); });
-        } else {
-          if (!worker) { prog('تجهيز التعرف الضوئي على النص (OCR)…'); await loadOcr(); const base = new URL('vendor/tess/', location.href).href; worker = await window.Tesseract.createWorker('ara+eng', 1, { workerPath: base + 'worker.min.js', corePath: base, langPath: base, gzip: true, workerBlobURL: false, logger: (m) => { if (m.status === 'recognizing text') prog(`التعرف الضوئي: الصفحة ${p} من ${doc.numPages} — ${Math.round((m.progress || 0) * 100)}%`); } }); await worker.setParameters({ preserve_interword_spaces: '1', tessedit_pageseg_mode: String((window.RS_OCR || {}).psm || '6') }); }
-          const vp = page.getViewport({ scale: (window.RS_OCR || {}).scale || 2.6 }), cv = document.createElement('canvas'); cv.width = Math.ceil(vp.width); cv.height = Math.ceil(vp.height);
-          const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height); await page.render({ canvasContext: cx, viewport: vp }).promise;
-          const r = await worker.recognize(cv); ocr++;
-          const lines = (r.data.lines && r.data.lines.length ? r.data.lines.map((l) => ({ t: l.text, b: l.bbox })) : String(r.data.text || '').split('\n').map((t) => ({ t }))).map((l) => Object.assign(l, { t: fixLig(digits(l.t).normalize('NFKC')).replace(/\s+$/, '') })).filter((l) => l.t.trim());
-          /* قراءة ثانية للأرقام وحدها: تُكمل الرقم التدريبي الذي لم يُقرأ في سطر فيه اسم (حدود الجداول تُربك القراءة الأولى) */
-          const miss = lines.filter((l) => l.b && !/(?<!\d)\d{9}(?!\d)/.test(l.t) && /[\u0621-\u064A]{2,}\s+[\u0621-\u064A]{2,}/.test(l.t) && /^\s*\d{1,3}\s/.test(l.t));
-          if (miss.length) {
-            if (!dworker) { const base = new URL('vendor/tess/', location.href).href; dworker = await window.Tesseract.createWorker('eng', 1, { workerPath: base + 'worker.min.js', corePath: base, langPath: base, gzip: true, workerBlobURL: false }); await dworker.setParameters({ tessedit_char_whitelist: '0123456789', tessedit_pageseg_mode: '11' }); }
-            prog(`التعرف الضوئي: استكمال الأرقام التدريبية في الصفحة ${p}…`);
-            const r2 = await dworker.recognize(cv), W = (r2.data.words || []).filter((w) => /^\d{9}$/.test(w.text));
-            miss.forEach((l) => { const cy = (l.b.y0 + l.b.y1) / 2, h = l.b.y1 - l.b.y0; const w = W.find((x) => Math.abs((x.bbox.y0 + x.bbox.y1) / 2 - cy) < h * 0.6 && !lines.some((o) => o.t.includes(x.text))); if (w) { l.t += ' ' + w.text; l.fill = true; } });
-          }
-          lines.forEach((l) => out.push({ p, t: l.t, ocr: true }));
-        }
-      }
-    } finally { [worker, dworker].forEach((w) => { if (w) try { w.terminate(); } catch (e) { /* */ } }); }
-    return { lines: out, pages: doc.numPages, ocr };
-  }
-  /* حرف لام ألف (لا، لأ، لإ، لآ) في كثير من ملفات PDF العربية رسم واحد يُكتب في ToUnicode حرفين، فيقلبه
-     الاستخراج المعتاد («صلاح» ← «صالح»). لذلك تُبنى الأسطر من رسوم الصفحة نفسها: ترتيب الرسوم المرئي يُحوَّل
-     إلى الترتيب المنطقي برسم الحرف كاملاً، فتبقى لام ألف كما هي. وإن تعذر ذلك يُصحَّح الشكل المؤكد (األ ← الأ). */
-  const fixLig = (t) => t.replace(/ا([أإآ])ل/g, 'ال$1');
-  async function opLines(pdfjs, page) {
-    const O = pdfjs.OPS, ol = await page.getOperatorList(), runs = [];
-    const mul = (m, n) => [m[0] * n[0] + m[1] * n[2], m[0] * n[1] + m[1] * n[3], m[2] * n[0] + m[3] * n[2], m[2] * n[1] + m[3] * n[3], m[4] * n[0] + m[5] * n[2] + n[4], m[4] * n[1] + m[5] * n[3] + n[5]];
-    const I = [1, 0, 0, 1, 0, 0]; let ctm = I.slice(), tm = I.slice(), tlm = I.slice(), fs = 10, cs = 0, ws = 0, hs = 1, lead = 0; const st = [];
-    const move = (x, y) => { tlm = mul([1, 0, 0, 1, x, y], tlm); tm = tlm.slice(); };
-    ol.fnArray.forEach((f, i) => { const a = ol.argsArray[i];
-      if (f === O.save) st.push(ctm.slice()); else if (f === O.restore) ctm = st.pop() || I.slice(); else if (f === O.transform) ctm = mul(a, ctm);
-      else if (f === O.paintFormXObjectBegin) { st.push(ctm.slice()); if (a && Array.isArray(a[0])) ctm = mul(a[0], ctm); } else if (f === O.paintFormXObjectEnd) ctm = st.pop() || I.slice();
-      else if (f === O.beginText) { tm = I.slice(); tlm = I.slice(); } else if (f === O.setTextMatrix) { tm = a.slice(0, 6); tlm = tm.slice(); }
-      else if (f === O.moveText) move(a[0], a[1]); else if (f === O.setLeadingMoveText) { lead = -a[1]; move(a[0], a[1]); } else if (f === O.nextLine || f === O.nextLineShowText || f === O.nextLineSetSpacingShowText) move(0, -lead);
-      else if (f === O.setLeading) lead = a[0]; else if (f === O.setFont) fs = Math.abs(a[1]) || fs; else if (f === O.setCharSpacing) cs = a[0]; else if (f === O.setWordSpacing) ws = a[0]; else if (f === O.setHScale) hs = (a[0] || 100) / 100;
-      if (f === O.showText || f === O.showSpacedText || f === O.nextLineShowText || f === O.nextLineSetSpacingShowText) {
-        const gl = a[a.length - 1]; if (!Array.isArray(gl)) return;
-        const m0 = mul(tm, ctm), sc = Math.hypot(m0[0], m0[1]) || 1, g = []; let x = 0;
-        gl.forEach((q) => { if (typeof q === 'number') { x -= q / 1000 * fs * hs; return; } if (!q) return; const u = q.unicode || '', w = ((q.width || 0) * fs / 1000 + cs + (q.isSpace ? ws : 0)) * hs, m = mul([1, 0, 0, 1, x, 0], m0); if (u) g.push({ u, x: m[4], w: w * sc }); x += w; });
-        tm = mul([1, 0, 0, 1, x, 0], tm);
-        if (g.length) runs.push({ y: m0[5], h: fs * sc, g });
-      } });
-    const L = []; runs.forEach((r) => { let l = L.find((q) => Math.abs(q.y - r.y) < Math.max(2, r.h * 0.45)); if (!l) { l = { y: r.y, g: [] }; L.push(l); } r.g.forEach((q) => { q.h = r.h; l.g.push(q); }); });
-    const isL = (u) => /^[0-9A-Za-z@._%+-]+$/.test(u);
-    return L.sort((a, b) => b.y - a.y).map((l) => {
-      const v = l.g.sort((a, b) => a.x - b.x), seq = []; let prev = null;
-      v.forEach((q) => { if (prev) { const gap = q.x - (prev.x + prev.w); if (gap > q.h * 1.2) seq.push(' | '); else if (gap > q.h * 0.18 && prev.u !== ' ' && q.u !== ' ') seq.push(' '); } seq.push(q.u); prev = q; });
-      const out = []; let i = 0;
-      while (i < seq.length) { const l2 = isL(seq[i]); let j = i; while (j < seq.length && isL(seq[j]) === l2) j++; out.unshift(l2 ? seq.slice(i, j).join('') : seq.slice(i, j).reverse().join('')); i = j; }
-      return out.join('').replace(/\s+/g, ' ').trim();
-    }).filter(Boolean);
-  }
+  const pdfLines = async (buf) => { await loadScript('fimp.js?v=' + window.HAADER_BUILD, () => !!window.FIMP); return window.FIMP.pdfLines(buf, prog); };   /* القارئ في src/shared/fimp.js */
   const STOPW = new Set(['نشط', 'نشطة', 'مسجل', 'مسجلة', 'منتظم', 'منسحب', 'معلق', 'مُعلَّق', 'معتذر', 'سعودي', 'سعودية', 'ذكر', 'أنثى', 'انثى', 'متدرب', 'حاضر', 'غائب', 'الاسم', 'الحالة', 'ملاحظات', 'مطوي', 'قيده']);
   const STOP = /غير\s*سعودي|اسم\s*المتدرب|الرقم\s*التدريبي/g;
   const GLUE = /(نشط|نشطة|منسحب|معلق|منتظم|مسجل)$/;

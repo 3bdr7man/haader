@@ -58,7 +58,7 @@ if (document.getElementById('shell')) (() => {
         if (!v || v.status === 'active') { W.setTermView(null); return; }   // صار هو النشط أو لم يعد موجوداً: عودة إلى الحالي
         cur = v;
       }
-      window.HAADER_TERMS = { st: T.st, cur, view: VIEW, active: act, label, all: allTerms };
+      window.HAADER_TERMS = { st: T.st, cur, view: VIEW, active: act, label, all: allTerms, calDrop: () => { CAL.d = {}; if (A.view === 'calendar') render(true); } };
       if (W && W.setTerm) W.setTerm(T.st.active);                       // يُرسل مع كل كتابة، فيرفض الخادم كتابة صفحة فصل آخر
     } catch (e) { T.err = errMsg(e, 'تعذر تحميل الأعوام والفصول التدريبية.'); }
     T.busy = false;

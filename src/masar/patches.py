@@ -62,7 +62,7 @@ CHANGES = [
 ]
 RELEASE = {'v': '3.0.1', 'name': 'إصلاحات المراجعة', 'g': '2026-12-26', 'state': 'live', 'note': 'إصلاح ملاحظات مراجعة المنصتين دون تغيير في الدرجات أو بيانات المتدربين.'}
 
-import week
-P += week.P
-CSS += week.CSS
-RELEASES = [(RELEASE, CHANGES), (week.RELEASE, week.CHANGES)]
+import week, fimport
+P += week.P + fimport.P
+CSS += week.CSS + fimport.CSS
+RELEASES = [(RELEASE, CHANGES), (week.RELEASE, week.CHANGES), (fimport.RELEASE, fimport.CHANGES)]

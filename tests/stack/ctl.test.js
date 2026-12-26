@@ -86,7 +86,7 @@ const counts = () => sql(`select count(*) || ':' || sum(jsonb_array_length(coale
   check('إخفاء الخدمة لا يحذف أي بيانات', counts() === data0);
   await rpc('ctl_service_set', { p_id: 'rayat.att_push', p_field: 'visible', p_value: true }, a.token);
   await pt.evaluate(() => HAADER_CTL.load(true)); await pt.evaluate(() => { buildNav(); go('sync'); }); await pt.waitForTimeout(500);
-  check('المدرب: الميزة الظاهرة المعطلة تظهر بتنبيه', /معطلة من مسؤول المنصة/.test(await pt.textContent('#main')));
+  check('المدرب: الميزة الظاهرة المعطلة تظهر بتنبيه', /المزامنة مع رايات متوقفة/.test(await pt.textContent('#main')));
   await pt.evaluate(() => { const r = A.m.sections.find((s) => s.crn === '63854'); A.sync.mode = 'push'; A.sync.sel = new Set([r.crn + '_' + H.dk(r.dates[0])]); });
   await pt.evaluate(() => ACT['sync-copy']()); await pt.waitForTimeout(800);
   check('المدرب: زر نسخ الحزمة يُرفض للخدمة المعطلة (دون حزمة)', /معطلة/.test(await pt.textContent('#toast')));

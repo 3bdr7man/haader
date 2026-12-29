@@ -10,6 +10,7 @@ if (document.getElementById('shell')) (() => {
   const GROUPS = [
     ['', ['home', 'inbox', 'find', 'gedit']],
     ['الحضور والغياب', ['roll', 'attdue', 'qr', 'excuses', 'alerts', 'insights', 'dash', 'sync']],
+    ['الجدول التدريبي', ['tsched', 'exams']],
     ['طلبات المتدربين', ['svc', 'dreq', 'rein', 'exc']],
     ['المتدربون والشعب', ['roster', 'secadmin', 'taccs', 'pwreq', 'advq']],
     ['الاختبارات والدرجات', ['gdash', 'gresults', 'gsecs', 'gexams', 'gentry', 'gvis', 'greview', 'msync', 'gsched', 'gsync', 'greports', 'glog', 'gcfg']],

@@ -50,7 +50,7 @@ if (document.getElementById('shell')) (() => {
       grades[crn] = { crn, code: g.code || '', name: g.name || '', term: g.term || '', pair: g.pair || '', comps: g.comps || [], items: g.items || {}, exam: g.exam || {}, row: { el: row.el, st: row.st }, g: (gm.g || {})[t] || {}, s: (gm.s || {})[t] || {} };
       if (window.HAADER_GV) grades[crn] = window.HAADER_GV.apply(grades[crn], (A.raw.gvis || {})[crn]);
     });
-    return { id: t, name, grades, exams: M.exams || null, sections: secs, marks: mks, meta: { calendar: M.calendar || {}, settings: M.settings || {}, timeline: M.timeline || null, excuses: rowsOf('excuses'), reinstated: rowsOf('reinstated') }, warn, acc: ta ? { temp: !!ta.temp, st: ta.st || '' } : null };
+    return { id: t, name, grades, exams: M.exams || null, spec: ((M.tspec || {}).rows || {})[t] || ((((A.raw.bosla || {})['t' + t.slice(-1)] || {}).rows || {})[t] || {}).sp || '', sections: secs, marks: mks, meta: { calendar: M.calendar || {}, settings: M.settings || {}, timeline: M.timeline || null, excuses: rowsOf('excuses'), reinstated: rowsOf('reinstated') }, warn, acc: ta ? { temp: !!ta.temp, st: ta.st || '' } : null };
   }
   async function load() {
     P.busy = true; P.err = ''; paint();

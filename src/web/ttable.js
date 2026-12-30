@@ -2,7 +2,7 @@
    الجدول التدريبي: قائمة فيها خياران، في المنصة وفي بوابة المتدرب
    1) استعراض الجدول التدريبي للمتدرب: من مواعيد شعبه المسجلة في المنصة (sections.meets)
    2) جدول الاختبارات النهائية: من الوثيقة meta/exams، ولكل متدرب جدول قسمه وحده
-      { term, title, tdept: { شعبة: قسم متدربيها }, depts: [{ k, name, rows: [{ d, h, f, t, c, s: [[الشعبة أو *, المكان]] }] }] }
+      { term, title, depts: [{ k, name, sp: [كلمات من أسماء تخصصات القسم], rows: [{ d, h, f, t, c, s: [[الشعبة أو *, المكان]] }] }] }
    عرض فقط: لا يكتب شيئاً. ويصل جدول الاختبارات إلى المتدرب ضمن trainee_data (supabase/47_exams.sql).
    ==================================================================== */
 if (document.getElementById('shell')) (() => {
@@ -36,7 +36,8 @@ if (document.getElementById('shell')) (() => {
   }
 
   /* ---------- جدول الاختبارات النهائية ---------- */
-  const deptOf = (X, secs) => { const D = X.depts || [], k = new Set(); secs.forEach((s) => { const m = (X.tdept || {})[s.crn], d = D.find((x) => (m ? x.k === m : x.name === s.dept)); if (d) k.add(d.k); }); return D.filter((d) => k.has(d.k)); };
+  /* قسم المتدرب من تخصصه لا من شعبته، لأن الشعبة الواحدة فيها عدة تخصصات. ولا تخمين: ما لا يطابق قسماً واحداً يبقى مجهولاً */
+  const deptOf = (X, spec) => { const n = norm(spec), L = n ? (X.depts || []).filter((d) => (d.sp || []).some((w) => n.includes(norm(w)))) : []; return L.length === 1 ? L[0] : null; };
   /* اختبارات شعب المتدرب نفسها: برقم الشعبة، ثم باسم المقرر في جدول قسم الشعبة إن كان الاختبار لجميع الشعب، ثم ما سجله المدرب في صفحة الشعبة */
   function mine(depts, secs, grades) {
     const seen = new Set(), out = [];
@@ -77,16 +78,17 @@ if (document.getElementById('shell')) (() => {
     const o = OPT.find((x) => x[0] === T.view), secs = pSecs(), X = (PT().data || {}).exams;
     const head = (sub) => `<section class="tp-card sv-hd"><button class="btn s" data-tt="">${svg(IC.back)}رجوع</button><div><h2 tabindex="-1" id="ttH">${T.view === 'tsched' ? 'جدولي التدريبي' : o[1]}</h2>${sub ? `<p class="sub">${sub}</p>` : ''}</div></section>`;
     if (T.view === 'tsched') return `<div class="sv-pg">${head('مقرراتك وأيامها ومواعيدها')}${week(secs)}</div>`;
-    const D = X ? deptOf(X, secs) : [];
+    const spec = (PT().data || {}).spec || '', own = X ? deptOf(X, spec) : null, d = own || (X && (X.depts || []).find((x) => x.k === T.dept)) || null;
     if (!X) return `<div class="sv-pg">${head('')}${secs.length ? mineHtml(mine([], secs, PT().data.grades)) : ''}<section class="tp-card"><p class="sub">لم يُضف جدول الاختبارات النهائية لهذا الفصل بعد.</p></section></div>`;
-    return `<div class="sv-pg">${head(D.map((d) => esc(d.name)).join('، '))}${secs.length ? mineHtml(mine(X.depts || [], secs, PT().data.grades)) : ''}${D.length ? D.map((d) => (D.length > 1 ? `<h3 class="sv-h3">${esc(d.name)}</h3>` : '') + deptHtml(d, 'ttP' + d.k, T.pq)).join('') : '<section class="tp-card"><p class="sub">لم يُضف جدول اختبارات قسمك بعد.</p></section>'}</div>`;
+    return `<div class="sv-pg">${head([own && own.name, spec && `التخصص: ${spec}`].filter(Boolean).map(esc).join('، '))}${secs.length ? mineHtml(mine(X.depts || [], secs, PT().data.grades)) : ''}${own ? '' : `<section class="tp-card"><h3 class="tt-ask">${spec ? 'لم يُحدَّد قسمك من تخصصك' : 'تخصصك غير مسجل في المنصة'}</h3><p class="sub">اختر قسمك لعرض جدول اختباراته.</p><div class="tabs tt-tabs" role="group" aria-label="القسم">${(X.depts || []).map((x) => `<button class="tab ${x === d ? 'on' : ''}" aria-pressed="${x === d}" data-ttd="${esc(x.k)}">${esc(x.name)}</button>`).join('')}</div></section>`}${d ? deptHtml(d, 'ttP' + d.k, T.pq) : ''}</div>`;
   }
   document.addEventListener('click', (ev) => {
     const b = ev.target.closest('[data-tt]'); if (!b) return;
     T.view = b.dataset.tt; T.pq = ''; window.HAADER_PORTAL.paint();
     if (T.view) { window.scrollTo(0, 0); const h = document.getElementById('ttH'); if (h) h.focus({ preventScroll: true }); } else { const h = document.getElementById('ttHome'); if (h) h.scrollIntoView({ block: 'center' }); }
   });
-  window.HAADER_TT = { home, page, view: () => T.view, reset() { T.view = ''; T.pq = ''; } };
+  document.addEventListener('click', (ev) => { const b = ev.target.closest('[data-ttd]'); if (!b) return; T.dept = b.dataset.ttd; T.pq = ''; window.HAADER_PORTAL.paint(); });
+  window.HAADER_TT = { home, page, view: () => T.view, reset() { T.view = ''; T.pq = ''; T.dept = ''; } };
 
   /* ---------- المنصة: صفحتان في القائمة ---------- */
   const exDoc = () => { const X = (A.raw.meta || {}).exams, c = (window.HAADER_TERMS || {}).cur, id = c && (c.id || c); return X && (!X.term || !id || X.term === id) ? X : null; };
@@ -108,7 +110,7 @@ if (document.getElementById('shell')) (() => {
   };
   VIEWS.exams = () => {
     const X = exDoc(), D = X ? X.depts || [] : [], d = D.find((x) => x.k === T.dept) || D.find((x) => (x.rows || []).length) || D[0];
-    return `${hero(OPT[1][1], 'المقرر والتاريخ والوقت والمكان لكل قسم. ويرى المتدرب في بوابته جدول قسمه وحده.')}${tabs()}
+    return `${hero(OPT[1][1], 'المقرر والتاريخ والوقت والمكان لكل قسم. ويرى المتدرب في بوابته جدول قسمه حسب تخصصه.')}${tabs()}
       ${d ? `<div class="tabs tt-tabs" role="group" aria-label="القسم">${D.map((x) => `<button class="tab ${x === d ? 'on' : ''}" aria-pressed="${x === d}" data-act="tt-dept" data-k="${esc(x.k)}">${esc(x.name)}</button>`).join('')}</div>${deptHtml(d, 'ttE' + d.k, T.pq)}` : '<section class="panel"><p class="sub">لم يُضف جدول الاختبارات النهائية لهذا الفصل بعد.</p></section>'}`;
   };
   ACT['tt-pick'] = (e) => { T.tid = e.dataset.id; const p = people().find((x) => x.id === T.tid); T.q = p ? p.name : ''; A.dirty = false; render(true); const r = document.getElementById('ttR'); if (r) r.scrollIntoView({ block: 'nearest' }); };

@@ -2,7 +2,9 @@
 -- منصة حاضر: جدول الاختبارات النهائية في بوابة المتدرب
 -- الجدول في الوثيقة meta/exams (يكتبها مسؤول المنصة، ويقرؤها حساب المنصة كبقية الإعدادات).
 -- والمتدرب لا يقرأ جدول الوثائق، فيصله ضمن trainee_data في المفتاح exams، وللفصل النشط وحده.
--- لا شيء شخصياً في الوثيقة. وبقية trainee_data كما في 08 دون تغيير.
+-- والقسم يُعرف من تخصص المتدرب نفسه (المفتاح spec): من بيانات الإرشاد bosla، ويسبقها ما في الوثيقة
+-- meta/tspec { rows: { الرقم التدريبي: التخصص } } لمن ليس في كشوف الإرشاد. ولا يصله تخصص غيره.
+-- لا شيء شخصياً في وثيقة الجدول. وبقية trainee_data كما في 08 دون تغيير.
 -- الرجوع: إعادة تنفيذ trainee_data من 08_trainee_grades.sql.
 -- =====================================================================
 create or replace function trainee_data(t text) returns jsonb
@@ -29,6 +31,8 @@ begin
              from doc w where w.col = 'warnlog' and w.data->>'id' = t and coalesce(w.data->>'status', 'ok') = 'ok'),
     'acc', (select jsonb_build_object('temp', a.temp, 'st', a.st, 'first', a.first_login, 'last', a.last_login) from trainee_account a where a.trainee_id = t),
     'grades', trainee_grades(t),
-    'exams', (select d.data from doc d where d.col = 'meta' and d.id = 'exams' and d.data->>'term' = term_active_id()));
+    'exams', (select d.data from doc d where d.col = 'meta' and d.id = 'exams' and d.data->>'term' = term_active_id()),
+    'spec', coalesce((select nullif(d.data->'rows'->>t, '') from doc d where d.col = 'meta' and d.id = 'tspec'),
+      (select nullif(d.data->'rows'->t->>'sp', '') from doc d where d.col = 'bosla' and d.id = 't' || right(t, 1))));
 end $$;
 revoke all on function trainee_data(text) from public, anon, authenticated;

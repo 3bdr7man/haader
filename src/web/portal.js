@@ -50,7 +50,7 @@ if (document.getElementById('shell')) (() => {
       grades[crn] = { crn, code: g.code || '', name: g.name || '', term: g.term || '', pair: g.pair || '', comps: g.comps || [], items: g.items || {}, exam: g.exam || {}, row: { el: row.el, st: row.st }, g: (gm.g || {})[t] || {}, s: (gm.s || {})[t] || {} };
       if (window.HAADER_GV) grades[crn] = window.HAADER_GV.apply(grades[crn], (A.raw.gvis || {})[crn]);
     });
-    return { id: t, name, grades, sections: secs, marks: mks, meta: { calendar: M.calendar || {}, settings: M.settings || {}, timeline: M.timeline || null, excuses: rowsOf('excuses'), reinstated: rowsOf('reinstated') }, warn, acc: ta ? { temp: !!ta.temp, st: ta.st || '' } : null };
+    return { id: t, name, grades, exams: M.exams || null, spec: ((M.tspec || {}).rows || {})[t] || ((((A.raw.bosla || {})['t' + t.slice(-1)] || {}).rows || {})[t] || {}).sp || '', sections: secs, marks: mks, meta: { calendar: M.calendar || {}, settings: M.settings || {}, timeline: M.timeline || null, excuses: rowsOf('excuses'), reinstated: rowsOf('reinstated') }, warn, acc: ta ? { temp: !!ta.temp, st: ta.st || '' } : null };
   }
   async function load() {
     P.busy = true; P.err = ''; paint();
@@ -162,8 +162,9 @@ if (document.getElementById('shell')) (() => {
       ${qrCard()}
       ${P.busy ? '<section class="tp-card"><h2>جارٍ تحميل بياناتك…</h2><div class="gspin"></div></section>' : ''}
       ${P.err ? `<section class="tp-card bad"><h2>تعذر تحميل بياناتك</h2><p>${esc(P.err)}</p><button class="btn p" data-tp="reload">إعادة المحاولة</button></section>` : ''}
-      ${!P.busy && P.data && window.HAADER_SVC && window.HAADER_SVC.view() ? window.HAADER_SVC.page() : !P.busy && P.data ? `
+      ${!P.busy && P.data && window.HAADER_SVC && window.HAADER_SVC.view() ? window.HAADER_SVC.page() : !P.busy && P.data && window.HAADER_TT && window.HAADER_TT.view() ? window.HAADER_TT.page() : !P.busy && P.data ? `
       <section class="tp-card"><h2>التنبيهات</h2>${alerts.length ? `<ul class="tp-alerts">${alerts.map((a) => `<li class="${a[0]}">${esc(a[1])}</li>`).join('')}</ul>` : '<p class="sub">لا تنبيهات. استمر على انتظامك.</p>'}</section>
+      ${window.HAADER_TT ? window.HAADER_TT.home() : ''}
       ${window.HAADER_SVC ? window.HAADER_SVC.home() : ''}
       ${window.HAADER_TL ? window.HAADER_TL.bar((P.data.meta || {}).timeline, 'tp') : ''}
       ${gradesCards()}
@@ -235,6 +236,7 @@ if (document.getElementById('shell')) (() => {
     if (!mayPreview()) return;
     closeModal();
     if (window.HAADER_SVC) window.HAADER_SVC.reset();
+    if (window.HAADER_TT) window.HAADER_TT.reset();
     P.pv = id; P.data = null; P.m = null; P.qr = null; P.err = '';
     let root = $('#tportal');
     if (!root) { root = document.createElement('div'); root.id = 'tportal'; root.dir = 'rtl'; root.lang = 'ar'; document.body.appendChild(root); }

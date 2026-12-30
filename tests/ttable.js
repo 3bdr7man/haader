@@ -1,7 +1,7 @@
 /* الجدول التدريبي وجدول الاختبارات النهائية: المنصة وبوابة المتدرب (معاينة)، ثم نسخة الويب بخادم وهمي. الأسماء مصطنعة، وجدول الاختبارات هو الملف الفعلي. */
 const L = require('./lib');
 if (!process.env.HAADER_FILE) process.env.HAADER_FILE = L.ROOT + '/dist/artifact/index.html';
-const EX = JSON.parse(L.fs.readFileSync(L.ROOT + '/data/exams-1448-1.json', 'utf8'));
+const EX = JSON.parse(L.fs.readFileSync(L.ROOT + '/data/exams-1448-1.json', 'utf8')), EMPTY = JSON.parse(JSON.stringify(EX)); EMPTY.depts[0].rows = [];
 const OUT = process.env.OUT; let pass = 0, fail = 0;
 const ok = (c, n, x) => { if (c) { pass++; console.log('  ✓ ' + n); } else { fail++; console.log('  ✗ ' + n + (x !== undefined ? '  → ' + JSON.stringify(x).slice(0, 400) : '')); } };
 const wide = (p) => p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -14,10 +14,11 @@ const T0 = new Date('2026-12-29T07:00:00Z');   // الثلاثاء 10:00 بتو�
   ok(await p.evaluate(() => ['tsched', 'exams'].every((k) => document.querySelector(`#nav a[data-v="${k}"]`))), 'الخياران في القائمة');
   await L.view(p, 'tsched'); await p.fill('#ttQ', bt); await p.click('[data-act="tt-pick"]');
   let t = await L.text(p, '#ttR'); ok(/الثلاثاء/.test(t) && /11:00 ص إلى 12:40 م/.test(t) && /63905/.test(t), 'جدول متدرب: اليوم والوقت والشعبة', t);
-  await L.view(p, 'exams');
+  await p.evaluate((x) => { A.raw.meta.exams = x; }, EMPTY); await L.view(p, 'exams');
   t = await L.text(p); ok(['الحاسب', 'تقنية الأعمال', 'الإلكترونية', 'الميكانيكية'].every((x) => t.includes(x)), 'الأقسام الأربعة');
   ok(/الاتصالات الإدارية/.test(t) && !/نظام الفرامل/.test(t), 'يبدأ بأول قسم له جدول');
   await p.click('[data-act="tt-dept"][data-k="cs"]'); ok(/لم يُضف جدول اختبارات هذا القسم بعد/.test(await L.text(p)), 'قسم بلا جدول: رسالة واضحة');
+  await p.evaluate((x) => { A.raw.meta.exams = x; }, EX); await p.click('[data-act="tt-dept"][data-k="cs"]'); t = await L.text(p); ok(/أساسيات برمجة الحاسب/.test(t) && /جميع المعامل/.test(t), 'جدول قسم الحاسب');
   await p.click('[data-act="tt-dept"][data-k="me"]'); await p.fill('#ttEme', '64180'); t = await L.text(p, '#ttEmeL');
   ok(/لغة إنجليزية \(3\)/.test(t) && !/64173/.test(t) && /9:30 ص إلى 10:30 ص/.test(t) && /جارٍ الآن/.test(t), 'البحث برقم الشعبة، وحالة الآن', t);
   await p.fill('#ttEme', 'نظام الوقود'); t = await L.text(p, '#ttEmeL'); ok(/بنزين/.test(t) && /ديزل/.test(t) && !/الفرامل/.test(t), 'البحث باسم المقرر', t);
@@ -28,13 +29,15 @@ const T0 = new Date('2026-12-29T07:00:00Z');   // الثلاثاء 10:00 بتو�
   const portal = async (id) => { await p.evaluate((x) => HAADER_PORTAL.preview(x), id); await p.waitForSelector('#ttHome'); };
   await portal(bt); await p.click('[data-tt="exams"]'); t = await L.text(p, '#tportal');
   ok(/قسم تقنية الأعمال/.test(t) && /مبادئ إدارة الأعمال/.test(t) && !/نظام الفرامل/.test(t) && !/التقنية الميكانيكية/.test(t), 'متدرب تقنية الأعمال: جدول قسمه وحده', t.slice(0, 300));
-  ok(/لم يُضف موعد هذا الاختبار بعد/.test(t), 'مقرره في الحاسب بلا موعد بعد');
+  ok(/لا يوجد موعد له في جدول الاختبارات/.test(t), 'مقرر غير مذكور في الجدول');
   await p.click('.sv-hd [data-tt=""]'); ok(await p.locator('#ttHome').count() === 1, 'رجوع');
   await p.evaluate(() => HAADER_PORTAL.endPreview()); await portal(cs); await p.click('[data-tt="exams"]'); t = await L.text(p, '#tportal');
-  ok(/قسم الحاسب/.test(t) && !/مبادئ إدارة الأعمال/.test(t) && /لم يُضف جدول اختبارات هذا القسم بعد/.test(t), 'متدرب الحاسب: لا يرى جدول قسم آخر', t.slice(0, 300));
+  ok(/قسم الحاسب/.test(t) && !/مبادئ إدارة الأعمال/.test(t) && /نظم التشغيل \(1\)/.test(t), 'متدرب الحاسب: لا يرى جدول قسم آخر', t.slice(0, 300));
   await p.evaluate(() => HAADER_PORTAL.endPreview()); await portal(un); await p.click('[data-tt="exams"]'); t = await L.text(p, '#tportal');
   ok(/تخصصك غير مسجل/.test(t) && !/الكتابة الفنية/.test(t.replace(/مثال.*/, '')), 'بلا تخصص: لا تخمين، ويختار قسمه', t.slice(0, 300));
   await p.click('[data-ttd="me"]'); ok(/نظام الفرامل/.test(await L.text(p, '#tportal')), 'اختار قسمه فظهر جدوله');
+  const rt = await p.evaluate(({ EX }) => HAADER_TT.mine(EX.depts, [{ crn: '63854', course: 'التوجيه والتحويل 1', dept: 'قسم الحاسب وتقنية المعلومات', kind: 'نظري' }], {})[0].hit, { EX });
+  ok(rt && rt.r.d === '2026-12-28' && rt.r.f === '13:00', 'مقرر «التوجيه والتحويل 1» يُطابَق باسمه', rt);
   ok(!p.errs.length && !v.errs.length, 'بلا أخطاء', p.errs.concat(v.errs));
   /* نسخة الويب: صفحة docs وبيانات trainee_me وهمية */
   for (const [w, h, name] of [[390, 844, 'm'], [1280, 900, 'd']]) {

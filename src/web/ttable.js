@@ -55,7 +55,7 @@ if (document.getElementById('shell')) (() => {
   const mark = (k) => (k === 'past' ? '<span class="chip">انتهى</span>' : k === 'now' ? '<span class="chip warn">جارٍ الآن</span>' : '');
   function mineHtml(M) {
     const n = nowR();
-    return `<section class="tp-card panel tt-day"><h3>اختبارات مقرراتي في المنصة</h3><ul class="tt-l">${M.map(({ s, hit, ex }) => `<li><span class="tt-t n">${hit ? span(mins(hit.r.f), mins(hit.r.t)) : ex && ex.time ? esc(ex.time) : ''}</span><div class="tt-c"><b>${esc(s.course)}</b><small>${secName(s)}</small><small>${hit ? `${dayOf(hit.r.d)} <span class="n">${esc(hit.r.h)}هـ</span>، ${place(hit.pl)}` : ex ? [ex.date, ex.place].filter(Boolean).map(esc).join('، ') : 'لم يُضف موعد هذا الاختبار بعد.'}</small></div>${hit ? mark(state(hit.r, n)) : ''}</li>`).join('')}</ul></section>`;
+    return `<section class="tp-card panel tt-day"><h3>اختبارات مقرراتي في المنصة</h3><ul class="tt-l">${M.map(({ s, hit, ex }) => `<li><span class="tt-t n">${hit ? span(mins(hit.r.f), mins(hit.r.t)) : ex && ex.time ? esc(ex.time) : ''}</span><div class="tt-c"><b>${esc(s.course)}</b><small>${secName(s)}</small><small>${hit ? `${dayOf(hit.r.d)} <span class="n">${esc(hit.r.h)}هـ</span>، ${place(hit.pl)}` : ex ? [ex.date, ex.place].filter(Boolean).map(esc).join('، ') : 'لا يوجد موعد له في جدول الاختبارات. راجع مدرب المقرر.'}</small></div>${hit ? mark(state(hit.r, n)) : ''}</li>`).join('')}</ul></section>`;
   }
   function daysHtml(dept, q) {
     const n = nowR(), dq = digits(q), num = /^\d+$/.test(dq), nq = norm(q);
@@ -88,7 +88,7 @@ if (document.getElementById('shell')) (() => {
     if (T.view) { window.scrollTo(0, 0); const h = document.getElementById('ttH'); if (h) h.focus({ preventScroll: true }); } else { const h = document.getElementById('ttHome'); if (h) h.scrollIntoView({ block: 'center' }); }
   });
   document.addEventListener('click', (ev) => { const b = ev.target.closest('[data-ttd]'); if (!b) return; T.dept = b.dataset.ttd; T.pq = ''; window.HAADER_PORTAL.paint(); });
-  window.HAADER_TT = { home, page, view: () => T.view, reset() { T.view = ''; T.pq = ''; T.dept = ''; } };
+  window.HAADER_TT = { mine, home, page, view: () => T.view, reset() { T.view = ''; T.pq = ''; T.dept = ''; } };
 
   /* ---------- المنصة: صفحتان في القائمة ---------- */
   const exDoc = () => { const X = (A.raw.meta || {}).exams, c = (window.HAADER_TERMS || {}).cur, id = c && (c.id || c); return X && (!X.term || !id || X.term === id) ? X : null; };

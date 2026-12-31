@@ -29,7 +29,8 @@ const T0 = new Date('2026-12-29T07:00:00Z');   // الثلاثاء 10:00 بتو�
   const portal = async (id) => { await p.evaluate((x) => HAADER_PORTAL.preview(x), id); await p.waitForSelector('#ttHome'); };
   await portal(bt); await p.click('[data-tt="exams"]'); t = await L.text(p, '#tportal');
   ok(/قسم تقنية الأعمال/.test(t) && /مبادئ إدارة الأعمال/.test(t) && !/نظام الفرامل/.test(t) && !/التقنية الميكانيكية/.test(t), 'متدرب تقنية الأعمال: جدول قسمه وحده', t.slice(0, 300));
-  ok(/لا يوجد موعد له في جدول الاختبارات/.test(t), 'مقرر غير مذكور في الجدول');
+  ok(/انتهى اختبار هذا المقرر/.test(t) && !/لا يوجد موعد له/.test(t), 'مقرر انتهى اختباره ولا موعد له في الجدول', t.slice(0, 300));
+  ok(await p.evaluate((EX) => { const s = [{ crn: '1', course: 'مقرر آخر', dept: '', kind: 'نظري' }]; return !HAADER_TT.mine(EX.depts, s, {}, EX.done)[0].done; }, EX), 'مقرر آخر غير مذكور لا يُعدّ منتهياً');
   await p.click('.sv-hd [data-tt=""]'); ok(await p.locator('#ttHome').count() === 1, 'رجوع');
   await p.evaluate(() => HAADER_PORTAL.endPreview()); await portal(cs); await p.click('[data-tt="exams"]'); t = await L.text(p, '#tportal');
   ok(/قسم الحاسب/.test(t) && !/مبادئ إدارة الأعمال/.test(t) && /نظم التشغيل \(1\)/.test(t), 'متدرب الحاسب: لا يرى جدول قسم آخر', t.slice(0, 300));

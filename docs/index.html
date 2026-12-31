@@ -1826,7 +1826,7 @@ tr.dim td{opacity:.55}
 </div>
 <div id="toast" role="status" dir="rtl" hidden></div>
 <div id="tip" dir="rtl" hidden></div>
-<script>window.HAADER_CFG={"url": "https://urtdulwbpabslicxtsoa.supabase.co", "key": "sb_publishable_6VS8qehDCUIjjOOgB6hchg_w9J-4ubi"};window.HAADER_BUILD="ae656f6f5ce7";</script>
+<script>window.HAADER_CFG={"url": "https://urtdulwbpabslicxtsoa.supabase.co", "key": "sb_publishable_6VS8qehDCUIjjOOgB6hchg_w9J-4ubi"};window.HAADER_BUILD="1e5852bd8bdf";</script>
 <script src="vendor/supabase-2.45.4.js"></script>
 <script>
 /* ====================================================================
@@ -8323,14 +8323,15 @@ if (document.getElementById('shell')) (() => {
   /* قسم المتدرب من تخصصه لا من شعبته، لأن الشعبة الواحدة فيها عدة تخصصات. ولا تخمين: ما لا يطابق قسماً واحداً يبقى مجهولاً */
   const deptOf = (X, spec) => { const n = norm(spec), L = n ? (X.depts || []).filter((d) => (d.sp || []).some((w) => n.includes(norm(w)))) : []; return L.length === 1 ? L[0] : null; };
   /* اختبارات شعب المتدرب نفسها: برقم الشعبة، ثم باسم المقرر في جدول قسم الشعبة إن كان الاختبار لجميع الشعب، ثم ما سجله المدرب في صفحة الشعبة */
-  function mine(depts, secs, grades) {
+  // done: مقررات انتهت اختباراتها ولا موعد لها في الجدول، بأسمائها في meta/exams
+  function mine(depts, secs, grades, done) {
     const seen = new Set(), out = [];
     secs.slice().sort((a, b) => (a.kind === 'عملي') - (b.kind === 'عملي')).forEach((s) => {
       const key = norm(s.course); if (seen.has(key)) return; seen.add(key);
       let hit = null;
       depts.forEach((d) => d.rows.forEach((r) => r.s.forEach(([crn, pl]) => { if (!hit && (crn === String(s.crn) || (crn === '*' && d.name === s.dept && norm(r.c) === key))) hit = { r, pl }; })));
       const ex = ((grades || {})[s.crn] || {}).exam || {};
-      out.push({ s, hit, ex: ex.date || ex.time || ex.place ? ex : null });
+      out.push({ s, hit, done: !hit && (done || []).some((c) => norm(c) === key), ex: ex.date || ex.time || ex.place ? ex : null });
     });
     return out;
   }
@@ -8339,7 +8340,7 @@ if (document.getElementById('shell')) (() => {
   const mark = (k) => (k === 'past' ? '<span class="chip">انتهى</span>' : k === 'now' ? '<span class="chip warn">جارٍ الآن</span>' : '');
   function mineHtml(M) {
     const n = nowR();
-    return `<section class="tp-card panel tt-day"><h3>اختبارات مقرراتي في المنصة</h3><ul class="tt-l">${M.map(({ s, hit, ex }) => `<li><span class="tt-t n">${hit ? span(mins(hit.r.f), mins(hit.r.t)) : ex && ex.time ? esc(ex.time) : ''}</span><div class="tt-c"><b>${esc(s.course)}</b><small>${secName(s)}</small><small>${hit ? `${dayOf(hit.r.d)} <span class="n">${esc(hit.r.h)}هـ</span>، ${place(hit.pl)}` : ex ? [ex.date, ex.place].filter(Boolean).map(esc).join('، ') : 'لا يوجد موعد له في جدول الاختبارات. راجع مدرب المقرر.'}</small></div>${hit ? mark(state(hit.r, n)) : ''}</li>`).join('')}</ul></section>`;
+    return `<section class="tp-card panel tt-day"><h3>اختبارات مقرراتي في المنصة</h3><ul class="tt-l">${M.map(({ s, hit, ex, done }) => `<li><span class="tt-t n">${hit ? span(mins(hit.r.f), mins(hit.r.t)) : ex && ex.time ? esc(ex.time) : ''}</span><div class="tt-c"><b>${esc(s.course)}</b><small>${secName(s)}</small><small>${hit ? `${dayOf(hit.r.d)} <span class="n">${esc(hit.r.h)}هـ</span>، ${place(hit.pl)}` : ex ? [ex.date, ex.place].filter(Boolean).map(esc).join('، ') : done ? 'انتهى اختبار هذا المقرر.' : 'لا يوجد موعد له في جدول الاختبارات. راجع مدرب المقرر.'}</small></div>${hit ? mark(state(hit.r, n)) : done ? mark('past') : ''}</li>`).join('')}</ul></section>`;
   }
   function daysHtml(dept, q) {
     const n = nowR(), dq = digits(q), num = /^\d+$/.test(dq), nq = norm(q);
@@ -8364,7 +8365,7 @@ if (document.getElementById('shell')) (() => {
     if (T.view === 'tsched') return `<div class="sv-pg">${head('مقرراتك وأيامها ومواعيدها')}${week(secs)}</div>`;
     const spec = (PT().data || {}).spec || '', own = X ? deptOf(X, spec) : null, d = own || (X && (X.depts || []).find((x) => x.k === T.dept)) || null;
     if (!X) return `<div class="sv-pg">${head('')}${secs.length ? mineHtml(mine([], secs, PT().data.grades)) : ''}<section class="tp-card"><p class="sub">لم يُضف جدول الاختبارات النهائية لهذا الفصل بعد.</p></section></div>`;
-    return `<div class="sv-pg">${head([own && own.name, spec && `التخصص: ${spec}`].filter(Boolean).map(esc).join('، '))}${secs.length ? mineHtml(mine(X.depts || [], secs, PT().data.grades)) : ''}${own ? '' : `<section class="tp-card"><h3 class="tt-ask">${spec ? 'لم يُحدَّد قسمك من تخصصك' : 'تخصصك غير مسجل في المنصة'}</h3><p class="sub">اختر قسمك لعرض جدول اختباراته.</p><div class="tabs tt-tabs" role="group" aria-label="القسم">${(X.depts || []).map((x) => `<button class="tab ${x === d ? 'on' : ''}" aria-pressed="${x === d}" data-ttd="${esc(x.k)}">${esc(x.name)}</button>`).join('')}</div></section>`}${d ? deptHtml(d, 'ttP' + d.k, T.pq) : ''}</div>`;
+    return `<div class="sv-pg">${head([own && own.name, spec && `التخصص: ${spec}`].filter(Boolean).map(esc).join('، '))}${secs.length ? mineHtml(mine(X.depts || [], secs, PT().data.grades, X.done)) : ''}${own ? '' : `<section class="tp-card"><h3 class="tt-ask">${spec ? 'لم يُحدَّد قسمك من تخصصك' : 'تخصصك غير مسجل في المنصة'}</h3><p class="sub">اختر قسمك لعرض جدول اختباراته.</p><div class="tabs tt-tabs" role="group" aria-label="القسم">${(X.depts || []).map((x) => `<button class="tab ${x === d ? 'on' : ''}" aria-pressed="${x === d}" data-ttd="${esc(x.k)}">${esc(x.name)}</button>`).join('')}</div></section>`}${d ? deptHtml(d, 'ttP' + d.k, T.pq) : ''}</div>`;
   }
   document.addEventListener('click', (ev) => {
     const b = ev.target.closest('[data-tt]'); if (!b) return;
